@@ -1,0 +1,60 @@
+{
+  "model": "gemini-nano-banana-3",
+  "note": "Элементы для 3 показательных слайдов. Упаковки и текст не генерируем — упаковки берём из PSD ролика, текст и графики вектором. Фон у объектов чисто белый, вырезаем при сборке.",
+  "style_refs": {
+    "brain": "PSD ролика, Кадр 25, слой «мозг»",
+    "photo": "PSD ролика, Кадр 9, слой «фото»",
+    "bg": "PSD ролика, Кадр 17, слой «фонъ», кадр 1920×1080"
+  },
+  "jobs": [
+    {
+      "id": "e0_bg_4x3",
+      "slide": "все",
+      "aspect": "4:3",
+      "ref": "bg",
+      "prompt": "Recreate this exact presentation background in a 4:3 frame: the same very light warm-grey gradient backdrop with large soft translucent white and pale grey hexagons, thin white hexagon outlines, gentle glassy overlaps, concentrated in the upper-right and lower-left corners and fading toward the calm empty centre. Keep the same colours, softness and density as the reference, just reflow it naturally for a taller 4:3 canvas. Completely clean: no text, no logos, no objects, no people, no dark areas, no border."
+    },
+    {
+      "id": "e1_molecule_complex",
+      "slide": "02_mechanism",
+      "aspect": "1:1",
+      "ref": "brain",
+      "prompt": "Premium 3D scientific render for a pharmaceutical presentation. Two ball-and-stick molecules interlocking into one coordinated complex: one molecule made of glossy warm orange spheres and bonds (a short aliphatic chain), the other made of glossy sky-blue and deep navy spheres (a pyridine ring with side groups). Both float inside a large, almost clear, very pale and airy glass bubble: mostly transparent with only a faint cyan tint at the edges, thin glowing rim, soft white highlights and subtle caustics. Tiny light particles and a few faint field lines between the molecules. Same orange-and-blue glow aesthetic as the reference brain. The whole bubble fits inside the frame with generous empty margin (at least 12% on every side). Isolated on a pure white #FFFFFF background, no floor, no shadow, no text, no letters, no numbers, no labels, no logos. Ultra sharp, high detail."
+    },
+    {
+      "id": "e2_membrane_shield",
+      "slide": "02_mechanism",
+      "aspect": "16:9",
+      "ref": "brain",
+      "prompt": "Premium 3D medical illustration: a curved section of a neuron cell membrane (phospholipid bilayer, glossy translucent blue spheres with tails) protected by a soft glowing hexagonal energy shield; several small jagged orange free-radical particles bounce off the shield and fade. Clean light pharmaceutical advertising aesthetic, navy blue, cyan and warm orange palette, same glow style as the reference. Isolated on a pure white #FFFFFF background, no text, no letters, no labels, no logos. High detail, sharp focus."
+    },
+    {
+      "id": "e3_mitochondria_energy",
+      "slide": "02_mechanism",
+      "aspect": "16:9",
+      "ref": "brain",
+      "prompt": "Premium 3D medical illustration of a single mitochondrion in cutaway, translucent deep blue outer membrane with glowing cyan cristae inside, bright warm orange energy sparks and small glowing particles streaming out of it to the right like a flow of energy. Clean light pharmaceutical advertising aesthetic, same neon orange-and-blue glow style as the reference brain. Isolated on a pure white #FFFFFF background, no text, no letters, no labels, no logos. High detail, sharp focus."
+    },
+    {
+      "id": "e4_vestibular_balance",
+      "slide": "03_equilibrist",
+      "aspect": "1:1",
+      "ref": "brain",
+      "prompt": "Premium 3D medical icon-like render symbolising balance and postural stability: a glossy translucent blue inner ear vestibular apparatus (three semicircular canals and cochlea) with glowing orange neural points like the reference brain, floating above a small balanced glass hexagon platform with a thin orange light rim. Clean pharmaceutical style, navy blue, cyan and warm orange. Isolated on a pure white #FFFFFF background, no text, no letters, no numbers, no logos. High detail, sharp."
+    },
+    {
+      "id": "e5_hub_platform",
+      "slide": "01_menu",
+      "aspect": "16:9",
+      "ref": "brain",
+      "prompt": "Premium 3D render of an empty futuristic hexagonal glass pedestal for a product hero shot: a thick frosted white-glass hexagon platform seen slightly from above, with a thin glowing cyan edge light and a warm orange inner glow ring on its top surface, soft concentric holographic hexagon rings radiating from it on the floor plane, a soft upward beam of pale blue light. Nothing standing on the platform. Clean white medical-tech aesthetic matching the orange-and-blue glow of the reference. Pure white #FFFFFF background, no text, no logos, no objects on top."
+    },
+    {
+      "id": "e6_elderly_balance",
+      "slide": "03_equilibrist",
+      "aspect": "1:1",
+      "ref": "photo",
+      "prompt": "Photorealistic portrait photo in the exact style of the reference: a confident woman about 70 years old with short grey hair, wearing a soft beige cardigan, standing upright and steady in a bright modern clinic corridor with large windows and green plants, lightly touching a handrail, calm smile, looking slightly off camera. A subtle semi-transparent glowing blue-and-orange neural brain hologram is visible inside her head, exactly like in the reference image. Natural soft daylight, shallow depth of field, high-end pharmaceutical advertising photo, sharp face. Not a real or famous person. No text, no logos."
+    }
+  ]
+}
