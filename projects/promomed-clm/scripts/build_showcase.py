@@ -190,10 +190,10 @@ def slide_menu():
                    + f'<rect x="884" y="266" width="280" height="4" rx="2" fill="{ORANGE}"/>'))
 
     # центр: платформа + мозг
-    c = [f'<ellipse cx="1024" cy="640" rx="360" ry="330" fill="url(#gGlow)"/>',
-         place("e5_hub_platform.png", 694, 548, w=660, lid="платформа_гекс"),
-         f'<ellipse cx="1024" cy="520" rx="230" ry="210" fill="url(#gGlowO)"/>',
-         place("psd_brain.png", 816, 282, w=416, lid="мозг")]
+    c = [f'<g id="05a_свечение"><ellipse cx="1024" cy="640" rx="360" ry="330" fill="url(#gGlow)"/></g>',
+         place("e5_hub_platform.png", 694, 548, w=660, lid="05b_платформа_гекс"),
+         f'<g id="05c_мозг"><ellipse cx="1024" cy="520" rx="230" ry="210" fill="url(#gGlowO)"/>',
+         place("psd_brain.png", 816, 282, w=416, lid="мозг") + '</g>']
     b.append(group("05_центр_мозг", "".join(c)))
 
     # линии-связи от мозга к карточкам
@@ -269,13 +269,13 @@ def slide_mechanism():
     b.append(mol_card(1344, "04_молекула_мельдоний", "МЕЛЬДОНИЙ", "250 мг, в виде цвиттер-иона", "psd_formula_meldonium.png", 430))
 
     # центр: комплекс в сфере
-    c = [f'<circle cx="1024" cy="500" r="310" fill="url(#gGlow)"/>',
-         f'<circle cx="1024" cy="500" r="230" fill="url(#gGlowO)"/>',
-         place("e1_molecule_complex.png", 814, 294, w=420, lid="комплекс_молекул_3D"),
-         f'<path d="M712,475 L790,475" stroke="{ORANGE}" stroke-width="6" marker-end="url(#mArrow)" stroke-linecap="round"/>',
-         f'<path d="M1336,475 L1258,475" stroke="{ORANGE}" stroke-width="6" marker-end="url(#mArrow)" stroke-linecap="round"/>',
-         f'<rect x="874" y="716" width="300" height="52" rx="26" fill="{ORANGE}" filter="url(#fShadowS)"/>',
-         t(1024, 751, "ПАТЕНТ 020800 B1*", 24, wt=800, fill="#FFFFFF", anchor="middle", ls=1)]
+    c = [f'<g id="05a_свечение"><circle cx="1024" cy="500" r="310" fill="url(#gGlow)"/>',
+         f'<circle cx="1024" cy="500" r="230" fill="url(#gGlowO)"/></g>',
+         place("e1_molecule_complex.png", 814, 294, w=420, lid="05b_комплекс_молекул_3D"),
+         f'<g id="05c_стрелка_слева"><path d="M712,475 L790,475" stroke="{ORANGE}" stroke-width="6" marker-end="url(#mArrow)" stroke-linecap="round"/></g>',
+         f'<g id="05d_стрелка_справа"><path d="M1336,475 L1258,475" stroke="{ORANGE}" stroke-width="6" marker-end="url(#mArrow)" stroke-linecap="round"/></g>',
+         f'<g id="05e_патент"><rect x="874" y="716" width="300" height="52" rx="26" fill="{ORANGE}" filter="url(#fShadowS)"/>',
+         t(1024, 751, "ПАТЕНТ 020800 B1*", 24, wt=800, fill="#FFFFFF", anchor="middle", ls=1) + '</g>']
     b.append(group("05_центр_комплекс", "".join(c)))
 
     # линии от центра к блокам эффектов
@@ -305,11 +305,11 @@ def slide_mechanism():
                     "e3_mitochondria_energy.png", 470, 10))
     # поправка: вторые строки буллитов «энергии» сдвинуты, поэтому шаг больше
     # итог
-    res = [f'<rect x="300" y="1166" width="1448" height="92" rx="46" fill="url(#gOrange)" filter="url(#fShadowS)"/>',
+    res = [f'<g id="09a_плашка_итога"><rect x="300" y="1166" width="1448" height="92" rx="46" fill="url(#gOrange)" filter="url(#fShadowS)"/>',
            t(1024, 1205, "УМЕНЬШЕНИЕ ПОВРЕЖДЕНИЯ И ГИБЕЛИ КЛЕТОК, СОХРАНЕНИЕ ИХ ФУНКЦИИ", 26, wt=800, fill="#FFFFFF", anchor="middle"),
-           t(1024, 1239, "ПОВЫШЕНИЕ УМСТВЕННОЙ И ФИЗИЧЕСКОЙ ВЫНОСЛИВОСТИ", 24, wt=600, fill="#FFFFFF", anchor="middle"),
-           place("psd_pack60.png", 120, 1146, w=104, lid="упаковка_60_капсул"),
-           place("psd_capsules.png", 1752, 1200, w=96, lid="капсулы")]
+           t(1024, 1239, "ПОВЫШЕНИЕ УМСТВЕННОЙ И ФИЗИЧЕСКОЙ ВЫНОСЛИВОСТИ", 24, wt=600, fill="#FFFFFF", anchor="middle") + '</g>',
+           place("psd_pack60.png", 120, 1146, w=104, lid="09b_упаковка"),
+           place("psd_capsules.png", 1752, 1200, w=96, lid="09c_капсулы")]
     b.append(group("09_итог", "".join(res)))
     b.append(footer(["* Патент 020800 B1, Евразийское патентное ведомство. 1. Журавлева М.В., Грановская М.В., Заславская К.Я. и соавт. Синергическое действие препарата с координационным комплексом триметилгидразиния",
                      "пропионата и этилметилгидроксипиридина сукцината на энергетический обмен и дыхание клетки. Фармация и фармакология. 2022;10(4):387-399. DOI: 10.19163/2307-9266-2022-10-4-387-399.",
@@ -320,8 +320,9 @@ def slide_mechanism():
 # ---------- слайд 3: ЭКВИЛИБРИСТ ----------
 
 def bar_chart(x, y, w, h, lid, title, sub, vals, vmax, badge, fmt="{:.1f}"):
-    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="#FFFFFF" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="3" filter="url(#fShadow)"/>',
+    out = [f'<g id="{lid}_основа"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="#FFFFFF" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="3" filter="url(#fShadow)"/>',
            t(x + 40, y + 62, title, 34, fam="Oswald", wt=600, fill=NAVY, ls=0.3)]
+    bars, vls = [], []
     out.append(lines(x + 40, y + 98, sub, 18, 23, wt=500, fill=GREY_T))
     cx0, cy0, ch = x + 60, y + h - 84, h - 330
     out.append(f'<line x1="{cx0}" y1="{cy0}" x2="{x + w - 40}" y2="{cy0}" stroke="#9AA6BC" stroke-width="2"/>')
@@ -331,19 +332,24 @@ def bar_chart(x, y, w, h, lid, title, sub, vals, vmax, badge, fmt="{:.1f}"):
     for i, v in enumerate(vals):
         bh = ch * v / vmax
         bx = cx0 + i * slot + (slot - bw) / 2
-        fill = "url(#gBar)" if i < n - 1 else "url(#gBarO)"
-        r = bw / 2; top = cy0 - bh
-        out.append(f'<path d="M{bx:.1f},{cy0} V{top + r:.1f} A{r:.1f},{r:.1f} 0 0 1 {bx + bw:.1f},{top + r:.1f} V{cy0} Z" fill="{fill}"/>')
-        out.append(t(bx + bw / 2, cy0 - bh - 18, fmt.format(v).replace(".", ","), 30, wt=800, fill=NAVY if i < n - 1 else ORANGE, anchor="middle"))
         out.append(t(bx + bw / 2, cy0 + 30, labels[i][0], 18, wt=600, fill=GREY_T, anchor="middle"))
         out.append(t(bx + bw / 2, cy0 + 53, labels[i][1], 18, wt=600, fill=GREY_T, anchor="middle"))
+    out.append('</g>')
+    for i, v in enumerate(vals):
+        bh = ch * v / vmax
+        bx = cx0 + i * slot + (slot - bw) / 2
+        fill = "url(#gBar)" if i < n - 1 else "url(#gBarO)"
+        r = bw / 2; top = cy0 - bh
+        bars.append(f'<g id="{lid}_столбец_{i + 1}"><path d="M{bx:.1f},{cy0} V{top + r:.1f} A{r:.1f},{r:.1f} 0 0 1 {bx + bw:.1f},{top + r:.1f} V{cy0} Z" fill="{fill}"/></g>')
+        vls.append(f'<g id="{lid}_значение_{i + 1}">' + t(bx + bw / 2, cy0 - bh - 18, fmt.format(v).replace(".", ","), 30, wt=800, fill=NAVY if i < n - 1 else ORANGE, anchor="middle") + '</g>')
         tops.append((bx + bw / 2, cy0 - bh - 58))
     # стрелка снижения и бейдж
+    out += bars + vls
     (ax, ay), (bx_, by_) = tops[0], tops[-1]
     byb = by_ - 86
-    out.append(f'<rect x="{bx_ - 80}" y="{byb}" width="160" height="66" rx="33" fill="url(#gOrange)" filter="url(#fShadowS)"/>')
-    out.append(t(bx_, byb + 47, badge, 40, fam="Oswald", wt=600, fill="#FFFFFF", anchor="middle"))
-    out.append(f'<path d="M{ax + 30},{ay + 10} Q{(ax + bx_) / 2 - 20},{min(ay, byb) - 30} {bx_ - 96},{byb + 30}" stroke="{ORANGE}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 0" marker-end="url(#mArrow)"/>')
+    out.append(f'<g id="{lid}_бейдж"><rect x="{bx_ - 80}" y="{byb}" width="160" height="66" rx="33" fill="url(#gOrange)" filter="url(#fShadowS)"/>')
+    out.append(t(bx_, byb + 47, badge, 40, fam="Oswald", wt=600, fill="#FFFFFF", anchor="middle") + '</g>')
+    out.append(f'<g id="{lid}_стрелка"><path d="M{ax + 30},{ay + 10} Q{(ax + bx_) / 2 - 20},{min(ay, byb) - 30} {bx_ - 96},{byb + 30}" stroke="{ORANGE}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 0" marker-end="url(#mArrow)"/></g>')
     return group(lid, "".join(out))
 
 
@@ -391,10 +397,10 @@ def slide_equilibrist():
                   rows=[[("2 капсулы 2 раза в сутки", True)], [("45 дней, наблюдение 3 мес.", False)]], size=25))
 
     # вывод
-    con = [f'<rect x="64" y="1126" width="1920" height="106" rx="53" fill="url(#gOrange)" filter="url(#fShadowS)"/>',
+    con = [f'<g id="10a_плашка_вывода"><rect x="64" y="1126" width="1920" height="106" rx="53" fill="url(#gOrange)" filter="url(#fShadowS)"/>',
            t(130, 1170, "ЭФФЕКТИВНОСТЬ БРЕЙНМАКС® ОБУСЛОВЛЕНА ЕГО НЕЙРОПРОТЕКТОРНЫМ ДЕЙСТВИЕМ.", 27, wt=800, fill="#FFFFFF"),
-           t(130, 1206, "Эффект сохранялся на протяжении 3 месяцев после окончания приёма препарата", 25, wt=600, fill="#FFFFFF"),
-           place("psd_capsule.png", 1780, 1128, w=170, lid="капсула")]
+           t(130, 1206, "Эффект сохранялся на протяжении 3 месяцев после окончания приёма препарата", 25, wt=600, fill="#FFFFFF") + '</g>',
+           place("psd_capsule.png", 1780, 1128, w=170, lid="10b_капсула")]
     b.append(group("10_вывод", "".join(con)))
     b.append(group("11_кнопка_дизайн_исследования",
                    f'<rect x="1662" y="1252" width="322" height="36" rx="18" fill="#FFFFFF" stroke="{NAVY}" stroke-width="2"/>'
