@@ -110,7 +110,7 @@
 |---|---|---|---|---|
 | Лендинг студии «Катализ» | корень (`concept/`, `interfaces/`) | `claude/exciting-ritchie-3g0i71` | прежний аккаунт | концепция, 8 направлений дизайна |
 | Нижфарм: SCORM-тренажёры (Левомеколь, Стиллавит) | репозиторий `n8n`, `docs/projects/nizhpharm-trainers/` | `claude/nizhpharm-trainers` | «Нижфарм: SCORM-тренажёры» | презентации по обоим брендам готовы, ждут клиента |
-| Промомед: CLM | `projects/promomed-clm/` | `claude/promomed-clm` | «Промомед: CLM» | старт 14.12.2026 |
+| Промомед: CLM | `projects/promomed-clm/` | `claude/promomed-clm` | [«Промомед: CLM»](https://claude.ai/code/session_018W6J4wFmZvQ8iB4BpiYTBF) | старт 14.12.2026 |
 
 ## 10. Люди
 
