@@ -1,6 +1,6 @@
 // Сборка слайда в Figma из JSON-описания (scripts/figma_spec.py).
 // Выполняется в контексте Figma Plugin API (коннектор use_figma или плагин design/figma_plugin).
-// Перед этим кодом должна стоять строка:  const SPEC = {...}; const SLIDE_X = <x>;
+// Перед этим кодом: const SPEC = {...}; const SLIDE_X = <x>;  или несколько слайдов: const SPECS = [[spec, x], ...];
 // Шрифт заголовков: замените 'Oswald' на 'Bebas Neue Cyrillic', когда шрифт будет установлен.
 const HEAD_FONT = 'Oswald';
 
@@ -135,7 +135,7 @@ function build(e, parent) {
   }
   if (e.t === 'svg') {
     const w = figma.createNodeFromSvg(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${SPEC.w}" height="${SPEC.h}" viewBox="0 0 ${SPEC.w} ${SPEC.h}">${e.markup}</svg>`);
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${CUR.w}" height="${CUR.h}" viewBox="0 0 ${CUR.w} ${CUR.h}">${e.markup}</svg>`);
     parent.appendChild(w); w.x = 0; w.y = 0;
     const kids = [...w.children];
     for (const k of kids) parent.appendChild(k);
@@ -148,15 +148,22 @@ function build(e, parent) {
   throw new Error('unknown element ' + e.t);
 }
 
-const fonts = Object.values(collectFonts(SPEC.children, {}));
-for (const f of fonts) await figma.loadFontAsync(f);
-
-const slide = figma.createFrame();
-figma.currentPage.appendChild(slide);
-slide.name = SPEC.title;
-slide.resize(SPEC.w, SPEC.h);
-slide.x = SLIDE_X; slide.y = 0;
-slide.clipsContent = true;
-slide.fills = [{ type: 'SOLID', color: { r: 0.93, g: 0.95, b: 0.98 } }];
-const top = SPEC.children.map((c) => build(c, slide));
-return { slideId: slide.id, topLayers: top.map((n) => n.name + ' ' + n.id), images };
+const LIST = typeof SPECS !== 'undefined' ? SPECS : [[SPEC, SLIDE_X]];
+let CUR = null;
+const result = [];
+for (const [spec, sx] of LIST) {
+  CUR = spec;
+  const fonts = Object.values(collectFonts(spec.children, {}));
+  for (const f of fonts) await figma.loadFontAsync(f);
+  const slide = figma.createFrame();
+  figma.currentPage.appendChild(slide);
+  slide.name = spec.title;
+  slide.resize(spec.w, spec.h);
+  slide.x = sx; slide.y = 0;
+  slide.clipsContent = true;
+  slide.fills = [{ type: 'SOLID', color: { r: 0.93, g: 0.95, b: 0.98 } }];
+  const start = images.length;
+  spec.children.forEach((c) => build(c, slide));
+  result.push({ slideId: slide.id, title: spec.title, images: images.slice(start).map((i) => [i.id, i.file]) });
+}
+return result;

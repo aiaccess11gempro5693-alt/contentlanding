@@ -36,9 +36,19 @@ SH_S = [0, 6, 16, "#1D2F5A", 0.22]
 _size = {}
 
 
+DIRS = []  # дополнительные папки со слоями (например, design/neuro/layers)
+
+
+def find(name):
+    for d in [LY] + DIRS:
+        if d and os.path.exists(f"{d}/{name}"):
+            return f"{d}/{name}"
+    raise FileNotFoundError(name)
+
+
 def isize(name):
     if name not in _size:
-        _size[name] = Image.open(f"{LY}/{name}").size
+        _size[name] = Image.open(find(name)).size
     return _size[name]
 
 
