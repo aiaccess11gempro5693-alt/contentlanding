@@ -101,9 +101,12 @@ function build(e, parent) {
       pos = end;
     }
     n.fills = [paint({ solid: e.fill })];
+    pos = 0;
+    for (const r of e.runs) { const end = pos + r[0].length; if (r[4] && end > pos) n.setRangeFills(pos, end, [{ type: 'SOLID', color: rgb(r[4]) }]); pos = end; }
     if (e.ls) n.letterSpacing = { unit: 'PIXELS', value: e.ls };
     if (e.lh) n.lineHeight = { unit: 'PIXELS', value: e.lh };
     n.textAutoResize = 'WIDTH_AND_HEIGHT';
+    if (e.w) { n.textAutoResize = 'HEIGHT'; n.resize(e.w, Math.max(n.height, 1)); }
     n.textAlignHorizontal = e.anchor === 'middle' ? 'CENTER' : e.anchor === 'end' ? 'RIGHT' : 'LEFT';
     const [A, Dd] = metricsOf(fam);
     n.y = e.lh ? e.y - e.lh / 2 - ((A - Dd) / 2) * e.size : e.y - A * e.size;
