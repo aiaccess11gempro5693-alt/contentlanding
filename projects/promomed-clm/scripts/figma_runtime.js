@@ -121,11 +121,12 @@ function build(e, parent) {
         if (e.ls) probe.letterSpacing = { unit: 'PIXELS', value: e.ls };
         probe.characters = n.characters.slice(0, pos).split('\n').pop() || ' ';
         const dx = probe.width; probe.remove();
+        const line = n.characters.slice(0, pos).split('\n').length - 1;
         const s = figma.createText(); parent.appendChild(s);
         s.name = 'знак_' + r[0];
         s.fontName = { family: fam, style: styleOf(fam, r[1]) }; s.characters = r[0]; s.fontSize = r[2];
         s.fills = [paint({ solid: e.fill })];
-        s.x = n.x + dx; s.y = e.y - 0.7 * r[2] - A * r[2];
+        s.x = n.x + dx; s.y = e.y + line * (e.lh || 0) - 0.7 * r[2] - A * r[2];
         sups.push(s);
       }
       pos = end;
