@@ -35,13 +35,15 @@ def icon_circle(cx, cy, r, icon, name="значок"):
 # ---------- общая обложка блока ----------
 
 def cover(label, title_rows, visual):
+    size = min(128, int(900 / (0.5 * max(len(r) for r in title_rows))))
+    lh = round(size * 1.07)
     b = [background(),
          group("02_логотип", [img("psd_logo.png", 1748, 58, w=250, lid="логотип_Промомед")]),
          group("03_название_блока", [
              text(120, 560, [(label, 800)], 28, fill=ORANGE, ls=4, name="надзаголовок"),
              rect(120, 584, 140, 7, {"solid": ORANGE}, 3.5, name="черта"),
-             text(116, 640 + 118, [(("\n" if i else "") + r, 600) for i, r in enumerate(title_rows)], 128, fam="HEAD",
-                  ls=1, lh=136 if len(title_rows) > 1 else None, name="название")])]
+             text(116, 640 + size * 0.92, [(("\n" if i else "") + r, 600) for i, r in enumerate(title_rows)], size, fam="HEAD",
+                  ls=1, lh=lh if len(title_rows) > 1 else None, name="название")])]
     b.append(group("04_визуал", visual))
     b.append(footer([]))
     return b
@@ -244,10 +246,92 @@ def slide_39():
             footer([])]
 
 
+def visual_brain():
+    return [ellipse(1500, 700, 440, 420, G_GLOW, name="свечение"),
+            img("e5_hub_platform.png", 1110, 760, w=780, lid="платформа"),
+            ellipse(1500, 560, 300, 280, G_GLOWO, name="свечение_оранжевое"),
+            img("psd_brain.png", 1230, 290, w=540, lid="мозг")]
+
+
+def packs(x0, y0, s, dx=None, name="упаковки"):
+    caps = psd_group("k25_", [("подиум_2", (50, 820, 745, 1029), "подиум"), ("упаковка_60_crop", (138, 525, 634, 1035), "упаковка_капсулы"),
+                              ("капсула", (111, 811, 290, 915), "капсула")], (50, 379), x0, y0, s, "капсулы")
+    amps = psd_group("k25_", [("подиум", (1179, 820, 1874, 1029), "подиум"), ("упаковка_ампул_crop", (1301, 379, 1766, 1035), "упаковка_ампулы"),
+                              ("ампула_crop", (1279, 614, 1340, 1035), "ампула")], (1179, 379), x0 + (dx if dx is not None else (1179 - 50) * s), y0, s, "ампулы")
+    return group(name, [caps, amps])
+
+
+def slide_08():
+    return cover("БРЕЙНМАКС®", ["ПАЦИЕНТ С ХРОНИЧЕСКОЙ", "ИШЕМИЕЙ ГОЛОВНОГО", "МОЗГА"], visual_brain())
+
+
+def slide_18():
+    return cover("БРЕЙНМАКС®", ["КОНКУРЕНТЫ"], [ellipse(1500, 760, 500, 380, G_GLOW, name="свечение"), packs(1040, 520, 0.55, dx=470)])
+
+
+def slide_24():
+    s = 760 / (947 - 148)
+    card = psd_group("k14_фото_", [("фон_фото", (150, 229, 945, 929), "фон_фото"), ("синяя_обводка", (148, 227, 947, 931), "обводка_синяя"),
+                                    ("оранжевая_обводка", (153, 208, 968, 919), "обводка_оранжевая"), ("круг_сверху", (368, 198, 392, 222), "кружок_1"),
+                                    ("кружок_слева_сверху", (146, 627, 162, 642), "кружок_2"), ("кружок_слева_снизу", (312, 913, 325, 926), "кружок_3"),
+                                    ("фото", (164, 185, 908, 929), "фото_пациент")], (146, 185), 1240, 300, s, "фото_пациент")
+    return cover("БРЕЙНМАКС®", ["ПАЦИЕНТ С ПЕРЕУТОМЛЕНИЕМ", "И ЛЁГКИМИ КОГНИТИВНЫМИ", "НАРУШЕНИЯМИ"], [card])
+
+
+def slide_30():
+    return cover("БРЕЙНМАКС®", ["РЕЖИМ", "ДОЗИРОВАНИЯ"], [ellipse(1500, 760, 500, 380, G_GLOW, name="свечение"), packs(1040, 520, 0.55, dx=470)])
+
+
+def slide_34():
+    return cover("БРЕЙНМАКС®", ["БЕЗОПАСНОСТЬ"], [ellipse(1500, 720, 500, 420, G_GLOW, name="свечение"),
+                                                  img("e2_membrane_shield.png", 1060, 420, w=880, lid="мембрана_щит_3D")])
+
+
+def pack_label(x, y, w, sub, name):
+    return group(name, [rect(x, y, w + 60, 64, {"solid": "#FFFFFF", "o": 0.92}, 14, name="подложка", sh=SH_S),
+                        text(x + 22, y + 43, [("БРЕЙН", 800), ("МАКС", 800), ("®", 800)], 26, fill=NAVY, name="бренд"),
+                        text(x + 265, y + 30, [(sub, 600)], 17, fill=GREY_T, lh=21, name="состав")])
+
+
+def final_like(title_rows, size, name_suffix):
+    s = 0.7
+    runs = []
+    for i, r in enumerate(title_rows):
+        r = ("\n" if i else "") + r
+        if "®" in r:
+            a, c = r.split("®", 1)
+            runs += [[a, 600], ["®", 600, round(size * 0.5), "sup"]] + ([[c, 600]] if c else [])
+        else:
+            runs.append([r, 600])
+    b = [background(),
+         group("02_логотип", [img("psd_logo.png", 1748, 58, w=250, lid="логотип_Промомед")]),
+         group("03_заголовок", [text(1024, 130 + size * 0.6, runs, size,
+                                     fam="HEAD", anchor="middle", ls=1, lh=round(size * 1.08) if len(title_rows) > 1 else None, name="заголовок")]),
+         group("04_мозг", [ellipse(1024, 720, 420, 380, G_GLOW, name="свечение"),
+                          img("k25_мозг.png", 1024 - 748 * 0.78 / 2, 400, w=748 * 0.78, lid="мозг (кнопка → слайд 2)")]),
+         group("05_упаковки", [packs(70, 560, s, dx=1440)]),
+         pack_label(110, 470, 420, "60 капсул\n250 мг + 250 мг", "подпись_капсулы"),
+         pack_label(1360, 400, 520, "10 ампул / 2,5 мл\n100 мг/мл + 100 мг/мл", "подпись_ампулы"),
+         footer([])]
+    return b
+
+
+def slide_01():
+    return final_like(["БРЕЙНМАКС®"], 150, "титул")
+
+
+def slide_40():
+    return final_like(["БРЕЙНМАКС®: СОЗДАЁМ ИННОВАЦИИ,", "ИСПОЛЬЗУЯ НАСЛЕДИЕ"], 84, "финал")
+
+
 SLIDES = [("02_menu", "02 Меню", slide_02), ("03_cover_molecule", "03 Обложка — Уникальность молекулы", slide_03),
           ("04_effects", "04 Эффекты и формы выпуска", slide_04), ("05_gmp_molecules", "05 GMP, патент, две молекулы", slide_05),
           ("07_mitochondria", "07 Митохондрии", slide_07),
-          ("39_thanks", "39 Спасибо, доктор", slide_39)]
+          ("39_thanks", "39 Спасибо, доктор", slide_39),
+          ("01_title", "01 Титульный", slide_01), ("08_cover_chigm", "08 Обложка — Пациент с ХИГМ", slide_08),
+          ("18_cover_competitors", "18 Обложка — Конкуренты", slide_18), ("24_cover_fatigue", "24 Обложка — Переутомление и лёгкие КН", slide_24),
+          ("30_cover_dosing", "30 Обложка — Режим дозирования", slide_30), ("34_cover_safety", "34 Обложка — Безопасность", slide_34),
+          ("40_final", "40 Финал", slide_40)]
 
 if __name__ == "__main__":
     out = os.path.abspath(sys.argv[2])
