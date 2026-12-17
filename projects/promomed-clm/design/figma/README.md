@@ -1,6 +1,6 @@
-# Брейнмакс CLM — 3 показательных слайда в Figma
+# Брейнмакс CLM — 3 слайда на согласование в Figma
 
-Файл Figma: **https://www.figma.com/design/hrdx42Oufhbt99UKarjxow** («Брейнмакс CLM — показательные слайды»,
+Файл Figma: **https://www.figma.com/design/hrdx42Oufhbt99UKarjxow** («Брейнмакс CLM — слайды на согласование»,
 черновики аккаунта, к которому подключён коннектор Figma). Дизайн тот же, что утверждён в `design/showcase/`.
 
 ## Что в файле
