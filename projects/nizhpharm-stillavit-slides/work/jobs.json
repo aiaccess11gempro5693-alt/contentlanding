@@ -1,0 +1,22 @@
+[
+ {
+  "id": "podium",
+  "model": "gemini-3-pro-image",
+  "aspect": "16:9",
+  "out": "gen/podium_black.png",
+  "refs": [
+   "ref/podium_crop.png"
+  ],
+  "prompt": "Create an EMPTY futuristic round product podium in exactly the same style as the reference image: a dark navy-blue cylindrical pedestal seen slightly from above, with glowing cyan-turquoise neon rings around its top edge and base, soft cyan light glow, holographic thin concentric rings on the floor around it. No products, no boxes, no bottles, no people, no text, no logos. The podium is centered, occupies about 60% of the image width, fully visible. Background: pure solid black (#000000), nothing else. Photorealistic 3D render, high detail, clean edges."
+ },
+ {
+  "id": "drop",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/drop_black.png",
+  "refs": [
+   "ref/drop_crop.png"
+  ],
+  "prompt": "A single glowing water droplet made of luminous cyan-turquoise light, like a hologram crystal drop, in the same style as the reference image: bright cyan rim light, inner sparkles, soft neon glow around it. Centered, occupies about 45% of image height, teardrop shape pointing up. Pure solid black background (#000000), nothing else, no text."
+ }
+]
