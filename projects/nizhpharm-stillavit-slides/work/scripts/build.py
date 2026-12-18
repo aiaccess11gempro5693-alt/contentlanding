@@ -130,7 +130,7 @@ def picture(slide, path, x, y, w=None, h=None):
     return slide.shapes.add_picture(str(path), px(x), px(y), px(w), px(h))
 
 
-def background(slide, name="bg_main.png"):
+def background(slide, name="bg_main.jpg"):
     picture(slide, A / name, 0, 0, 1920, 1080)
 
 
@@ -177,16 +177,19 @@ def panel(slide, x, y, w, h):
     return p
 
 
-def plaque(slide, x, y, w, h, label, size=18):
-    """Светлая плашка с затуханием вправо — как «ДЕЙСТВУЕТ НА ВСЕ ЗВЕНЬЯ…» в ролике."""
+def plaque(slide, x, y, w, h, label, size=18, align=PP_ALIGN.CENTER, flip=False, pad=20, bold=True):
+    """Светлая плашка с затуханием — как «ДЕЙСТВУЕТ НА ВСЕ ЗВЕНЬЯ…» в ролике."""
     p = box(slide, x, y, w, h)
-    gradient(p, [(0, "FFFFFF", 96), (70, "DCE9FF", 90), (100, "B8D4FF", 55)])
-    text(slide, x + 20, y, w - 40, h, label, size=size, color=NAVY)
+    st = [(0, "FFFFFF", 96), (70, "DCE9FF", 90), (100, "B8D4FF", 55)]
+    if flip:
+        st = [(100 - a, b, c) for a, b, c in reversed(st)]
+    gradient(p, st)
+    return text(slide, x + pad, y, w - 2 * pad, h, label, size=size, color=NAVY, align=align, bold=bold)
 
 
-def footnote(slide, lines, y=1000, size=9):
-    text(slide, 80, y, 1760, 1080 - y - 20, lines, size=size, bold=False, color="C9D8FF",
-         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM)
+def footnote(slide, lines, y=1000, size=9, align=PP_ALIGN.CENTER, x=80, w=1760):
+    text(slide, x, y, w, 1080 - y - 20, lines, size=size, bold=False, color="C9D8FF",
+         align=align, anchor=MSO_ANCHOR.BOTTOM)
 
 
 # ---------------------------------------------------------------- слайды
@@ -234,14 +237,422 @@ def slide_13(prs):
     return s
 
 
-def main():
+
+# ---------------------------------------------------------------- доп. элементы
+def ring(slide, cx, cy, r, width=3.5, color=CYAN, glow_px=16):
+    e = box(slide, cx - r, cy - r, 2 * r, 2 * r, MSO_SHAPE.OVAL)
+    line(e, color, width)
+    glow(e, color, glow_px, 60)
+    return e
+
+
+def photo_circle(slide, path, cx, cy, r, ring_w=4):
+    picture(slide, path, cx - r, cy - r, 2 * r, 2 * r)
+    ring(slide, cx, cy, r + 3, ring_w)
+
+
+def icon(slide, name, cx, cy, d):
+    picture(slide, A / f"{name}.png", cx - d / 2, cy - d / 2, d, d)
+
+
+def photo_frame(slide, path, x, y, w, h):
+    """Фото в скруглённой рамке с неоновой обводкой; лишнее обрезается по центру."""
+    from PIL import Image
+    iw, ih = Image.open(path).size
+    pic = slide.shapes.add_picture(str(path), px(x), px(y), px(w), px(h))
+    ar, tr = iw / ih, w / h
+    if ar > tr:
+        c = (1 - tr / ar) / 2
+        pic.crop_left = pic.crop_right = c
+    elif ar < tr:
+        c = (1 - ar / tr) / 2
+        pic.crop_top = pic.crop_bottom = c
+    pic.auto_shape_type = MSO_SHAPE.ROUNDED_RECTANGLE
+    geom = pic._element.spPr.find(qn("a:prstGeom"))
+    av = geom.find(qn("a:avLst"))
+    if av is None:
+        av = _sub(geom, "a:avLst")
+    _sub(av, "a:gd", name="adj", fmla="val 5000")
+    pic.line.color.rgb = RGBColor.from_string(CYAN)
+    pic.line.width = Pt(2.5)
+    spPr = pic._element.spPr
+    eff = _sub(spPr, "a:effectLst")
+    g = _sub(eff, "a:glow", rad=int(14 * 6350))
+    _sub(_sub(g, "a:srgbClr", val=CYAN), "a:alpha", val="55000")
+    return pic
+
+
+def connector(slide, x1, y1, x2, y2, color="FFFFFF", width=1.75, arrow=False, dots=True, alpha=90):
+    from pptx.enum.shapes import MSO_CONNECTOR
+    c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, px(x1), px(y1), px(x2), px(y2))
+    c.line.color.rgb = RGBColor.from_string(color)
+    c.line.width = Pt(width)
+    ln = c.line._get_or_add_ln()
+    if alpha < 100:
+        _sub(ln.find(qn("a:solidFill"))[0], "a:alpha", val=int(alpha * 1000))
+    if arrow:
+        _sub(ln, "a:tailEnd", type="triangle", w="med", len="med")
+    if dots:
+        for (x, y) in ((x1, y1), (x2, y2)):
+            d = box(slide, x - 7, y - 7, 14, 14, MSO_SHAPE.OVAL)
+            solid(d, "FFFFFF")
+            glow(d, CYAN, 8, 70)
+    return c
+
+
+def bubble(slide, cx, cy, r, big, small, big_size=44, small_size=15):
+    """Круг-«шаг»: большая цифра и подпись (4 раза в день, 7 дней…)."""
+    e = box(slide, cx - r, cy - r, 2 * r, 2 * r, MSO_SHAPE.OVAL)
+    gradient(e, [(0, "0B2F7A", 95), (100, "06163F", 95)], angle=90)
+    line(e, CYAN, 3)
+    glow(e, CYAN, 16, 55)
+    text(slide, cx - r, cy - r * 0.62, 2 * r, r * 0.9, big, size=big_size)
+    text(slide, cx - r + 10, cy + r * 0.22, 2 * r - 20, r * 0.6, small, size=small_size, color="BFEFFF",
+         anchor=MSO_ANCHOR.TOP)
+
+
+def badge(slide, cx, cy, r, ok):
+    """Круглый значок: зелёная галочка или красный крестик."""
+    e = box(slide, cx - r, cy - r, 2 * r, 2 * r, MSO_SHAPE.OVAL)
+    col = "1FC77A" if ok else "E8285F"
+    solid(e, col)
+    line(e, "FFFFFF", 2.5)
+    glow(e, col, 14, 60)
+    if ok:
+        k = r / 40
+        fb = slide.shapes.build_freeform(px(cx - 20 * k), px(cy + 1 * k), scale=1.0)
+        fb.add_line_segments([(px(cx - 6 * k), px(cy + 15 * k)), (px(cx + 21 * k), px(cy - 14 * k))], close=False)
+        sh = fb.convert_to_shape()
+    else:
+        sh = slide.shapes.add_shape(MSO_SHAPE.MATH_MULTIPLY, px(cx - r * 0.75), px(cy - r * 0.75), px(r * 1.5), px(r * 1.5))
+        solid(sh, "FFFFFF")
+        line(sh, None)
+        sh.shadow.inherit = False
+        return
+    sh.fill.background()
+    sh.shadow.inherit = False
+    line(sh, "FFFFFF", 6)
+
+
+def podium_with(slide, cx, bottom, H, packs, pod_w=None, drop=True, gap=10):
+    """Подиум с упаковками. packs: [(файл, ширина/высота)]."""
+    pod_w = pod_w or H * 2.0
+    picture(slide, A / "podium.png", cx - pod_w / 2, bottom - 0.34 * pod_w * 554 / 1376, w=pod_w)
+    ws = [H * ar for _, ar in packs]
+    tot = sum(ws) + gap * (len(ws) - 1)
+    if drop:
+        dh = H * 0.4
+        picture(slide, A / "drop.png", cx - dh * 848 / 995 / 2, bottom - H - dh * 0.55, h=dh)
+    x = cx - tot / 2
+    for (f, ar), w in zip(packs, ws):
+        picture(slide, A / f, x, bottom - H, h=H)
+        x += w + gap
+
+
+STILL = ("pack_stillavit_set.png", 503 / 744)
+INTENS = ("pack_intensiv_set.png", 746 / 999)
+C = A / "client"
+R_ = ("®", {"sup": True})
+
+
+def slide_01(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s, "bg_alt.jpg")
+    picture(s, C / "logo_nizhpharm.png", 90, 70, h=64)
+    fr = box(s, 110, 290, 560, 140)
+    line(fr, "FFFFFF", 1.25, dash="sysDash", alpha=85)
+    text(s, 140, 290, 520, 140, ["ОТ УВЛАЖНЕНИЯ", "ДО ЗАЖИВЛЕНИЯ:"], size=32, align=PP_ALIGN.LEFT, line_spacing=1.05)
+    text(s, 110, 450, 900, 70, "ЛИНЕЙКА", size=36, align=PP_ALIGN.LEFT)
+    text(s, 104, 515, 1000, 150, [[("СТИЛЛАВИТ", {}), ("®", {"sup": True, "size": 40})]], size=88,
+         align=PP_ALIGN.LEFT)
+    ln = box(s, 110, 690, 820, 3)
+    gradient(ln, [(0, "BFE9FF", 90), (100, "FFFFFF", 0)])
+    podium_with(s, 1400, 880, 470, [STILL, INTENS], pod_w=900)
+    footnote(s, "Информация предназначена для медицинских и фармацевтических работников", size=11)
+    return s
+
+
+def slide_04(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, "КАПЕЛЬ МНОГО", "— КАК ВЫБРАТЬ ПРАВИЛЬНО?")
+    items = [("ic_one_drop", "1 КОМПОНЕНТ", False), ("ic_two_drops", "2 КОМПОНЕНТА", False),
+             ("ic_many", "МНОГО КОМПОНЕНТОВ", True)]
+    xs = [480, 960, 1440]
+    cy = 440
+    for i in range(2):
+        connector(s, xs[i] + 170, cy, xs[i + 1] - 170, cy, arrow=True, dots=False, alpha=70)
+    for (ic, lab, ok), cx in zip(items, xs):
+        icon(s, ic, cx, cy, 290)
+        badge(s, cx + 106, cy - 106, 40, ok)
+        tab(s, cx - 220, 640, 440, 84, lab, size=21, color=WHITE if not ok else YELLOW)
+    plaque(s, 460, 840, 1000, 110, "1–2 КОМПОНЕНТА НЕДОСТАТОЧНО", size=32)
+    return s
+
+
+def _case_title(s, after):
+    title(s, "СУХОЙ ГЛАЗ", "— ПАЦИЕНТ Л., 51 ГОД")
+    lab = "ПОСЛЕ ПРИМЕНЕНИЯ СТИЛЛАВИТА" if after else "ДО ПРИМЕНЕНИЯ СТИЛЛАВИТА"
+    tab(s, 660, 168, 600, 60, lab, size=20, color=YELLOW if after else WHITE)
+
+
+def slide_05(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    _case_title(s, False)
+    h = 420
+    w1, w2 = h * 800 / 452, h * 842 / 635
+    x0 = (1920 - w1 - w2 - 40) / 2
+    photo_frame(s, C / "u_5_65.png", x0, 255, w1, h)
+    photo_frame(s, C / "u_5_75.png", x0 + w1 + 40, 255, w2, h)
+    y, hh = 720, 230
+    blocks = [(80, 680), (790, 560), (1380, 460)]
+    for bx, bw in blocks:
+        panel(s, bx, y, bw, hh)
+    icon(s, "ic_eye_tired", 165, y + hh / 2, 130)
+    text(s, 245, y + 20, 490, 50, "ЖАЛОБЫ:", size=20, align=PP_ALIGN.LEFT)
+    text(s, 245, y + 66, 490, 150, "на зрительную усталость, покраснение обоих глаз, ощущение периодического "
+         "тумана и плёнки перед обоими глазами", size=16, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP)
+    icon(s, "ic_monitor", 875, y + hh / 2, 130)
+    text(s, 955, y + 22, 375, 44, "РАБОТАЕТ ЗА КОМПЬЮТЕРОМ", size=15, align=PP_ALIGN.LEFT)
+    text(s, 955, y + 70, 370, 84, "10 ЧАСОВ", size=42, align=PP_ALIGN.LEFT, color=YELLOW)
+    text(s, 955, y + 158, 370, 44, "в день, ежедневно", size=17, bold=False, align=PP_ALIGN.LEFT)
+    icon(s, "ic_acuity", 1465, y + hh / 2, 130)
+    text(s, 1545, y + 40, 280, 100, "0,8", size=56, align=PP_ALIGN.LEFT, color=YELLOW)
+    text(s, 1545, y + 140, 280, 50, "острота зрения", size=18, bold=False, align=PP_ALIGN.LEFT)
+    return s
+
+
+def slide_06(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    _case_title(s, True)
+    h = 400
+    w1, w2 = h * 800 / 412, h * 512 / 452
+    x0 = (1920 - w1 - w2 - 40) / 2
+    photo_frame(s, C / "u_6_84.png", x0, 255, w1, h)
+    photo_frame(s, C / "u_6_85.png", x0 + w1 + 40, 255, w2, h)
+    podium_with(s, 420, 905, 250, [STILL], pod_w=400, drop=False)
+    tab(s, 720, 720, 1120, 90, [[("СТИЛЛАВИТ", {}), R_, (" — 3 РАЗА В ДЕНЬ, 2 НЕДЕЛИ:", {})]], size=26)
+    plaque(s, 720, 850, 545, 100, ["СТАБИЛИЗАЦИЯ", "СЛЁЗНОЙ ПЛЁНКИ"], size=21)
+    plaque(s, 1295, 850, 545, 100, ["УМЕНЬШЕНИЕ", "ПОКРАСНЕНИЯ ГЛАЗ"], size=21)
+    return s
+
+
+def slide_08(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, [("ВАЖНО!", {"color": YELLOW})], "НАЛИЧИЕ ХОНДРОИТИНА СУЛЬФАТА",
+          line2="ДЕЙСТВИЕ НА ГЛАЗНУЮ ПОВЕРХНОСТЬ")
+    cx, cy, r = 960, 590, 165
+    left = [("ic_collagen_link", "СВЯЗЬ С ПОВРЕЖДЁННЫМИ КОЛЛАГЕНОВЫМИ ЧАСТЯМИ РОГОВИЦЫ"),
+            ("ic_fibers", "ОРГАНИЗАЦИЯ ПРОТОФИБРИЛЛ В ФИБРИЛЛЫ И ВОЛОКНА КОЛЛАГЕНА"),
+            ("ic_clear_cornea", "ЗАЖИВЛЕНИЕ БЕЗ ИЗЛИШНЕГО РУБЦЕВАНИЯ, ПРЕДОТВРАЩЕНИЕ ПОМУТНЕНИЯ РОГОВИЦЫ")]
+    right = [("ic_inflammation_down", "СНИЖЕНИЕ ВОСПАЛЕНИЯ"),
+             ("ic_mediators_down", "УМЕНЬШЕНИЕ ХЕМОАТТРАКЦИИ МЕДИАТОРОВ ВОСПАЛЕНИЯ"),
+             ("ic_gag_up", "СТИМУЛЯЦИЯ СОБСТВЕННЫХ ГЛИКОЗАМИНОГЛИКАНОВ — РЕГУЛЯЦИЯ ЗАЖИВЛЕНИЯ")]
+    ys = [355, 590, 825]
+    import math
+    for side, items in ((-1, left), (1, right)):
+        ix = cx + side * 380
+        for (ic, lab), y in zip(items, ys):
+            ang = math.atan2(y - cy, ix - cx)
+            connector(s, ix - side * 68, y, cx + (r + 12) * math.cos(ang), cy + (r + 12) * math.sin(ang), alpha=75)
+            icon(s, ic, ix, y, 130)
+            if side < 0:
+                plaque(s, 50, y - 75, 460, 150, lab, size=16, align=PP_ALIGN.LEFT, flip=True, pad=24)
+            else:
+                plaque(s, 1410, y - 75, 460, 150, lab, size=16, align=PP_ALIGN.LEFT, pad=24)
+    photo_circle(s, A / "mol_big.png", cx, cy, r, ring_w=5)
+    tab(s, cx - 210, cy + r + 30, 420, 64, "ХОНДРОИТИНА СУЛЬФАТ", size=18)
+    footnote(s, ["Тахчиди Е.Х., Горбунова К.С. Применение сульфатированных гликозаминогликанов в офтальмологии. "
+                 "ФГБУ «МНТК «Микрохирургия глаза» им. акад. С.Н. Фёдорова» Минздрава России.",
+                 "Анисимов С.И. Основные механизмы протекции тканей глаза с применением сульфатированных "
+                 "гликозаминогликанов. Экспериментальные исследования // Глаукома. 2007. № 2. С. 23–27.",
+                 "Meier S., Hay E.D. Stimulation of extracellular matrix synthesis in the developing cornea by "
+                 "glycosaminoglycans. Proc Natl Acad Sci USA. 1974;71(6):2310–2313."], y=985, size=8)
+    return s
+
+
+def slide_09(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, "ДОПРОДАЖА", "К АНТИГЛАУКОМНЫМ КАПЛЯМ",
+          line2=[("ДЕЙСТВИЕ БАХ", {}), ("*", {"sup": True}), (" НА ПЕРЕДНЮЮ ПОВЕРХНОСТЬ ГЛАЗА", {})])
+    rows = [("0,1–0,05%", "ВЫЗЫВАЮТ МГНОВЕННЫЙ ЛИЗИС КОНЪЮНКТИВЫ"),
+            ("0,01%", "ГИБЕЛЬ КЛЕТОК В ТЕЧЕНИЕ 24 ЧАСОВ"),
+            ("0,005–0,0001%", "ТОРМОЗИТ РОСТ И РАЗВИТИЕ КЛЕТОК И ЗАПУСКАЕТ ПРОЦЕСС ИХ ГИБЕЛИ В ТЕЧЕНИЕ 24–72 Ч")]
+    for i, (v, t) in enumerate(rows):
+        y = 265 + i * 225
+        tab(s, 80, y, 410, 170, [[("РАСТВОР БАХ", {"size": 16, "color": "BFEFFF"})], [(v, {})]], size=32)
+        plaque(s, 510, y, 700, 170, t, size=22, align=PP_ALIGN.LEFT, pad=36)
+    photo_circle(s, A / "ph_red_eye.png", 1530, 600, 290, ring_w=5)
+    footnote(s, ["* Бензалкония хлорид.",
+                 "Epstein S.P., Ahdoot M., Marcus E., Asbell P.A. Comparative toxicity of preservatives on immortalized "
+                 "corneal and conjunctival epithelial cells. J Ocul Pharmacol Ther. 2009;25(2):113–119. "
+                 "doi: 10.1089/jop.2008.0098."], y=1000, size=9)
+    return s
+
+
+def slide_10(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, [("ПРОФИЛАКТИКА ДЕЙСТВИЯ БАХ", {}), ("*", {"sup": True})], line2="ПАЦИЕНТКА Н., 50 ЛЕТ")
+    w, h = 560, 360
+    tab(s, 80, 250, 200, 56, "ДО", size=22)
+    photo_frame(s, C / "u_10_141.png", 80, 320, w, h)
+    tab(s, 1280, 250, 200, 56, "ИТОГ", size=22, color=YELLOW)
+    photo_frame(s, C / "u_10_142.png", 1280, 320, w, h)
+    tab(s, 700, 250, 520, 56, [[("СТИЛЛАВИТ", {}), R_, (" ИНТЕНСИВ", {"color": YELLOW})]], size=22)
+    bubble(s, 830, 470, 100, "4", ["РАЗА В ДЕНЬ"], small_size=14)
+    bubble(s, 1090, 470, 100, "7", ["ДНЕЙ"], small_size=14)
+    connector(s, 650, 470, 728, 470, dots=False, alpha=70)
+    connector(s, 932, 470, 988, 470, dots=False, alpha=70)
+    connector(s, 1192, 470, 1268, 470, arrow=True, dots=False, alpha=70)
+    plaque(s, 680, 600, 560, 100, ["ЗА 30 МИНУТ ДО ИНСТИЛЛЯЦИЙ", "ЛАТАНОПРОСТА"], size=19)
+    podium_with(s, 960, 960, 220, [INTENS], pod_w=400, drop=False)
+    footnote(s, "* Бензалкония хлорид.", size=10, align=PP_ALIGN.LEFT)
+    return s
+
+
+def slide_11(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, "ТРАВМАТИЧЕСКОЕ ПОРАЖЕНИЕ", "РОГОВИЦЫ")
+    xs = [250, 605, 960, 1315, 1670]
+    cy, r = 390, 140
+    for i in range(4):
+        connector(s, xs[i] + r + 14, cy, xs[i + 1] - r - 14, cy, arrow=True, dots=False, alpha=75)
+    for i, x in enumerate(xs, 1):
+        photo_circle(s, C / f"trauma_{i}.png", x, cy, r, ring_w=4 if i < 5 else 6)
+    tab(s, xs[-1] - 110, cy + r + 30, 220, 60, "ИТОГ", size=24, color=YELLOW)
+    podium_with(s, 700, 960, 260, [INTENS], pod_w=460, drop=False)
+    bubble(s, 1100, 810, 110, "6", ["РАЗ В ДЕНЬ"], big_size=52)
+    bubble(s, 1400, 810, 110, "1", ["МЕСЯЦ"], big_size=52)
+    connector(s, 900, 810, 986, 810, dots=False, alpha=70)
+    connector(s, 1214, 810, 1286, 810, dots=False, alpha=70)
+    return s
+
+
+def slide_12(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, "ЗАЖИВЛЕНИЕ", "ПРИ ТРАВМАХ РОГОВИЦЫ", line2="И ПОСЛЕ ОПЕРАЦИЙ")
+    comps = [("mol_hyaluronate", "НАТРИЯ ГИАЛУРОНАТ",
+              ["Связывает молекулы воды (увлажняет), усиливает миграцию клеток в очаг воспаления",
+               "Улучшает секрецию всех компонентов слезы, начиная с муцинового"]),
+             ("mol_panthenol", "D-ПАНТЕНОЛ",
+              ["Стимулирует репаративные процессы в тканях глазной поверхности после перенесённого воспаления"]),
+             ("mol_chondroitin", "ХОНДРОИТИНА СУЛЬФАТ НАТРИЯ",
+              ["Оказывает противовоспалительное, противоотёчное действие, снижает рубцевание",
+               "Уменьшает отёк, механическое сдавление протоков желёз, рубцовые изменения тканей конъюнктивы, "
+               "особенно при вирусных конъюнктивитах"])]
+    for i, (mol, name, bullets) in enumerate(comps):
+        y = 225 + i * 250
+        photo_circle(s, A / f"{mol}.png", 170, y + 100, 88)
+        plaque(s, 290, y, 640, 58, name, size=19, align=PP_ALIGN.LEFT)
+        text(s, 300, y + 68, 920, 170, [[("•  " + b, {})] for b in bullets], size=15, bold=False,
+             align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, line_spacing=1.05)
+    podium_with(s, 1560, 860, 460, [INTENS], pod_w=700)
+    footnote(s, "Майчук Д.Ю., Лошкарева А.О. Особенности терапии пациентов с синдромом сухого глаза, в том числе "
+                "с нарушением эпителизации роговицы. Офтальмология. 2019;16(4):529–536. "
+                "https://doi.org/10.18008/1816-5095-2019-4-529-536", size=9)
+    return s
+
+
+def slide_14(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, "ДЛЯ КОГО")
+    cols = [(80, [[("СТИЛЛАВИТ", {}), R_], [("ДЛЯ УВЛАЖНЕНИЯ", {"size": 17, "color": "BFEFFF"})]], STILL,
+             [("ph_rub_eye", [[("ПРИ ПЕРВЫХ ПРИЗНАКАХ СИНДРОМА «СУХОГО ГЛАЗА»", {}), ("*", {"sup": True})]]),
+              ("ph_eye_healthy", [[("ПРОФИЛАКТИКА РУБЦЕВАНИЯ ДО ОПЕРАЦИИ", {}), ("**", {"sup": True})]]),
+              ("ph_office", [[("УСТАЛОСТЬ ГЛАЗ ПРИ ДЛИТЕЛЬНОЙ РАБОТЕ НА КОМПЬЮТЕРЕ, ПЕРЕД ТЕЛЕВИЗОРОМ, "
+                               "ПЛАНШЕТОМ, МОБИЛЬНЫМ ТЕЛЕФОНОМ", {})]])]),
+            (1000, [[("СТИЛЛАВИТ", {}), R_, (" ИНТЕНСИВ", {"color": YELLOW})],
+                    [("ДЛЯ ЗАЖИВЛЕНИЯ", {"size": 17, "color": "BFEFFF"})]], INTENS,
+             [("ph_damaged_eye", [[("ПРИ ПОВРЕЖДЕНИЯХ, ТРАВМАХ РОГОВИЦЫ", {}), ("***", {"sup": True})]]),
+              ("ph_exam", [[("ПОСЛЕ ОФТАЛЬМОЛОГИЧЕСКИХ ХИРУРГИЧЕСКИХ ОПЕРАЦИЙ", {}), ("***", {"sup": True})]]),
+              ("ph_red_eye", [[("ПРИ РАЗЛИЧНЫХ КОНЪЮНКТИВИТАХ И КЕРАТИТАХ", {}), ("***", {"sup": True})]])])]
+    for x0, head, pack, items in cols:
+        tab(s, x0, 180, 840, 96, head, size=26)
+        for i, (ph, lab) in enumerate(items):
+            y = 320 + i * 220
+            photo_circle(s, A / f"{ph}.png", x0 + 88, y + 75, 85)
+            plaque(s, x0 + 195, y, 645, 150, lab, size=16, align=PP_ALIGN.LEFT, pad=28)
+    footnote(s, ["* Яни Е.В., Селиверстова К.Е. Слезозаменители комплексного состава в лечении синдрома «сухого глаза». "
+                 "Российский офтальмологический журнал. 2018;11(3). DOI: 10.21516/2072-0076-2018-11-3",
+                 "** Makashova N.V., Vasilyeva A.E., Kolosova O.Yu. Three-component tear substitute as preoperative support "
+                 "in glaucoma surgery. Russian Annals of Ophthalmology. 2024;140(3):51–58. (In Russ.)",
+                 "*** В составе комплексной терапии."], y=985, size=8)
+    return s
+
+
+def slide_15(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    background(s)
+    title(s, [("ПРАКТИЧЕСКИЕ СОВЕТЫ", {}), ("*", {"sup": True})])
+    tips = [("ic_shield_drop", "ЗАЩИТА ДО ИНСТИЛЛЯЦИИ ДРУГИХ КАПЕЛЬ",
+             "При симптомах сухого глаза, токсическом конъюнктивите, особенно при гиперемии век, закапывать "
+             "СТИЛЛАВИТ® ИНТЕНСИВ за 30 минут до инстилляции гипотензивных капель"),
+            ("ic_sunrise", "УТРЕННИЙ РИТУАЛ ВОССТАНОВЛЕНИЯ",
+             "У пациентов с повреждением поверхности глаза или после офтальмохирургии начинать день с обильного "
+             "промывания конъюнктивального мешка СТИЛЛАВИТОМ®. После хирургии использовать СТИЛЛАВИТ® ИНТЕНСИВ"),
+            ("ic_wind", "ЗАЩИТА ОТ ВНЕШНЕЙ СРЕДЫ",
+             "Закапывать СТИЛЛАВИТ® дополнительно перед выходом на улицу для уменьшения слезотечения"),
+            ("ic_pupil", "ПОДГОТОВКА К МИДРИАТИКАМ",
+             "До инстилляции мидриатиков использовать СТИЛЛАВИТ® для снижения ощущения жжения и дискомфорта, "
+             "особенно у детей")]
+    for i, (ic, head, body) in enumerate(tips):
+        y = 178 + i * 200
+        icon(s, ic, 150, y + 95, 140)
+        p = box(s, 240, y + 8, 1000, 178)
+        gradient(p, [(0, "FFFFFF", 96), (70, "DCE9FF", 90), (100, "B8D4FF", 55)])
+        text(s, 268, y + 16, 950, 162, [[(head, {"size": 18})], [(body, {"bold": False, "size": 15})]],
+             size=16, color=NAVY, align=PP_ALIGN.LEFT, line_spacing=1.05)
+    podium_with(s, 1560, 860, 400, [STILL, INTENS], pod_w=640)
+    footnote(s, "* Методические рекомендации на основе клинических наблюдений и практики к.м.н. А.Е. Васильевой.",
+             size=10)
+    return s
+
+
+def client_slide(prs, n):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    picture(s, A / "client_slides" / f"s-{n:02d}.jpg", 0, 0, 1920, 1080)
+    return s
+
+
+OURS = {1: slide_01, 4: slide_04, 5: slide_05, 6: slide_06, 8: slide_08, 9: slide_09, 10: slide_10,
+        11: slide_11, 12: slide_12, 13: slide_13, 14: slide_14, 15: slide_15}
+
+
+def new_prs():
     prs = Presentation()
     prs.slide_width, prs.slide_height = px(1920), px(1080)
-    slide_13(prs)
-    out = W / "out" / "Stillavit_slides.pptx"
-    out.parent.mkdir(exist_ok=True)
-    prs.save(out)
-    print(out)
+    return prs
+
+
+def main():
+    import sys
+    out = W / "out"
+    out.mkdir(exist_ok=True)
+    only = [int(a) for a in sys.argv[1:]]
+    if only:  # быстрый просмотр отдельных слайдов
+        prs = new_prs()
+        for n in only:
+            OURS[n](prs)
+        prs.save(out / "Stillavit_slides.pptx")
+        print(out / "Stillavit_slides.pptx")
+        return
+    prs = new_prs()
+    for n in sorted(OURS):
+        OURS[n](prs)
+    prs.save(out / "Стиллавит_переделанные_12_слайдов.pptx")
+    prs = new_prs()
+    for n in range(1, 16):
+        OURS[n](prs) if n in OURS else client_slide(prs, n)
+    prs.save(out / "Стиллавит_ФК_1кв_2027_полная.pptx")
+    print("ok")
 
 
 if __name__ == "__main__":

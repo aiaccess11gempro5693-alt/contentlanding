@@ -7,8 +7,7 @@ KEY = os.environ.get("COMETAPI", "proxy-injected")
 def post(url, body):
     req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + KEY})
     return json.load(urllib.request.urlopen(req, timeout=300))
-for j in jobs:
-    if only and j["id"] not in only: continue
+def run(j):
     out = base / j["out"]; out.parent.mkdir(parents=True, exist_ok=True)
     parts = [{"text": j["prompt"]}]
     for r in j.get("refs", []):
@@ -24,3 +23,10 @@ for j in jobs:
                 fn = out if n == 0 else out.with_name(out.stem + f"_{n}" + out.suffix)
                 open(fn, "wb").write(base64.b64decode(data["data"])); n += 1; print("saved", fn)
     if not n: print("NO IMAGE", j["id"], json.dumps(d)[:500])
+
+from concurrent.futures import ThreadPoolExecutor
+todo = [j for j in jobs if not only or j["id"] in only]
+def safe(j):
+    try: run(j)
+    except Exception as e: print("ERROR", j["id"], e)
+with ThreadPoolExecutor(6) as ex: list(ex.map(safe, todo))

@@ -18,5 +18,175 @@
    "ref/drop_crop.png"
   ],
   "prompt": "A single glowing water droplet made of luminous cyan-turquoise light, like a hologram crystal drop, in the same style as the reference image: bright cyan rim light, inner sparkles, soft neon glow around it. Centered, occupies about 45% of image height, teardrop shape pointing up. Pure solid black background (#000000), nothing else, no text."
+ },
+ {
+  "id": "ic_one_drop",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_one_drop_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a single water drop."
+ },
+ {
+  "id": "ic_two_drops",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_two_drops_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: two water drops side by side."
+ },
+ {
+  "id": "ic_many",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_many_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a cluster of several small molecules and drops connected together (complex formula)."
+ },
+ {
+  "id": "ic_monitor",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_monitor_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a computer monitor with a small clock."
+ },
+ {
+  "id": "ic_eye_tired",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_eye_tired_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a tired half-closed eye with small wavy fog lines."
+ },
+ {
+  "id": "ic_acuity",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_acuity_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: an eye chart (Snellen chart) with rows of small bars."
+ },
+ {
+  "id": "ic_collagen_link",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_collagen_link_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a damaged fiber strand being connected by a small link/clip."
+ },
+ {
+  "id": "ic_fibers",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_fibers_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: thin parallel fibers twisting into a strong braided fiber bundle."
+ },
+ {
+  "id": "ic_clear_cornea",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_clear_cornea_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: an eye with a small protective shield, clear cornea."
+ },
+ {
+  "id": "ic_inflammation_down",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_inflammation_down_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a small flame with a downward arrow next to it."
+ },
+ {
+  "id": "ic_mediators_down",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_mediators_down_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: small cells with signal waves, crossed by a downward arrow."
+ },
+ {
+  "id": "ic_gag_up",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_gag_up_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a chain of hexagon molecule rings with an upward arrow."
+ },
+ {
+  "id": "ic_shield_drop",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_shield_drop_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a shield with a water drop inside."
+ },
+ {
+  "id": "ic_sunrise",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_sunrise_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: a sunrise over a horizon with rays."
+ },
+ {
+  "id": "ic_wind",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_wind_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: wind lines blowing with small dust particles, outdoor weather."
+ },
+ {
+  "id": "ic_pupil",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/ic_pupil_black.png",
+  "refs": [
+   "ref/icon_style.png"
+  ],
+  "prompt": "Neon icon in exactly the same style as the reference image: a thin white line pictogram inside a glowing cyan-turquoise neon circle ring with soft cyan glow, dark navy disc inside the ring. Centered, ring occupies about 80% of the image. Pure solid black background (#000000) outside the ring glow. No text, no letters, no numbers. The pictogram shows: an eye with a strongly dilated (widened) pupil."
+ },
+ {
+  "id": "mol_big",
+  "model": "gemini-3-pro-image",
+  "aspect": "1:1",
+  "out": "gen/mol_big.png",
+  "refs": [
+   "assets/mol_chondroitin.png"
+  ],
+  "prompt": "High-resolution version of the reference image: a glossy transparent blue sphere containing a 3D ball-and-stick molecule (white, light blue and dark blue atoms, one golden sulfur atom), soft light-blue bubbles background inside the sphere. The sphere fills the whole square frame edge to edge. Photorealistic 3D render, sharp details, no text."
  }
 ]
