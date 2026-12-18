@@ -377,9 +377,9 @@ def slide_01(prs):
     background(s, "bg_alt.jpg")
     picture(s, C / "logo_nizhpharm_ru.png", 80, 60, h=78)
     CX = 510  # центр левой колонки, всё выровнено по нему
-    fr = box(s, CX - 280, 280, 560, 150)
+    fr = box(s, CX - 290, 262, 580, 182)
     line(fr, "FFFFFF", 1.25, dash="sysDash", alpha=85)
-    text(s, CX - 280, 280, 560, 150, ["ОТ УВЛАЖНЕНИЯ", "ДО ЗАЖИВЛЕНИЯ:"], size=34, line_spacing=1.05)
+    text(s, CX - 290, 262, 580, 182, ["ОТ УВЛАЖНЕНИЯ", "ДО ЗАЖИВЛЕНИЯ:"], size=34, line_spacing=1.0)
     text(s, CX - 450, 462, 900, 64, "ЛИНЕЙКА", size=36, wrap=False)
     text(s, CX - 450, 522, 900, 130, [[("СТИЛЛАВИТ", {}), ("®", {"sup": True, "size": 36})]], size=76, wrap=False)
     ln = box(s, CX - 330, 680, 660, 3)
