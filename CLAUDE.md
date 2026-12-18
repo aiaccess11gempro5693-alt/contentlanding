@@ -111,7 +111,7 @@
 | Лендинг студии «Катализ» | корень (`concept/`, `interfaces/`) | `claude/exciting-ritchie-3g0i71` | прежний аккаунт | концепция, 8 направлений дизайна |
 | Нижфарм: SCORM-тренажёры (Левомеколь, Стиллавит) | репозиторий `n8n`, `docs/projects/nizhpharm-trainers/` | `claude/nizhpharm-trainers` | «Нижфарм: SCORM-тренажёры» | презентации по обоим брендам готовы, ждут клиента |
 | Новогодние открытки LifeScan | репозиторий `n8n`, `docs/projects/lifescan-ny-cards/` | `claude/lifescan-ny-cards` | [«LifeScan: новогодние открытки — правки»](https://claude.ai/code/session_018W6J4w8axhDVdueAaVD2ZS) | 11 открыток × 2 формата и презентация v3 готовы; правки и утверждение, клиенту к 16.12 |
-| Нижфарм / Стиллавит: слайды в стиле ролика | `projects/nizhpharm-stillavit-slides/` | `claude/nizhpharm-stillavit-slides` | CHAT_LINK | старт 18.12.2026, финал до конца года |
+| Нижфарм / Стиллавит: слайды в стиле ролика | `projects/nizhpharm-stillavit-slides/` | `claude/nizhpharm-stillavit-slides` | [«Нижфарм / Стиллавит: слайды в стиле ролика»](https://claude.ai/code/session_018W6J4xuethzV26YpqS4bYe) | старт 18.12.2026, финал до конца года |
 | Промомед: CLM | `projects/promomed-clm/` | `claude/promomed-clm` | [«Промомед: CLM»](https://claude.ai/code/session_018W6J4wFmZvQ8iB4BpiYTBF) | старт 14.12.2026 |
 
 ## 10. Люди
