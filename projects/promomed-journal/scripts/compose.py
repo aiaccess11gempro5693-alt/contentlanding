@@ -53,7 +53,7 @@ pg.show_pdf_page(f.Rect(40,r1+ROW/2-12.1,40+89.9,r1+ROW/2+12.1),src,PN,clip=f.Re
 pg.show_pdf_page(f.Rect(410,r1-2,557,r1+62),src,PN,clip=f.Rect(410,679,557,743))                         # «Инструкция…» + QR
 pg.insert_font(fontname='FootR',fontfile=FR)
 y=r1+7.0
-for t in LEGAL: pg.insert_text((160,y),t,fontname='FootR',fontfile=FR,fontsize=8,color=FOOT); y+=10.1
+for t in LEGAL: pg.insert_text((406-tw(t,8),y),t,fontname='FootR',fontfile=FR,fontsize=8,color=FOOT); y+=10.1
 put_foot(pg,lines,SZ,40,BOTTOM)
 out.save(OUT,garbage=4,deflate=True)
 print('footer top',round(fT,1),'shift D',round(D,1),'lines',len(lines))
