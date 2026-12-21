@@ -9,7 +9,9 @@ P2W1=180.51-40.4   # ширина «С 10 ДНЯ ТЕРАПИИ¹» на стр.
 P2W2=331.1-220.0   # ширина «ЧЕРЕЗ 1 МЕСЯЦ»
 OUT=sys.argv[1]
 SWAP=len(sys.argv)>2 and sys.argv[2] in ('swap','swap11')
-FIT=len(sys.argv)>2 and sys.argv[2]=='swap11'
+FIT=len(sys.argv)>2 and sys.argv[2] in ('swap11','print1')
+PRINT1=len(sys.argv)>2 and sys.argv[2]=='print1'
+if PRINT1: SWAP=True
 
 def spans(page):
     r=[]
@@ -45,6 +47,12 @@ REFS=[('1','Курушина О.В., Думцев В.В. Астения у мо�
  ('3','Инструкция по медицинскому применению препарата Брейнмакс®, ЛП-№(013143)-(РГ-RU) от 12.01.2026; раствор для внутривенного и внутримышечного введения, ЛП-№(010256)-(РГ-RU) от 21.05.2025.'),
  ('','ООО «ПРОМОМЕД ДМ». 129090, г. Москва, пр-т Мира, д. 13, стр. 1. Тел.: +7\xa0495\xa0640-25-28')]
 
+REFS_P1=[REFS[0],
+ ('2','Живолупов С.А., Самарцев И.Н., Бутакова Ю.С., Литвиненко И.В. Эффективность и клинический профиль действия препарата Брейнмакс в терапии больных с цереброваскулярной патологией (наблюдательное исследование ЭКВИЛИБРИСТ). Нервные болезни. 2022; 3: 42-50. DOI: 10.24412/2226-0757-2022-12909'),
+ ('3','Инструкция по медицинскому применению препарата Брейнмакс, ЛП-№(010256)-(РГ-RU) от 21.05.2025.'),
+ ('4','Инструкция по медицинскому применению препарата Брейнмакс, ЛП-№(013143)-(РГ-RU) от 12.01.2026.'),
+ REFS[3]]
+if PRINT1: REFS=REFS_P1
 def footnotes(page, x0=40, x1=366, bottom=811.0, sz=4.0, lead=None, count=False):
     lead=lead or sz*1.26; supsz=sz*0.575
     lines=[]   # (sup, text) per line
@@ -108,7 +116,7 @@ def accent_scale(page,rect,refw):
 def baseline_of(d,s): return d['rect'].y0+(607.0-590.4)*s
 
 doc=f.open(SRC)
-for pn in range(5):
+for pn in ([0] if PRINT1 else range(5)):
     page=doc[pn]; P=pn+1
     remove_logo(doc,page)
     red=[]; todo=[]
@@ -205,6 +213,9 @@ for pn in range(5):
             text(page,C,ysub,'терапии','MB',8.0,align='center',sup='2',supsz=4.6,suprise=2.8)
         todo.append(t5)
     # --- применяем удаление
+    if PRINT1:
+        for s_ in spans(page):
+            if s_['text'].strip() in ('Комплексный нейрометаболический','препарат и антиоксидант') and 185<s_['bbox'][1]<222: red.append(f.Rect(s_['bbox']))
     if SWAP:
         for s_ in spans(page):
             if s_['text'].strip() in ('Инструкция по','применению') and s_['bbox'][1]>676: red.append(f.Rect(s_['bbox']))
@@ -234,5 +245,5 @@ for pn in range(5):
     else:
         page.insert_image(f.Rect(40,681.0,40+89.83,681.0+24.151),xref=29)
     print(P,'footnotes top',round(top,1))
-doc.subset_fonts(); doc.save(OUT,garbage=4,deflate=True)
+(doc.select([0]) if PRINT1 else None); doc.subset_fonts(); doc.save(OUT,garbage=4,deflate=True)
 print('saved',OUT)
