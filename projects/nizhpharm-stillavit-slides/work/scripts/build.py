@@ -205,6 +205,14 @@ def plaque(slide, x, y, w, h, label, size=18, align=PP_ALIGN.CENTER, flip=False,
 
 
 NOTE_SIZE = 9  # единый размер источников на всех слайдах
+APPROVAL = "POS-21.12.2028-2245"  # номер одобрения от клиента (21.12.2026)
+APPROVAL_ON = "first_last"  # "first_last" — первый и последний слайд, "all" — каждый слайд
+
+
+def approval(slide):
+    """Номер одобрения: мелко в правом нижнем углу, на одной линии с низом сносок."""
+    text(slide, 1560, 1030, 300, 32, APPROVAL, size=NOTE_SIZE, bold=False, color="C9D8FF",
+         align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.BOTTOM, wrap=False)
 
 
 def footnote(slide, lines, top=900):
@@ -718,13 +726,20 @@ def main():
         prs.save(out / "Stillavit_slides.pptx")
         print(out / "Stillavit_slides.pptx")
         return
+    def mark(prs):
+        sl = list(prs.slides)
+        for sld in (sl if APPROVAL_ON == "all" else [sl[0], sl[-1]]):
+            approval(sld)
+
     prs = new_prs()
     for n in sorted(OURS):
         OURS[n](prs)
+    mark(prs)
     prs.save(out / "Стиллавит_переделанные_11_слайдов.pptx")
     prs = new_prs()
     for n in range(1, 15):
         {**OURS, **CLIENT}[n](prs)
+    mark(prs)
     prs.save(out / "Стиллавит_ФК_1кв_2027_полная.pptx")
     print("ok")
 
