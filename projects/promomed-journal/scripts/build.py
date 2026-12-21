@@ -8,7 +8,8 @@ WHITE=(1,1,1); OR=(1,0x6a/255,0x2b/255); FOOT=(0xd9/255,0xde/255,0xf5/255)
 P2W1=180.51-40.4   # ширина «С 10 ДНЯ ТЕРАПИИ¹» на стр.2 (scale 1)
 P2W2=331.1-220.0   # ширина «ЧЕРЕЗ 1 МЕСЯЦ»
 OUT=sys.argv[1]
-SWAP=len(sys.argv)>2 and sys.argv[2]=='swap'
+SWAP=len(sys.argv)>2 and sys.argv[2] in ('swap','swap11')
+FIT=len(sys.argv)>2 and sys.argv[2]=='swap11'
 
 def spans(page):
     r=[]
@@ -44,8 +45,8 @@ REFS=[('1','Курушина О.В., Думцев В.В. Астения у мо�
  ('3','Инструкция по медицинскому применению препарата Брейнмакс®, ЛП-№(013143)-(РГ-RU) от 12.01.2026; раствор для внутривенного и внутримышечного введения, ЛП-№(010256)-(РГ-RU) от 21.05.2025.'),
  ('','ООО «ПРОМОМЕД ДМ». 129090, г. Москва, пр-т Мира, д. 13, стр. 1. Тел.: +7\xa0495\xa0640-25-28')]
 
-def footnotes(page, x0=40, x1=366, bottom=811.0, sz=4.0):
-    lead=sz*1.26; supsz=sz*0.575
+def footnotes(page, x0=40, x1=366, bottom=811.0, sz=4.0, lead=None, count=False):
+    lead=lead or sz*1.26; supsz=sz*0.575
     lines=[]   # (sup, text) per line
     for sup,t in REFS:
         words=t.split(' '); cur=''; first=True
@@ -56,6 +57,7 @@ def footnotes(page, x0=40, x1=366, bottom=811.0, sz=4.0):
                 lines.append((sup if first else '',cur)); first=False; cur=w
             else: cur=cand
         lines.append((sup if first else '',cur))
+    if count: return len(lines)
     y=bottom-(len(lines)-1)*lead
     top=y-sz
     for sup,t in lines:
@@ -215,7 +217,15 @@ for pn in range(5):
         draw_items(page,[it for g in hv['right'] for it in g[1]],-sh,WHITE,hv['W'].get('even_odd',True))
         draw_items(page,hv['O']['items'],-sh,hv['O']['fill'],hv['O'].get('even_odd',True))
     for t in todo: t()
-    top=footnotes(page)
+    if FIT:
+        Y0,Y1=756.91,807.79; best=None; sz=4.0
+        while sz<=8.0:
+            n=footnotes(page,sz=sz,count=True); ld=(Y1-Y0)/(n-1)
+            if 1.18<=ld/sz<=1.32: best=(sz,ld,n)
+            sz=round(sz+0.05,2)
+        top=footnotes(page,sz=best[0],lead=best[1],bottom=Y1); print('fit',best)
+    else:
+        top=footnotes(page)
     if SWAP:
         page.insert_image(f.Rect(40,680.2,100,740.2),xref=76)
         page.insert_text((108,688.5),'Инструкция по',fontname='MS',fontsize=8.5,color=WHITE)
