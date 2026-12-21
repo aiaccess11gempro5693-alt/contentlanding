@@ -204,9 +204,14 @@ def plaque(slide, x, y, w, h, label, size=18, align=PP_ALIGN.CENTER, flip=False,
     return text(slide, x + pad, y, w - 2 * pad, h, label, size=size, color=NAVY, align=align, bold=bold)
 
 
-def footnote(slide, lines, y=1000, size=9, align=PP_ALIGN.CENTER, x=80, w=1760):
-    text(slide, x, y, w, 1080 - y - 20, lines, size=size, bold=False, color="C9D8FF",
-         align=align, anchor=MSO_ANCHOR.BOTTOM)
+NOTE_SIZE = 9  # единый размер источников на всех слайдах
+
+
+def footnote(slide, lines, top=900):
+    """Источники: каждый с новой строки, по центру, обычными буквами, один шрифт и размер."""
+    lines = lines if isinstance(lines, list) else [lines]
+    text(slide, 80, top, 1760, 1062 - top, lines, size=NOTE_SIZE, bold=False, color="C9D8FF",
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM, line_spacing=1.0)
 
 
 # ---------------------------------------------------------------- слайды
@@ -377,12 +382,12 @@ def slide_01(prs):
     background(s, "bg_alt.jpg")
     picture(s, C / "logo_nizhpharm_ru.png", 80, 60, h=78)
     CX = 510  # центр левой колонки, всё выровнено по нему
-    fr = box(s, CX - 290, 262, 580, 182)
+    fr = box(s, CX - 290, 240, 580, 222)
     line(fr, "FFFFFF", 1.25, dash="sysDash", alpha=85)
-    text(s, CX - 290, 262, 580, 182, ["ОТ УВЛАЖНЕНИЯ", "ДО ЗАЖИВЛЕНИЯ:"], size=34, line_spacing=1.0)
-    text(s, CX - 450, 462, 900, 64, "ЛИНЕЙКА", size=36, wrap=False)
-    text(s, CX - 450, 522, 900, 130, [[("СТИЛЛАВИТ", {}), ("®", {"sup": True, "size": 36})]], size=76, wrap=False)
-    ln = box(s, CX - 330, 680, 660, 3)
+    text(s, CX - 290, 250, 580, 180, ["ОТ УВЛАЖНЕНИЯ", "ДО ЗАЖИВЛЕНИЯ:"], size=34, line_spacing=1.0)
+    text(s, CX - 450, 482, 900, 64, "ЛИНЕЙКА", size=36, wrap=False)
+    text(s, CX - 450, 540, 900, 130, [[("СТИЛЛАВИТ", {}), ("®", {"sup": True, "size": 36})]], size=76, wrap=False)
+    ln = box(s, CX - 330, 698, 660, 3)
     gradient(ln, [(0, "FFFFFF", 0), (50, "BFE9FF", 90), (100, "FFFFFF", 0)])
     podium_with(s, 1400, 850, 460, [STILL, INTENS], pod_w=860)
     return s
@@ -404,7 +409,7 @@ def slide_04(prs):
                                      [("ЧЕМ ИСКУССТВЕННЫЕ СЛЕЗЫ С ОДНИМ АКТИВНЫМ КОМПОНЕНТОМ", {}),
                                       ("1", {"sup": True})]], size=23)
     footnote(s, "1. Semp D. A., Beeson D., Sheppard A. L., Dutta D., Wolffsohn J. S. Artificial Tears: A Systematic "
-                "Review // Clinical Optometry. 2023. Vol. 15. P. 9–27. DOI: 10.2147/OPTO.S350185", size=9)
+                "Review // Clinical Optometry. 2023. Vol. 15. P. 9–27. DOI: 10.2147/OPTO.S350185")
     return s
 
 
@@ -440,7 +445,7 @@ def slide_05(prs):
     icon(s, "ic_acuity", 1465, y + hh / 2, 130)
     text(s, 1545, y + 40, 280, 100, "0.8", size=56, align=PP_ALIGN.LEFT, color=YELLOW)
     text(s, 1545, y + 140, 280, 50, "острота зрения", size=18, bold=False, align=PP_ALIGN.LEFT)
-    footnote(s, CASE, y=990, size=10)
+    footnote(s, CASE)
     return s
 
 
@@ -459,7 +464,7 @@ def slide_06(prs):
     tab(s, 720, 720, 1120, 90, "СТИЛЛАВИТ 3 РАЗА В ДЕНЬ 2 НЕДЕЛИ:", size=26)
     plaque(s, 720, 850, 545, 100, ["СТАБИЛИЗАЦИЯ", "СЛЕЗНОЙ ПЛЕНКИ"], size=21)
     plaque(s, 1295, 850, 545, 100, ["УМЕНЬШЕНИЕ", "ПОКРАСНЕНИЯ ГЛАЗ"], size=21)
-    footnote(s, CASE, y=995, size=9, align=PP_ALIGN.RIGHT, x=640, w=1200)
+    footnote(s, CASE)
     return s
 
 
@@ -489,12 +494,12 @@ def slide_08(prs):
                 plaque(s, 1410, y - 75, 460, 150, lab, size=16, align=PP_ALIGN.LEFT, pad=24)
     photo_circle(s, A / "mol_big.png", cx, cy, r, ring_w=5)
     tab(s, cx - 210, cy + r + 30, 420, 64, "ХОНДРОИТИН СУЛЬФАТ", size=18)
-    footnote(s, ["ТАХЧИДИ Е.Х., ГОРБУНОВА К.С. ФГБУ «МНТК «МИКРОХИРУРГИЯ ГЛАЗА ИМ. АКАД. С.Н. ФЕДОРОВА» МИНЗДРАВА "
-                 "РОССИИ E-MAIL: FILIAL-NAUKA@YANDEX.RU ПРИМЕНЕНИЕ СУЛЬФАТИРОВАННЫХ ГЛИКОЗАМИНОГЛИКАНОВ В ОФТАЛЬМОЛОГИИ",
-                 "АНИСИМОВ С.И. ОСНОВНЫЕ МЕХАНИЗМЫ ПРОТЕКЦИИ ТКАНЕЙ ГЛАЗА С ПРИМЕНЕНИЕМ СУЛЬФАТИРОВАННЫХ "
-                 "ГЛИКОЗАМИНОГЛИКАНОВ. ЭКСПЕРИМЕНТАЛЬНЫЕ ИССЛЕДОВАНИЯ // ГЛАУКОМА.– 2007.№2.– С. 23–27.",
+    footnote(s, ["Тахчиди Е.Х., Горбунова К.С. ФГБУ «МНТК «Микрохирургия глаза им. акад. С.Н. Федорова» Минздрава "
+                 "России E-mail: filial-nauka@yandex.ru Применение сульфатированных гликозаминогликанов в офтальмологии",
+                 "Анисимов С.И. Основные механизмы протекции тканей глаза с применением сульфатированных "
+                 "гликозаминогликанов. Экспериментальные исследования // Глаукома.– 2007.№2.– С. 23–27.",
                  "S. Meier, E.D. Hay. Stimulation of Extracellular Matrix Synthesis in the Developing Cornea by "
-                 "Glycosaminoglycans (epithelium/tissue interaction). Proc. Nat. Acad. Sci. pp. 2310-2313"], y=985, size=8)
+                 "Glycosaminoglycans (epithelium/tissue interaction). Proc. Nat. Acad. Sci. pp. 2310-2313"])
     return s
 
 
@@ -515,7 +520,7 @@ def slide_09(prs):
     footnote(s, ["*Бензалкония хлорид",
                  "Epstein SP, Ahdoot M, Marcus E, Asbell PA. Comparative toxicity of preservatives on immortalized corneal "
                  "and conjunctival epithelial cells. J Ocul Pharmacol Ther. 2009 Apr;25(2):113-9. "
-                 "doi: 10.1089/jop.2008.0098. PMID: 19284328; PMCID: PMC2958436."], y=1000, size=9)
+                 "doi: 10.1089/jop.2008.0098. PMID: 19284328; PMCID: PMC2958436."])
     return s
 
 
@@ -538,9 +543,8 @@ def slide_10(prs):
     connector(s, 932, 470, 988, 470, dots=False, alpha=70)
     connector(s, 1192, 470, 1268, 470, arrow=True, dots=False, alpha=70)
     plaque(s, 680, 600, 560, 100, ["ЗА 30 МИНУТ ДО ИНСТИЛЛЯЦИЙ", "ЛАТАНОПРОСТА"], size=19)
-    podium_with(s, 960, 960, 220, [INTENS], pod_w=400, drop=False)
-    footnote(s, "*бензалкония хлорид", size=10, align=PP_ALIGN.LEFT, w=400)
-    footnote(s, CASE, size=10, align=PP_ALIGN.RIGHT, x=1180, w=660, y=960)
+    podium_with(s, 960, 905, 190, [INTENS], pod_w=360, drop=False)
+    footnote(s, ["*бензалкония хлорид", CASE])
     return s
 
 
@@ -555,12 +559,12 @@ def slide_11(prs):
     for i, x in enumerate(xs, 1):
         photo_circle(s, C / f"trauma_{i}.png", x, cy, r, ring_w=4 if i < 5 else 6)
     tab(s, xs[-1] - 110, cy + r + 30, 220, 60, "ИТОГ", size=24, color=YELLOW)
-    podium_with(s, 700, 952, 260, [INTENS], pod_w=460, drop=False)
-    bubble(s, 1100, 810, 110, "6", ["РАЗ В ДЕНЬ"], big_size=52)
-    bubble(s, 1400, 810, 110, "1", ["МЕСЯЦ"], big_size=52)
-    connector(s, 900, 810, 986, 810, dots=False, alpha=70)
-    connector(s, 1214, 810, 1286, 810, dots=False, alpha=70)
-    footnote(s, CASE, size=10, align=PP_ALIGN.RIGHT, x=1000, w=840)
+    podium_with(s, 700, 905, 250, [INTENS], pod_w=440, drop=False)
+    bubble(s, 1100, 780, 110, "6", ["РАЗ В ДЕНЬ"], big_size=52)
+    bubble(s, 1400, 780, 110, "1", ["МЕСЯЦ"], big_size=52)
+    connector(s, 900, 780, 986, 780, dots=False, alpha=70)
+    connector(s, 1214, 780, 1286, 780, dots=False, alpha=70)
+    footnote(s, CASE)
     return s
 
 
@@ -586,7 +590,7 @@ def slide_12(prs):
     podium_with(s, 1598, 860, 440, [INTENS], pod_w=640)
     footnote(s, "Майчук Д.Ю., Лошкарева А.О. Особенности терапии пациентов с синдромом сухого глаза, в том числе "
                 "с нарушением эпителизации роговицы. Офтальмология. 2019;16(4):529–536. "
-                "https://doi.org/10.18008/1816-5095-2019-4-529-536", size=9)
+                "https://doi.org/10.18008/1816-5095-2019-4-529-536")
     return s
 
 
@@ -609,12 +613,12 @@ def slide_14(prs):
         for i, (ph, lab) in enumerate(items):
             y = 320 + i * 220
             photo_circle(s, A / f"{ph}.png", x0 + 88, y + 75, 85)
-            plaque(s, x0 + 195, y, 645, 150, lab, size=16, align=PP_ALIGN.LEFT, pad=28)
-    footnote(s, ["*ЯНИ Е.В., СЕЛИВЕРСТОВА К.Е. СЛЕЗОЗАМЕСТИТЕЛИ КОМПЛЕКСНОГО СОСТАВА В ЛЕЧЕНИИ СИНДРОМА «СУХОГО "
-                 "ГЛАЗА». РОССИЙСКИЙ ОФТАЛЬМОЛОГИЧЕСКИЙ ЖУРНАЛ. 2018; 11 (3): DOI: 10.21516/2072-0076-2018-11-3",
+            plaque(s, x0 + 195, y - 5, 645, 160, lab, size=15, align=PP_ALIGN.LEFT, pad=28)
+    footnote(s, ["*Яни Е.В., Селиверстова К.Е. Слезозаместители комплексного состава в лечении синдрома «сухого "
+                 "глаза». Российский офтальмологический журнал. 2018; 11 (3): DOI: 10.21516/2072-0076-2018-11-3",
                  "**Makashova NV, Vasillyeva AE, Kolosova OYu. Three-component tear substitute as preoperative support in "
                  "glaucoma surgery. Russian Annals of Ophthalmology. 2024;140(3):51-58. (In Russ.)",
-                 "*** В СОСТАВЕ КОМПЛЕКСНОЙ ТЕРАПИИ"], y=985, size=8)
+                 "*** В составе комплексной терапии"])
     return s
 
 
@@ -658,23 +662,27 @@ def animate(slide, n, mapping):
 
 def client_bg(prs, n):
     s = prs.slides.add_slide(prs.slide_layouts[6])
-    picture(s, A / "client_slides" / f"ret_s{n}.jpg", 0, 0, 1920, 1080)
+    picture(s, A / "client_slides" / f"ret_s{n}_clean.jpg", 0, 0, 1920, 1080)
     return s
 
 
 def slide_c2(prs):
     s = client_bg(prs, 2)
-    tab(s, 70, 760, 930, 96, [[("ВНИМАНИЕ!!!", {"color": YELLOW}), (" КАЖДЫЙ 2 СТРАДАЕТ ССГ", {}),
-                                ("*1", {"sup": True})]], size=26)
-    text(s, 70, 950, 1300, 66, ["**ССГ – синдром сухого глаза",
-                                "1. Егоров А. Е., Елисеева Т. О. Препараты гиалуроновой кислоты в лечении синдрома "
-                                "сухого глаза // РМЖ. Клиническая офтальмология. 2016;"],
-         size=9, bold=False, color="C9D8FF", align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.BOTTOM)
+    tab(s, 60, 760, 960, 96, [[("ВНИМАНИЕ!!!", {"color": YELLOW}), (" КАЖДЫЙ ВТОРОЙ СТРАДАЕТ ССГ", {}),
+                                ("*1", {"sup": True})]], size=22)
+    footnote(s, ["**ССГ – синдром сухого глаза",
+                 "1. Егоров А. Е., Елисеева Т. О. Препараты гиалуроновой кислоты в лечении синдрома сухого глаза "
+                 "// РМЖ. Клиническая офтальмология. 2016;",
+                 "2. Бржеский В. В. Синдром «Сухого глаза» - болезнь цивилизации: современные возможности диагностики "
+                 "и лечения // МС. 2013. №3."])
     return s
 
 
 def slide_c3(prs):
-    return client_bg(prs, 3)
+    s = client_bg(prs, 3)
+    footnote(s, "Горенков Р. В., Рябцева А. А., Агафонов Б. В. и др. Синдром сухого глаза в общей врачебной практике "
+                "// Эффективная фармакотерапия. 2019; Т. 15; 33: 30–36")
+    return s
 
 
 def slide_c7(prs):
@@ -682,6 +690,8 @@ def slide_c7(prs):
     fr = box(s, 60, 40, 300, 82)
     line(fr, "FFFFFF", 1.25, dash="sysDash", alpha=85)
     text(s, 60, 40, 300, 82, "РЕШЕНИЕ", size=30, color=YELLOW)
+    footnote(s, "Майчук Д.Ю., Лошкарева А.О. Особенности терапии пациентов с синдромом сухого глаза, в том числе "
+                "с нарушением эпителизации роговицы. Офтальмология. 2019;16(4):529–536")
     return s
 
 
