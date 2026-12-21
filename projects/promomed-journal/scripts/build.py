@@ -8,6 +8,7 @@ WHITE=(1,1,1); OR=(1,0x6a/255,0x2b/255); FOOT=(0xd9/255,0xde/255,0xf5/255)
 P2W1=180.51-40.4   # ширина «С 10 ДНЯ ТЕРАПИИ¹» на стр.2 (scale 1)
 P2W2=331.1-220.0   # ширина «ЧЕРЕЗ 1 МЕСЯЦ»
 OUT=sys.argv[1]
+SWAP=len(sys.argv)>2 and sys.argv[2]=='swap'
 
 def spans(page):
     r=[]
@@ -75,6 +76,7 @@ def remove_logo(doc,page):
     for x in page.get_contents():
         c=doc.xref_stream(x)
         c2,n=re.subn(rb'q\s+[-\d.\s]+cm\s*/Im29\s+Do\s+Q',b'',c)
+        if SWAP: c2,m=re.subn(rb'q\s+[-\d.\s]+cm\s*/Im76\s+Do\s+Q',b'',c2); assert m==1
         if n: doc.update_stream(x,c2); return True
     raise RuntimeError('logo not found')
 
@@ -201,6 +203,9 @@ for pn in range(5):
             text(page,C,ysub,'терапии','MB',8.0,align='center',sup='2',supsz=4.6,suprise=2.8)
         todo.append(t5)
     # --- применяем удаление
+    if SWAP:
+        for s_ in spans(page):
+            if s_['text'].strip() in ('Инструкция по','применению') and s_['bbox'][1]>676: red.append(f.Rect(s_['bbox']))
     for r in red: page.add_redact_annot(r,fill=False)
     page.apply_redactions(images=f.PDF_REDACT_IMAGE_NONE,graphics=f.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,text=f.PDF_REDACT_TEXT_REMOVE)
     fonts(page)
@@ -211,7 +216,13 @@ for pn in range(5):
         draw_items(page,hv['O']['items'],-sh,hv['O']['fill'],hv['O'].get('even_odd',True))
     for t in todo: t()
     top=footnotes(page)
-    page.insert_image(f.Rect(40,681.0,40+89.83,681.0+24.151),xref=29)
+    if SWAP:
+        page.insert_image(f.Rect(40,680.2,100,740.2),xref=76)
+        page.insert_text((108,688.5),'Инструкция по',fontname='MS',fontsize=8.5,color=WHITE)
+        page.insert_text((108,698.8),'применению',fontname='MS',fontsize=8.5,color=WHITE)
+        page.insert_image(f.Rect(556-89.83,681.0,556,681.0+24.151),xref=29)
+    else:
+        page.insert_image(f.Rect(40,681.0,40+89.83,681.0+24.151),xref=29)
     print(P,'footnotes top',round(top,1))
-doc.save(OUT,garbage=3,deflate=True)
+doc.subset_fonts(); doc.save(OUT,garbage=4,deflate=True)
 print('saved',OUT)
