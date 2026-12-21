@@ -112,7 +112,7 @@
 | Нижфарм: SCORM-тренажёры (Левомеколь, Стиллавит) | репозиторий `n8n`, `docs/projects/nizhpharm-trainers/` | `claude/nizhpharm-trainers` | «Нижфарм: SCORM-тренажёры» | презентации по обоим брендам готовы, ждут клиента |
 | Новогодние открытки LifeScan | репозиторий `n8n`, `docs/projects/lifescan-ny-cards/` | `claude/lifescan-ny-cards` | [«LifeScan: новогодние открытки — правки»](https://claude.ai/code/session_018W6J4w8axhDVdueAaVD2ZS) | 11 открыток × 2 формата и презентация v3 готовы; правки и утверждение, клиенту к 16.12 |
 | Нижфарм / Стиллавит: слайды в стиле ролика | `projects/nizhpharm-stillavit-slides/` | `claude/nizhpharm-stillavit-slides` | [«Нижфарм / Стиллавит: слайды в стиле ролика»](https://claude.ai/code/session_018W6J4xuethzV26YpqS4bYe) | старт 18.12.2026, финал до конца года |
-| Промомед: журнал | `projects/promomed-journal/` | `claude/promomed-journal` | [«Промомед: журнал»](https://claude.ai/code/session_018W6J4vedxXQWbt3P2KWdwh) | старт 21.12.2026, ждём документы |
+| Промомед: журнал | `projects/promomed-journal/` | `claude/promomed-journal` | [«Промомед: журнал»](https://claude.ai/code/session_018W6J4vedxXQWbt3P2KWdwh) | v08 готов (правки клиента от 18.12 во всех 5 вариантах), ждёт проверки Ирины; вопрос по источникам сносок к клиенту |
 | Промомед: CLM | `projects/promomed-clm/` | `claude/promomed-clm` | [«Промомед: CLM»](https://claude.ai/code/session_018W6J4wFmZvQ8iB4BpiYTBF) | старт 14.12.2026 |
 
 ## 10. Люди
