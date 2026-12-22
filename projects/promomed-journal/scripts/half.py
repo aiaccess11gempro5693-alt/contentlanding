@@ -111,10 +111,11 @@ def horizontal(out):
     sm=0.66; rl=put(pg,CT2,1,MOLLBL,M-(435-428)*sm,rp.y1+4,scale=0.58)
     rm=put(pg,CT2,1,MOLROW,M-(32-28)*sm,rl.y1-2,scale=sm)
     # справа: карточка с преимуществами
-    cx0,cx1=316,W-M+8; cy0,cy1=top+2,fT-14
+    cx0,cx1=316,W-M+8; zone0,zone1=top+2,fT-14
+    sz,gap=10.2,18; h=ben_height(sz,gap); pad=14
+    ch=h+2*pad+2; cy0=zone0+(zone1-zone0-ch)/2; cy1=cy0+ch
     card(pg,(cx0,cy0,cx1,cy1))
-    sz,gap=9.6,17; h=ben_height(sz,gap)
-    benefits(pg,cx0+14,cx1-14,cy0+(cy1-cy0-h)/2+sz,sz,gap)
+    benefits(pg,cx0+14,cx1-14,cy0+pad+sz,sz,gap)
     # подвал
     pg.draw_rect(f.Rect(-9,fT,W+9,H+9),color=None,fill=FBG)
     pg.draw_rect(f.Rect(M,fT+6,W-M,fT+6.6),color=None,fill=WHITE)
