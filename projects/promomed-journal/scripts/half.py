@@ -109,18 +109,23 @@ def horizontal(out):
     # слева: упаковки (реальные границы коробок в A4: x 99..474), подпись и ряд молекул
     s=0.66; rp=put(pg,CT,0,PACKS,M-(99-84)*s,top,scale=s)
     sm=0.66
-    # тёмная карточка под блоком молекул (подписи не сливаются со светящимися линиями)
-    ly0=rp.y1+4; lh=(500-450)*0.58; rh=(521-436)*sm
-    molcard=f.Rect(M-8,ly0-4,M-(32-28)*sm+(330-28)*sm+10,ly0+lh-2+rh+2); card(pg,molcard)
-    rl=put(pg,CT2,1,MOLLBL,M-(435-428)*0.58+2,ly0+2,scale=0.58)
-    rm=put(pg,CT2,1,MOLROW,M-(32-28)*sm,rl.y1-4,scale=sm)
+    WL=(434.6,465.5,555.6,479.5); OL=(507.6,481.5,555.6,496.5)     # стр.2: «УНИКАЛЬНАЯ ТЕХНОЛОГИЯ» / «СОЗДАНИЯ»
+    cx0m=M-8; cx1m=M-(32-28)*sm+(330-28)*sm+10
+    inner=(cx1m-cx0m)-2*12; gapw=3.8
+    hs=inner/((WL[2]-WL[0])+gapw+(OL[2]-OL[0]))   # масштаб, чтобы строка заняла всю ширину
+    ly0=rp.y1+4
+    hh=(WL[3]-WL[1])*hs
+    rm_h=(521-436)*sm
+    molcard=f.Rect(cx0m,ly0-4,cx1m,ly0+8+hh+4+rm_h+2); card(pg,molcard)
+    rw=put(pg,CT2,1,WL,cx0m+12,ly0+7,scale=hs)
+    put(pg,CT2,1,OL,rw.x1+gapw*hs,ly0+7+((WL[3]-WL[1])-(OL[3]-OL[1]))/2*hs,scale=hs)
+    rm=put(pg,CT2,1,MOLROW,M-(32-28)*sm,rw.y1+3,scale=sm)
     # справа: карточка с преимуществами
-    # карточка на всю высоту левой колонки: от верха упаковок до низа блока молекул
-    cx0,cx1=298,W-M+8; cy0,cy1=top+3,molcard.y1
-    sz=10.8; pad=20; lead=sz*1.48; n=sum(len(l)+(1 if a else 0) for l,a,_ in BEN)
-    gap=((cy1-cy0)-2*pad-(n*lead-lead*0.3))/2
+    cx0,cx1=316,W-M+8; zone0,zone1=top+2,fT-14
+    sz,gap=10.2,18; h=ben_height(sz,gap); pad=14
+    ch=h+2*pad+2; cy0=zone0+(zone1-zone0-ch)/2; cy1=cy0+ch
     card(pg,(cx0,cy0,cx1,cy1))
-    benefits(pg,cx0+16,cx1-16,cy0+pad+sz*0.8,sz,gap)
+    benefits(pg,cx0+14,cx1-14,cy0+pad+sz,sz,gap)
     # подвал
     pg.draw_rect(f.Rect(-9,fT,W+9,H+9),color=None,fill=FBG)
     pg.draw_rect(f.Rect(M,fT+6,W-M,fT+6.6),color=None,fill=WHITE)
