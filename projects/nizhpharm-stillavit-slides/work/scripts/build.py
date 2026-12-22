@@ -482,10 +482,24 @@ def slide_08(prs):
     title(s, [("ВАЖНО!!!", {"color": YELLOW})], "НАЛИЧИЕ ХОНДРОИТИНА СУЛЬФАТА НАТРИЯ",
           line2="ДЕЙСТВИЕ НА ГЛАЗНУЮ ПОВЕРХНОСТЬ")
     # Схема как в исходнике клиента: 4 механизма-стрелки остриём к хондроитину,
-    # сверху и снизу — два итоговых эффекта. Цвет пар как в исходнике: синие стрелки (верх) и серые (низ).
-    cx, cy, r = 960, 560, 135
-    def arrow(x, y, w, h, to_right, blue, ic, lab):
-        sh = s.shapes.add_shape(MSO_SHAPE.PENTAGON, px(x), px(y), px(w), px(h))
+    # сверху и снизу — два итоговых эффекта. Цвет пар как в исходнике: синие (верх) и серые (низ).
+    # Строгая сетка, всё симметрично относительно центра слайда:
+    #   итог сверху | ряд стрелок | ряд стрелок | итог снизу — с равными промежутками
+    #   молекула — ровно в центре между рядами (cy = 590), зазор стрелка–круг одинаковый с обеих сторон.
+    cx = 960
+    RH, AH = 100, 160                      # высота итоговых плашек и стрелок
+    TOP_Y, BOTTOM = 250, 930               # от верха верхнего итога до низа нижнего
+    G = (BOTTOM - TOP_Y - 2 * RH - 2 * AH) / 3   # один и тот же промежуток между всеми рядами
+    ROW1 = TOP_Y + RH + G
+    ROW2 = ROW1 + AH + G
+    BOT_Y = ROW2 + AH + G
+    cy = (ROW1 + ROW2 + AH) / 2            # центр молекулы = середина между рядами
+    r = 150
+    GAP = 45                               # зазор от острия стрелки до круга
+    AW = cx - r - GAP - 70                 # ширина стрелки: от поля 70 до острия
+    def arrow(y, to_right, blue, ic, lab):
+        x = 70 if to_right else cx + r + GAP
+        sh = s.shapes.add_shape(MSO_SHAPE.PENTAGON, px(x), px(y), px(AW), px(AH))
         sh.shadow.inherit = False
         sh.adjustments[0] = 0.32
         if not to_right:
@@ -497,34 +511,36 @@ def slide_08(prs):
         else:
             gradient(sh, PLAQUE if to_right else [(100 - a, b, c) for a, b, c in reversed(PLAQUE)])
             line(sh, "D3DAE0", 1.0, alpha=70)
-        tip = h * 0.32 * 1.0
-        ix = x + 78 if to_right else x + w - 78
-        icon(s, ic, ix, y + h / 2, 120)
-        tx = x + 150 if to_right else x + tip + 18
-        text(s, tx, y, w - 150 - tip - 18, h, lab, size=17, color=WHITE if blue else NAVY,
-             align=PP_ALIGN.LEFT, line_spacing=1.0)
-    AW, AH = 690, 160
-    arrow(70, 330, AW, AH, True, True, "ic_collagen_link", "СВЯЗЬ С ПОВРЕЖДЕННЫМИ КОЛЛАГЕНОВЫМИ ЧАСТЯМИ РОГОВИЦЫ")
-    arrow(70, 600, AW, AH, True, False, "ic_fibers", "ОРГАНИЗАЦИЯ ПРОТОФИБРИЛЛ В ФИБРИЛЛЫ И В ВОЛОКНА КОЛЛАГЕНА")
-    arrow(1920 - 70 - AW, 330, AW, AH, False, True, "ic_mediators_down",
-          "УМЕНЬШЕНИЕ ХЕМОАТТРАКЦИИ МЕДИАТОРОВ ВОСПАЛЕНИЯ")
-    arrow(1920 - 70 - AW, 600, AW, AH, False, False, "ic_gag_up",
-          "СТИМУЛЯЦИЯ СОБСТВЕННЫХ ГЛИКОЗАМИНОГЛИКАНОВ – РЕГУЛЯЦИЯ ЗАЖИВЛЕНИЯ")
-    # молекула и подпись
+        tip = AH * 0.32
+        ICON, PAD = 120, 20
+        if to_right:   # [иконка][текст →]
+            icon(s, ic, x + PAD + ICON / 2, y + AH / 2, ICON)
+            tx, al = x + PAD + ICON + 24, PP_ALIGN.LEFT
+        else:          # [← текст][иконка], зеркально
+            icon(s, ic, x + AW - PAD - ICON / 2, y + AH / 2, ICON)
+            tx, al = x + tip + 10, PP_ALIGN.RIGHT
+        tw = AW - PAD - ICON - 24 - tip - 10
+        text(s, tx, y, tw, AH, lab, size=17, color=WHITE if blue else NAVY, align=al, line_spacing=1.0)
+    arrow(ROW1, True, True, "ic_collagen_link", "СВЯЗЬ С ПОВРЕЖДЕННЫМИ КОЛЛАГЕНОВЫМИ ЧАСТЯМИ РОГОВИЦЫ")
+    arrow(ROW2, True, False, "ic_fibers", "ОРГАНИЗАЦИЯ ПРОТОФИБРИЛЛ В ФИБРИЛЛЫ И В ВОЛОКНА КОЛЛАГЕНА")
+    arrow(ROW1, False, True, "ic_mediators_down", "УМЕНЬШЕНИЕ ХЕМОАТТРАКЦИИ МЕДИАТОРОВ ВОСПАЛЕНИЯ")
+    arrow(ROW2, False, False, "ic_gag_up", "СТИМУЛЯЦИЯ СОБСТВЕННЫХ ГЛИКОЗАМИНОГЛИКАНОВ – РЕГУЛЯЦИЯ ЗАЖИВЛЕНИЯ")
+    # молекула и подпись (подпись по центру на нижнем крае круга)
     photo_circle(s, A / "mol_big.png", cx, cy, r, ring_w=5)
-    tab(s, cx - 190, cy + r - 16, 380, 54, "ХОНДРОИТИН СУЛЬФАТ", size=16)
-    # итоговые эффекты: сверху и снизу
-    def result(y, w, h, ic, lab):
-        x = cx - w / 2
-        t = box(s, x, y, w, h, MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18)
+    tab(s, cx - 180, cy + r - 26, 360, 52, "ХОНДРОИТИН СУЛЬФАТ", size=16)
+    # итоговые эффекты: одинаковые плашки, по центру сверху и снизу
+    RW = 1020
+    def result(y, ic, lab):
+        x = cx - RW / 2
+        t = box(s, x, y, RW, RH, MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18)
         gradient(t, [(0, "06163F", 92), (100, "0B2F7A", 92)], angle=90)
         line(t, CYAN, 2.5)
         glow(t, CYAN, 14, 55)
-        icon(s, ic, x + 58, y + h / 2, 92)
-        text(s, x + 108, y, w - 128, h, lab, size=19, color=YELLOW, line_spacing=1.0)
-    result(236, 580, 82, "ic_inflammation_down", "СНИЖЕНИЕ ВОСПАЛЕНИЯ")
-    result(790, 940, 104, "ic_clear_cornea", ["ЗАЖИВЛЕНИЕ БЕЗ ИЗЛИШНЕГО РУБЦЕВАНИЯ /",
-                                             "ПРЕДОТВРАЩЕНИЕ ПОМУТНЕНИЯ РОГОВИЦЫ"])
+        icon(s, ic, x + 60, y + RH / 2, 84)
+        text(s, x + 110, y, RW - 220, RH, lab, size=19, color=YELLOW, line_spacing=1.0)
+    result(TOP_Y, "ic_inflammation_down", "СНИЖЕНИЕ ВОСПАЛЕНИЯ")
+    result(BOT_Y, "ic_clear_cornea", ["ЗАЖИВЛЕНИЕ БЕЗ ИЗЛИШНЕГО РУБЦЕВАНИЯ /",
+                                      "ПРЕДОТВРАЩЕНИЕ ПОМУТНЕНИЯ РОГОВИЦЫ"])
     footnote(s, ["Тахчиди Е.Х., Горбунова К.С. ФГБУ «МНТК «Микрохирургия глаза им. акад. С.Н. Федорова» Минздрава "
                  "России E-mail: filial-nauka@yandex.ru Применение сульфатированных гликозаминогликанов в офтальмологии",
                  "Анисимов С.И. Основные механизмы протекции тканей глаза с применением сульфатированных "
