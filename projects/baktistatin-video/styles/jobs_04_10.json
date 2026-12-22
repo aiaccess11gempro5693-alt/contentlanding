@@ -1,0 +1,41 @@
+[
+ {
+  "id": "s04_bg",
+  "out": "style04/layers/bg.png",
+  "aspect": "16:9",
+  "refs": [
+   "zeolite_ref/zf-2.jpg"
+  ],
+  "prompt": "Using the attached image as a style reference for the particles, create a wide background for a pharmaceutical educational video frame: a bright, airy light-blue watery micro-world, as if inside the intestine seen up close, soft and clean. Floating glossy small spheres in royal blue and in warm golden-orange, a few porous white-grey stone-like particles with many small holes (zeolite), small air bubbles. Particles are concentrated along the left, right and bottom edges and slightly blurred (shallow depth of field); the center and upper middle stay calm, light and almost empty for a product and text. Colors: white, light blue, royal blue, touches of golden orange. Simple clean look. No text, no letters, no logos, no tube walls in the foreground."
+ },
+ {
+  "id": "s07_photo",
+  "out": "style07/layers/photo.png",
+  "aspect": "21:9",
+  "prompt": "Photorealistic wide panoramic photo, cool blue monochrome color grading (all tones in shades of blue and white, like a blue duotone photograph): a young woman about 30 sitting on a sofa at home with a blanket, holding a glass of water and a capsule, looking slightly concerned but calm, placed in the right half of the frame; the left half is a soft blurred light interior with empty space. Soft daylight, editorial healthcare photography. No text, no logos."
+ },
+ {
+  "id": "s08_bg",
+  "out": "style08/layers/bg.png",
+  "aspect": "16:9",
+  "prompt": "Minimal clean background for a pharmaceutical infographic frame: pure white to very light grey-blue, with subtle large flowing halftone dot pattern waves in very light royal blue fading in from the top-right and bottom-left corners, delicate thin dotted curved lines. Flat 2D, very airy, almost empty center. No text, no letters, no logos, no objects."
+ },
+ {
+  "id": "s09_bg",
+  "out": "style09/layers/bg.png",
+  "aspect": "16:9",
+  "prompt": "Layered paper-cut art background (paper craft, cut paper layers with soft shadows between layers): a calm sea scene made of layered paper waves in royal blue, light blue, turquoise and white at the bottom third, a paper sun and a few paper clouds in the upper right, pale sky-blue paper backdrop. The upper left and center are calm and empty for text. Handmade paper texture, soft studio light, simple volume. No text, no letters, no logos, no people."
+ },
+ {
+  "id": "s09_fig",
+  "out": "style09/layers/fig.png",
+  "aspect": "3:4",
+  "prompt": "Paper-cut art figure (paper craft, layered cut paper with soft shadows, simple volume): a young woman with natural dark-brown hair in a loose bun, waist-up, holding a glass of water and a blue-and-white capsule, gentle smile, made of cut paper in royal blue, light blue, white and warm skin tones, no green on the figure. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow on the background, no text."
+ },
+ {
+  "id": "s10_photo",
+  "out": "style10/layers/photo.png",
+  "aspect": "16:9",
+  "prompt": "Photorealistic photo from the pharmacist's point of view behind the counter of a modern bright pharmacy: a woman customer about 35 years old standing at the counter on the right side of the frame, holding a doctor's prescription, asking a question with a slightly worried expression, looking toward the camera. Background: softly blurred pharmacy shelves in white and light-blue tones. The left half of the frame is calm and softly out of focus. Natural light, editorial photography. No readable text, no logos, no brand names."
+ }
+]

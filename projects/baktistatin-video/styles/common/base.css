@@ -1,0 +1,5 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;font-family:Montserrat,sans-serif;color:#2B4C9B;background:#fff}
+.l{position:absolute}
+/* Предупреждение БАД: рамка букв ровно 7% кадра (tools/bad_fit.py) */
+#bad{left:0;right:0;bottom:26px;height:90px;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:400;font-size:83.8px;line-height:1;letter-spacing:0;color:rgba(110,122,140,.38);white-space:nowrap;transform:scaleY(1.12)}
