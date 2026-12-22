@@ -140,18 +140,29 @@ def horizontal(out):
 def vertical(out):
     W,H=297.638,841.89; M=28.35; pg=out.new_page(width=W,height=H)
     pg.show_pdf_page(f.Rect(0,0,W,H),BG,0,clip=f.Rect(148.8,0,148.8+W,H))
-    r=put(pg,CT,0,TITLE,W/2,18,scale=0.56,align='center')
-    y=r.y1+12
+    r=put(pg,CT,0,TITLE,W/2,20,scale=0.60,align='center')
+    y=r.y1+14
     for t in ['Запатентованный нейрометаболический','комплекс и антиоксидант','для улучшения когнитивных функций','и работоспособности']:
-        text(pg,W/2,y,t,'S',8.4,align='center'); y+=10.8
-    rp=put(pg,CT,0,PACKS,W/2,y+2,scale=0.62,align='center')
+        text(pg,W/2,y,t,'S',9.0,align='center'); y+=11.6
     fT=H-196
-    sz,gap=9.4,16; h=ben_height(sz,gap)
-    cy0=rp.y1+10; cy1=cy0+h+26
-    card(pg,(M-9,cy0,W-M+9,cy1))
-    benefits(pg,M+3,W-M-3,cy0+13+sz,sz,gap)
-    avail=fT-10-(cy1+10); sc=min(0.95,avail/(656-444))
-    rs=put(pg,CT,0,SPHERE_COL,W/2,cy1+10+(avail-(656-444)*sc)/2,scale=sc,align='center')
+    # высоты блоков
+    sp=0.64; packs_h=(PACKS[3]-PACKS[1])*sp
+    sz,gap=10.0,20; bh=ben_height(sz,gap)+30
+    WL=(434.6,465.5,555.6,479.5); OL=(507.6,481.5,555.6,496.5); hs=0.78; gapw=3.8
+    cx0,cx1=M-9,W-M+9
+    sm=(cx1-cx0-2*10)/(333-32)                      # ряд молекул на всю ширину карточки
+    hh=(WL[3]-WL[1])*hs; rowh=(521-436)*sm
+    mh=8+hh+4+rowh+6
+    g=(fT-(y+2)-packs_h-bh-mh)/3                    # равные промежутки между блоками
+    rp=put(pg,CT,0,PACKS,W/2,y+2,scale=sp,align='center')
+    cy0=rp.y1+g*0.7; cy1=cy0+bh
+    card(pg,(cx0,cy0,cx1,cy1))
+    benefits(pg,M+3,W-M-3,cy0+15+sz,sz,gap)
+    my0=cy1+g*1.0
+    card(pg,(cx0,my0,cx1,my0+mh))
+    rw=put(pg,CT2,1,WL,cx0+10,my0+8,scale=hs)
+    put(pg,CT2,1,OL,rw.x1+gapw*hs,my0+8+((WL[3]-WL[1])-(OL[3]-OL[1]))/2*hs,scale=hs)
+    rs=put(pg,CT2,1,MOLROW,cx0+10-(32-28)*sm,rw.y1+4,scale=sm)
     pg.draw_rect(f.Rect(-9,fT,W+9,H+9),color=None,fill=FBG)
     pg.draw_rect(f.Rect(M,fT+8,W-M,fT+8.6),color=None,fill=WHITE)
     put(pg,CT,0,QR,M,fT+18,scale=0.75)
@@ -159,7 +170,7 @@ def vertical(out):
     put(pg,CT,0,LOGO,W-M,fT+19,scale=0.8,align='right')
     legal(pg,W-M,fT+43,6.4,7.9)
     last=footnotes(pg,M,W-2*M,fT+98,4.6,lead=5.75)
-    return {'sphere':(round(rs.y0),round(rs.y1)),'fT':fT,'last_foot':last,'H':H,'scale':sc}
+    return {'mol':(round(rs.y0),round(rs.y1)),'gap':round(g,1),'fT':fT,'last_foot':last,'H':H,'sm':round(sm,3)}
 
 LOG.clear(); out=f.open(); print('H',horizontal(out)); LOGH=list(LOG); out.subset_fonts(); out.save(WK+'half_h.pdf',garbage=4,deflate=True)
 LOG.clear(); out=f.open(); print('V',vertical(out)); LOGV=list(LOG); out.subset_fonts(); out.save(WK+'half_v.pdf',garbage=4,deflate=True)
