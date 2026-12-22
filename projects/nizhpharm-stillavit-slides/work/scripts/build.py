@@ -481,27 +481,50 @@ def slide_08(prs):
     background(s)
     title(s, [("ВАЖНО!!!", {"color": YELLOW})], "НАЛИЧИЕ ХОНДРОИТИНА СУЛЬФАТА НАТРИЯ",
           line2="ДЕЙСТВИЕ НА ГЛАЗНУЮ ПОВЕРХНОСТЬ")
-    cx, cy, r = 960, 590, 165
-    left = [("ic_collagen_link", "СВЯЗЬ С ПОВРЕЖДЕННЫМИ КОЛЛАГЕНОВЫМИ ЧАСТЯМИ РОГОВИЦЫ"),
-            ("ic_fibers", "ОРГАНИЗАЦИЯ ПРОТОФИБРИЛЛ В ФИБРИЛЛЫ И В ВОЛОКНА КОЛЛАГЕНА"),
-            ("ic_clear_cornea", "ЗАЖИВЛЕНИЕ БЕЗ ИЗЛИШНЕГО РУБЦЕВАНИЯ / ПРЕДОТВРАЩЕНИЕ ПОМУТНЕНИЯ РОГОВИЦЫ")]
-    right = [("ic_inflammation_down", "СНИЖЕНИЕ ВОСПАЛЕНИЯ"),
-             ("ic_mediators_down", "УМЕНЬШЕНИЕ ХЕМОАТТРАКЦИИ МЕДИАТОРОВ ВОСПАЛЕНИЯ"),
-             ("ic_gag_up", "СТИМУЛЯЦИЯ СОБСТВЕННЫХ ГЛИКОЗАМИНОГЛИКАНОВ – РЕГУЛЯЦИЯ ЗАЖИВЛЕНИЯ")]
-    ys = [355, 590, 825]
-    import math
-    for side, items in ((-1, left), (1, right)):
-        ix = cx + side * 380
-        for (ic, lab), y in zip(items, ys):
-            ang = math.atan2(y - cy, ix - cx)
-            connector(s, ix - side * 68, y, cx + (r + 12) * math.cos(ang), cy + (r + 12) * math.sin(ang), alpha=75)
-            icon(s, ic, ix, y, 130)
-            if side < 0:
-                plaque(s, 50, y - 75, 460, 150, lab, size=16, align=PP_ALIGN.LEFT, flip=True, pad=24)
-            else:
-                plaque(s, 1410, y - 75, 460, 150, lab, size=16, align=PP_ALIGN.LEFT, pad=24)
+    # Схема как в исходнике клиента: 4 механизма-стрелки остриём к хондроитину,
+    # сверху и снизу — два итоговых эффекта. Цвет пар как в исходнике: синие стрелки (верх) и серые (низ).
+    cx, cy, r = 960, 560, 135
+    def arrow(x, y, w, h, to_right, blue, ic, lab):
+        sh = s.shapes.add_shape(MSO_SHAPE.PENTAGON, px(x), px(y), px(w), px(h))
+        sh.shadow.inherit = False
+        sh.adjustments[0] = 0.32
+        if not to_right:
+            sh._element.spPr.find(qn("a:xfrm")).set("flipH", "1")
+        if blue:
+            gradient(sh, [(0, "2F7BFF", 85), (100, "1B4FD0", 85)], angle=90)
+            line(sh, CYAN, 2.0)
+            glow(sh, CYAN, 10, 45)
+        else:
+            gradient(sh, PLAQUE if to_right else [(100 - a, b, c) for a, b, c in reversed(PLAQUE)])
+            line(sh, "D3DAE0", 1.0, alpha=70)
+        tip = h * 0.32 * 1.0
+        ix = x + 78 if to_right else x + w - 78
+        icon(s, ic, ix, y + h / 2, 120)
+        tx = x + 150 if to_right else x + tip + 18
+        text(s, tx, y, w - 150 - tip - 18, h, lab, size=17, color=WHITE if blue else NAVY,
+             align=PP_ALIGN.LEFT, line_spacing=1.0)
+    AW, AH = 690, 160
+    arrow(70, 330, AW, AH, True, True, "ic_collagen_link", "СВЯЗЬ С ПОВРЕЖДЕННЫМИ КОЛЛАГЕНОВЫМИ ЧАСТЯМИ РОГОВИЦЫ")
+    arrow(70, 600, AW, AH, True, False, "ic_fibers", "ОРГАНИЗАЦИЯ ПРОТОФИБРИЛЛ В ФИБРИЛЛЫ И В ВОЛОКНА КОЛЛАГЕНА")
+    arrow(1920 - 70 - AW, 330, AW, AH, False, True, "ic_mediators_down",
+          "УМЕНЬШЕНИЕ ХЕМОАТТРАКЦИИ МЕДИАТОРОВ ВОСПАЛЕНИЯ")
+    arrow(1920 - 70 - AW, 600, AW, AH, False, False, "ic_gag_up",
+          "СТИМУЛЯЦИЯ СОБСТВЕННЫХ ГЛИКОЗАМИНОГЛИКАНОВ – РЕГУЛЯЦИЯ ЗАЖИВЛЕНИЯ")
+    # молекула и подпись
     photo_circle(s, A / "mol_big.png", cx, cy, r, ring_w=5)
-    tab(s, cx - 210, cy + r + 30, 420, 64, "ХОНДРОИТИН СУЛЬФАТ", size=18)
+    tab(s, cx - 190, cy + r - 16, 380, 54, "ХОНДРОИТИН СУЛЬФАТ", size=16)
+    # итоговые эффекты: сверху и снизу
+    def result(y, w, h, ic, lab):
+        x = cx - w / 2
+        t = box(s, x, y, w, h, MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18)
+        gradient(t, [(0, "06163F", 92), (100, "0B2F7A", 92)], angle=90)
+        line(t, CYAN, 2.5)
+        glow(t, CYAN, 14, 55)
+        icon(s, ic, x + 58, y + h / 2, 92)
+        text(s, x + 108, y, w - 128, h, lab, size=19, color=YELLOW, line_spacing=1.0)
+    result(236, 580, 82, "ic_inflammation_down", "СНИЖЕНИЕ ВОСПАЛЕНИЯ")
+    result(790, 940, 104, "ic_clear_cornea", ["ЗАЖИВЛЕНИЕ БЕЗ ИЗЛИШНЕГО РУБЦЕВАНИЯ /",
+                                             "ПРЕДОТВРАЩЕНИЕ ПОМУТНЕНИЯ РОГОВИЦЫ"])
     footnote(s, ["Тахчиди Е.Х., Горбунова К.С. ФГБУ «МНТК «Микрохирургия глаза им. акад. С.Н. Федорова» Минздрава "
                  "России E-mail: filial-nauka@yandex.ru Применение сульфатированных гликозаминогликанов в офтальмологии",
                  "Анисимов С.И. Основные механизмы протекции тканей глаза с применением сульфатированных "
