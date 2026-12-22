@@ -1,0 +1,12 @@
+[
+ {"id": "bg", "out": "layers/bg.png", "aspect": "16:9",
+  "prompt": "Soft airy background for a pharmaceutical training video frame. Very light gradient from pale sky blue (#DCEBFA) at the top to almost white at the bottom, a faint blurred calm turquoise sea horizon low on the right side, gentle soft light bokeh, one thin elegant white flowing wave line crossing the frame. Clean, fresh, lots of empty space for text and product. No text, no letters, no logos, no people, no objects."},
+ {"id": "person", "out": "layers/person.png", "aspect": "4:5",
+  "prompt": "Photorealistic portrait photo of a woman about 32 years old sitting at a bright kitchen table at home, holding a blister pack of capsules in one hand and a glass of water in the other, looking at the pills thoughtfully and calmly, slight gentle smile. Soft natural daylight from a window, airy light interior in white and soft light-blue tones, she wears a light blue knitted sweater. Shallow depth of field, editorial healthcare photography, natural skin. No text, no logos, no brand names on the package."},
+ {"id": "icon_day1", "out": "layers/icon_day1.png", "aspect": "1:1",
+  "prompt": "A single flat line icon centered on a pure white background: a calendar page with a small two-colored capsule (dark blue and white) next to it and a small check mark. Clean uniform stroke style, color royal blue #3B63B0 with light cyan #5BB8E8 accent, rounded line ends, minimal medical infographic icon. No letters, no numbers, no text. Pure flat white background, no shadow."},
+ {"id": "icon_flora", "out": "layers/icon_flora.png", "aspect": "1:1",
+  "prompt": "A single flat line icon centered on a pure white background: a simplified human intestine outline with small round dots inside representing healthy microflora and a small shield shape. Clean uniform stroke style, color royal blue #3B63B0 with light cyan #5BB8E8 accent dots, rounded line ends, minimal medical infographic icon. No letters, no numbers, no text. Pure flat white background, no shadow."},
+ {"id": "capsules", "out": "layers/capsules.png", "aspect": "1:1",
+  "prompt": "Three glossy pharmaceutical hard capsules floating at different angles and slightly different sizes, each capsule half deep royal blue (#2E4FA0) and half glossy white, soft realistic studio lighting with gentle highlights. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadows on the background, no text."}
+]
