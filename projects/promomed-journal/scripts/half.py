@@ -39,17 +39,18 @@ def split(path,keep):
     return d
 BG=split(P1,True); CT=split(P1,False); CT2=split(V11,False)
 
-def put(pg,doc,pn,clip,x,y,scale=None,w=None,align='left'):
+LOG=[]
+def put(pg,doc,pn,clip,x,y,scale=None,w=None,align='left',name='clip'):
     clip=f.Rect(clip); s=scale or w/clip.width
     W_,H_=clip.width*s,clip.height*s
     if align=='center': x=x-W_/2
     elif align=='right': x=x-W_
-    pg.show_pdf_page(f.Rect(x,y,x+W_,y+H_),doc,pn,clip=clip); return f.Rect(x,y,x+W_,y+H_)
+    pg.show_pdf_page(f.Rect(x,y,x+W_,y+H_),doc,pn,clip=clip); r=f.Rect(x,y,x+W_,y+H_); LOG.append((name,clip,r,s)); return r
 def text(pg,x,y,t,fn,sz,col=WHITE,align='left',sup=None,supsz=None,suprise=None,supfn='R'):
     w=tw(t,fn,sz); ss=supsz or sz*0.58; sw=tw(sup,supfn,ss)+0.3 if sup else 0
     if align=='center': x-= (w+sw)/2
     elif align=='right': x-= (w+sw)
-    pg.insert_text((x,y),t,fontname='F'+fn,fontfile=FF[fn],fontsize=sz,color=col)
+    pg.insert_text((x,y),t,fontname='F'+fn,fontfile=FF[fn],fontsize=sz,color=col); LOG.append(('text:'+t[:18],None,f.Rect(x,y-sz*0.75,x+w+sw,y+sz*0.22),1))
     if sup: pg.insert_text((x+w+0.3,y-(suprise if suprise is not None else sz*0.35)),sup,fontname='F'+supfn,fontfile=FF[supfn],fontsize=ss,color=WHITE)
 def wrap_refs(sz,width):
     supsz=sz*0.575; out=[]
@@ -66,7 +67,7 @@ def footnotes(pg,x0,width,top_base,sz,lead=None):
     for sup,t in wrap_refs(sz,width):
         x=x0
         if sup: pg.insert_text((x,y-sz*0.38),sup,fontname='FR',fontfile=FR,fontsize=supsz,color=FOOT); x+=tw(sup,'R',supsz)+0.3
-        pg.insert_text((x,y),t,fontname='FR',fontfile=FR,fontsize=sz,color=FOOT); y+=lead
+        pg.insert_text((x,y),t,fontname='FR',fontfile=FR,fontsize=sz,color=FOOT); LOG.append(('foot:'+t[:14],None,f.Rect(x,y-sz*0.75,x+tw(t,'R',sz),y+sz*0.22),1)); y+=lead
     return y-lead
 def benefits(pg,x0,x1,y,sz,gap):
     lead=sz*1.48
@@ -112,7 +113,7 @@ def horizontal(out):
     WL=(434.6,465.5,555.6,479.5); OL=(507.6,481.5,555.6,496.5)     # стр.2: «УНИКАЛЬНАЯ ТЕХНОЛОГИЯ» / «СОЗДАНИЯ»
     cx0m=M-8; cx1m=M-(32-28)*sm+(330-28)*sm+10
     inner=(cx1m-cx0m)-2*12; gapw=3.8
-    hs=inner/((WL[2]-WL[0])+gapw+(OL[2]-OL[0]))   # масштаб, чтобы строка заняла всю ширину
+    hs=0.78                                         # заголовок блока: заметно меньше логотипа БРЕЙНМАКС
     ly0=rp.y1+4
     hh=(WL[3]-WL[1])*hs
     rm_h=(521-436)*sm
@@ -160,5 +161,5 @@ def vertical(out):
     last=footnotes(pg,M,W-2*M,fT+98,4.6,lead=5.75)
     return {'sphere':(round(rs.y0),round(rs.y1)),'fT':fT,'last_foot':last,'H':H,'scale':sc}
 
-out=f.open(); print('H',horizontal(out)); out.subset_fonts(); out.save(WK+'half_h.pdf',garbage=4,deflate=True)
-out=f.open(); print('V',vertical(out)); out.subset_fonts(); out.save(WK+'half_v.pdf',garbage=4,deflate=True)
+LOG.clear(); out=f.open(); print('H',horizontal(out)); LOGH=list(LOG); out.subset_fonts(); out.save(WK+'half_h.pdf',garbage=4,deflate=True)
+LOG.clear(); out=f.open(); print('V',vertical(out)); LOGV=list(LOG); out.subset_fonts(); out.save(WK+'half_v.pdf',garbage=4,deflate=True)
