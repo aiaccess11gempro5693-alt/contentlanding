@@ -2,8 +2,9 @@ import pymupdf as f, numpy as np, sys
 from PIL import Image, ImageCms
 SRC,OUT=sys.argv[1],sys.argv[2]
 ICC='/tmp/claude-0/s/050557660325/scratchpad/icc/ext/usr/share/color/icc/ISOcoated_v2_300_eci.icc'
-TW,TH=2480,3508; B=59          # обрез 210x297 мм при 300 ppi; вылет 5 мм = 59 px
+B=59                          # вылет 5 мм = 59 px при 300 ppi
 p=f.open(SRC)[0]
+TW,TH=round(p.rect.width/72*300),round(p.rect.height/72*300)   # обрезной формат
 pix=p.get_pixmap(matrix=f.Matrix(TW/p.rect.width, TH/p.rect.height), alpha=False, colorspace=f.csRGB)
 assert (pix.width,pix.height)==(TW,TH),(pix.width,pix.height)
 a=np.frombuffer(pix.samples,dtype=np.uint8).reshape(TH,TW,3)
