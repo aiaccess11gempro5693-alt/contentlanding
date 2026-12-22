@@ -1,0 +1,8 @@
+[
+ {"id": "bg", "out": "layers/bg.png", "aspect": "16:9",
+  "prompt": "Photorealistic calm seascape for a pharmaceutical brand frame: clear turquoise sea and soft light-blue sky with light white clouds, bright sunny morning, a smooth flat white-grey natural stone slab in the lower right part of the frame serving as a podium for a product (empty, nothing on it), gentle soft focus on the left half of the frame for text, airy light colors in white, sky blue and turquoise. No text, no letters, no logos, no people, no objects on the stone."},
+ {"id": "person", "out": "layers/person.png", "aspect": "1:1",
+  "prompt": "Photorealistic head-and-shoulders portrait of a friendly woman about 35 years old, holding one blue-and-white capsule between her fingers near her face and smiling calmly, looking at the camera. She wears a white linen shirt. Plain soft light-blue studio background, soft natural light, editorial healthcare photography, natural skin. No text, no logos."},
+ {"id": "icon_flora2", "out": "layers/icon_flora2.png", "aspect": "1:1",
+  "prompt": "A single simple flat line icon centered on a pure white background: a clean simplified outline of the human large intestine (a smooth square-ish loop shape like a frame), with a few small round dots inside it representing healthy bacteria and a small check mark in the lower right. Uniform thick stroke, color royal blue #3B63B0, dots light cyan #5BB8E8, rounded line ends, very minimal and clean, no extra inner shapes. No letters, no numbers, no text. Pure flat white background, no shadow."}
+]
