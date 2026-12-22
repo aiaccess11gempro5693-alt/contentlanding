@@ -111,15 +111,16 @@ def horizontal(out):
     sm=0.66
     # тёмная карточка под блоком молекул (подписи не сливаются со светящимися линиями)
     ly0=rp.y1+4; lh=(500-450)*0.58; rh=(521-436)*sm
-    card(pg,(M-8,ly0-4,M-(32-28)*sm+(330-28)*sm+10,ly0+lh-2+rh+2))
+    molcard=f.Rect(M-8,ly0-4,M-(32-28)*sm+(330-28)*sm+10,ly0+lh-2+rh+2); card(pg,molcard)
     rl=put(pg,CT2,1,MOLLBL,M-(435-428)*0.58+2,ly0+2,scale=0.58)
     rm=put(pg,CT2,1,MOLROW,M-(32-28)*sm,rl.y1-4,scale=sm)
     # справа: карточка с преимуществами
-    cx0,cx1=316,W-M+8; zone0,zone1=top+2,fT-14
-    sz,gap=10.2,18; h=ben_height(sz,gap); pad=14
-    ch=h+2*pad+2; cy0=zone0+(zone1-zone0-ch)/2; cy1=cy0+ch
+    # карточка на всю высоту левой колонки: от верха упаковок до низа блока молекул
+    cx0,cx1=298,W-M+8; cy0,cy1=top+3,molcard.y1
+    sz=10.8; pad=20; lead=sz*1.48; n=sum(len(l)+(1 if a else 0) for l,a,_ in BEN)
+    gap=((cy1-cy0)-2*pad-(n*lead-lead*0.3))/2
     card(pg,(cx0,cy0,cx1,cy1))
-    benefits(pg,cx0+14,cx1-14,cy0+pad+sz,sz,gap)
+    benefits(pg,cx0+16,cx1-16,cy0+pad+sz*0.8,sz,gap)
     # подвал
     pg.draw_rect(f.Rect(-9,fT,W+9,H+9),color=None,fill=FBG)
     pg.draw_rect(f.Rect(M,fT+6,W-M,fT+6.6),color=None,fill=WHITE)
