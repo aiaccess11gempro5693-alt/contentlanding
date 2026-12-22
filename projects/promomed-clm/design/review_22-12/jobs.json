@@ -1,0 +1,13 @@
+{
+  "model": "gemini-nano-banana-3",
+  "note": "22.12: фото пациентки для нвр. 09 без светящегося мозга (правило Ирины)",
+  "jobs": [
+    {
+      "id": "e6_elderly_no_brain",
+      "ref": "design/showcase/layers/e6_elderly_balance.png",
+      "aspect": "1:1",
+      "size": "1K",
+      "prompt": "Edit this photo: remove the glowing blue-and-orange brain hologram from the woman's head completely, showing her natural short grey hair instead. Keep everything else exactly the same: same woman, face, expression, beige cardigan, pose, hand on the rail, clinic corridor, light, colours and framing. Photorealistic, no text."
+    }
+  ]
+}
