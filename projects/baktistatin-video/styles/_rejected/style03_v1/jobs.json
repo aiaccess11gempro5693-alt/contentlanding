@@ -1,0 +1,10 @@
+[
+ {"id": "bg", "out": "layers/bg.png", "aspect": "16:9",
+  "prompt": "Flat vector illustration background for an educational animation frame: very light sky-blue background with large soft rounded abstract wave shapes in slightly deeper light blues and pale turquoise, a stylized flat sea horizon with a gentle sun on the right side, a few small flat white clouds, subtle flat dotted pattern accents. Clean modern flat design, no gradients heavier than subtle, lots of empty space. No text, no letters, no logos, no people, no objects."},
+ {"id": "char", "out": "layers/char.png", "aspect": "3:4",
+  "prompt": "Flat vector character illustration, modern 2D educational animation style with clean outlines and flat colors: a friendly young woman, waist-up, holding a glass of water in one hand and a blister pack of blue-and-white capsules in the other, calm gentle smile. She has brown hair in a ponytail and wears a light blue sweater. Color palette: royal blue, light blue, white, warm skin tones, no green anywhere on the character. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow on the background, no text."},
+ {"id": "icon_day1", "out": "layers/icon_day1.png", "aspect": "1:1",
+  "prompt": "A single flat filled icon in modern flat vector illustration style, centered on a pure white background: a calendar page with a blue-and-white capsule in front of it and a small round check mark badge. Flat colors only: royal blue #3B63B0, light cyan #5BB8E8, white, no outlines heavier than needed, no gradients. No letters, no numbers, no text. Pure flat white background, no shadow."},
+ {"id": "icon_flora", "out": "layers/icon_flora.png", "aspect": "1:1",
+  "prompt": "A single flat filled icon in modern flat vector illustration style, centered on a pure white background: a simplified human intestine shape in light blue with small round friendly bacteria dots in cyan and royal blue inside and a small shield badge with a check mark. Flat colors only: royal blue #3B63B0, light cyan #5BB8E8, light blue, no gradients. No letters, no numbers, no text. Pure flat white background, no shadow."}
+]
