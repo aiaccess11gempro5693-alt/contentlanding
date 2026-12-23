@@ -10,13 +10,11 @@ a = np.asarray(im).astype(float)
 X0, X1, XA, Y0, Y1 = 1478, 1738, 1710, 294, 334   # слово, начало «А», строки слова
 word = a[Y0:Y1, X0:XA].copy()
 fill = a[Y0 - 3:Y0 - 1, X0:X1].mean(axis=0)      # фон плашки над словом, по столбцам
-src_bg = np.broadcast_to(fill[: XA - X0], word.shape)
-a[Y0:Y1, X0:X1] = fill
 shift = 1731 - 1709
-ink = np.array([52, 56, 106.])                      # цвет букв заголовка
-# доля «чернил» в каждом пикселе относительно своего фона — сохраняет толщину и сглаживание
-alpha = np.clip((src_bg.mean(axis=2) - word.mean(axis=2)) / (src_bg.mean(axis=2) - ink.mean()), 0, 1)[..., None]
-dst = a[Y0:Y1, X0 + shift:XA + shift]
-a[Y0:Y1, X0 + shift:XA + shift] = dst * (1 - alpha) + ink * alpha
+src_bg = fill[: XA - X0]                            # фон там, где буквы стояли
+dst_bg = fill[shift: shift + XA - X0]               # фон там, куда они встают
+a[Y0:Y1, X0:X1] = fill                              # стираем слово целиком
+# переносим исходные пиксели слова без перекраски: буквы = свой фон + та же разница, что в оригинале
+a[Y0:Y1, X0 + shift:XA + shift] = dst_bg + (word - src_bg)
 Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(f"{W}/assets/client_slides/ret_s7_fixed.jpg", quality=92)
 print("ok")
