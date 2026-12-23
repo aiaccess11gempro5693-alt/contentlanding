@@ -1,0 +1,8 @@
+[
+ {"id": "lineart", "out": "layers/lineart.png", "aspect": "3:4",
+  "prompt": "Elegant thin continuous single-line white contour drawing of a young woman, waist up, calmly drinking from a glass of water, holding a capsule in the other hand, gentle expression. Pure white lines only, uniform thin stroke, minimal and premium, no fill, no shading. Perfectly uniform solid pure black background. No other lines, no dots, no sparkles, no swirls, no text."},
+ {"id": "sea", "out": "layers/sea.png", "aspect": "1:1",
+  "prompt": "Photorealistic calm tropical seascape like on a premium pharmaceutical package: clear turquoise sea in the lower half with a straight horizon in the middle, bright blue sky with soft white fluffy clouds in the upper half, sunny, fresh and clean colors in turquoise, sky blue and white. No land, no boats, no people, no text."},
+ {"id": "pharm", "out": "layers/pharm.png", "aspect": "16:9",
+  "prompt": "Photorealistic photo in a modern bright pharmacy: a friendly female pharmacist about 35 years old in a clean white pharmacist coat (no stethoscope) behind the counter on the right, listening to and advising a woman customer about 30 who stands at the counter facing her, the customer holds a doctor's prescription. Shot slightly from the side so both faces are visible, the pharmacist is in focus. Background: softly blurred pharmacy shelves in white and light-blue tones. The left half of the frame is calm and softly out of focus for text. Natural daylight, editorial photography, realistic. No readable text, no logos, no brand names."}
+]
