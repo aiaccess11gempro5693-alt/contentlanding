@@ -1,0 +1,6 @@
+[
+ {"id":"n13_doctor","model":"gemini-nano-banana-3","size":"1K","aspect":"3:4",
+  "prompt":"Photorealistic portrait of a friendly Russian neurologist, woman about 45 years old, white medical coat over light blue shirt, no stethoscope, warm confident smile, standing in a bright modern clinic, soft daylight, background softly blurred in white and pale blue tones with subtle warm orange accent light, waist-up, looking at camera, natural skin, editorial medical photography, no text, no logos"},
+ {"id":"n18_prescription","model":"gemini-nano-banana-3","size":"1K","aspect":"4:3",
+  "prompt":"Photorealistic close-up of a doctor's hands in a white medical coat writing with a pen on a blank white prescription pad lying on a light desk in a bright modern clinic office, the paper is completely blank with no writing and no text, soft daylight, white and pale blue tones with subtle warm orange accent, shallow depth of field, the right half of the image is clean light desk space, editorial medical photography, no text, no logos, no letters"}
+]
