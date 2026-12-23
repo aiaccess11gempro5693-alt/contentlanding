@@ -228,7 +228,7 @@ def slide_13(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     background(s)
     title(s, [("ЛИНЕЙКА СТИЛЛАВИТ", {}), ("®", {"sup": True})],
-          line2=[("УНИКАЛЬНЫЙ", {}), ("*", {"sup": True}), (" И КОМБИНИРОВАННЫЙ СОСТАВ", {})])
+          line2=[("КОМБИНИРОВАННЫЙ", {}), ("*", {"sup": True}), (" СОСТАВ", {})])
 
     # центр: капля, подиум, упаковки (коробки одной высоты)
     H, bottom = 450, 812
@@ -240,8 +240,8 @@ def slide_13(prs):
     picture(s, A / "pack_intensiv_set.png", x1 + w1 + 10, bottom - H, h=H)
 
     rows = [("ДЕКСПАНТЕНОЛ", "1%", "5%"),
-            ("ГИАЛУРОНАТ НАТРИЯ", "0.16%", "0.18%"),
-            ("ХОНДРОИТИН\nСУЛЬФАТ НАТРИЯ", "0.05%", "0.07%")]
+            ("ГИАЛУРОНАТ НАТРИЯ", "0,16%", "0,18%"),
+            ("ХОНДРОИТИН\nСУЛЬФАТ НАТРИЯ", "0,05%", "0,07%")]
     PW, LX, RX = 540, 80, 1300
     # слева — Стиллавит
     tab(s, LX, 360, PW, 96, [[("СТИЛЛАВИТ", {}), ("®", {"sup": True})],
@@ -261,9 +261,14 @@ def slide_13(prs):
         yy = 494 + i * 86
         text(s, RX + 28, yy, 172, 76, r, size=26, align=PP_ALIGN.LEFT)
         text(s, RX + PW - 348, yy, 320, 76, n.split("\n"), size=16, align=PP_ALIGN.RIGHT)
-    plaque(s, RX, 784, PW, 86, ["ВЫСОКАЯ КОНЦЕНТРАЦИЯ", "D-ПАНТЕНОЛА"], size=19)
+    plaque(s, RX, 784, PW, 86, [[("ВЫСОКАЯ КОНЦЕНТРАЦИЯ", {})], [("D-ПАНТЕНОЛА", {}), ("**", {"sup": True})]], size=19)
 
-    footnote(s, "* В составе комплексной терапии")
+    # сноски по замечанию медиков 23.12; текст IQVIA — от Ирины (исправлена опечатка «Хонраитина»)
+    footnote(s, ["*Согласно данным баз «ООО АЙКЬЮВИА Солюшенс «Розничный аудит ГЛС и БАД в РФ» и «Розничный аудит "
+                 "медицинских изделий в РФ по итогам августа 2024 года на рынке РФ ЛС и медизделия с составом "
+                 "«Гиалуронат натрия + Хондроитина сульфат + D – пантенол представлены только торговым наименованием "
+                 "Стиллавит (на основании состава).",
+                 "**Относительно глазных капель «Стиллавит®»"])
     return s
 
 
@@ -423,7 +428,7 @@ def slide_04(prs):
 
 def _case_title(s, after):
     title(s, "СУХОЙ ГЛАЗ", "ПАЦИЕНТ Л, 51 ГОД")
-    lab = "ПОСЛЕ СТИЛЛАВИТ" if after else "ДО СТИЛЛАВИТ"
+    lab = [("ПОСЛЕ СТИЛЛАВИТ" if after else "ДО СТИЛЛАВИТ", {}), ("®", {"sup": True})]
     tab(s, 760, 168, 400, 60, lab, size=20, color=YELLOW if after else WHITE)
 
 
@@ -451,7 +456,7 @@ def slide_05(prs):
     text(s, 955, y + 80, 370, 80, "10 ЧАСОВ", size=42, align=PP_ALIGN.LEFT, color=YELLOW)
     text(s, 955, y + 164, 370, 44, "в день ежедневно", size=17, bold=False, align=PP_ALIGN.LEFT)
     icon(s, "ic_acuity", 1465, y + hh / 2, 130)
-    text(s, 1545, y + 40, 280, 100, "0.8", size=56, align=PP_ALIGN.LEFT, color=YELLOW)
+    text(s, 1545, y + 40, 280, 100, "0,8", size=56, align=PP_ALIGN.LEFT, color=YELLOW)
     text(s, 1545, y + 140, 280, 50, "острота зрения", size=18, bold=False, align=PP_ALIGN.LEFT)
     footnote(s, CASE)
     return s
@@ -469,7 +474,7 @@ def slide_06(prs):
     dash = dotted(s, x0 + w1 + 18, 255 + h / 2, x0 + w1 + 92, 255 + h / 2)
     animate(s, 6, {"354": dash})
     podium_with(s, 420, 905, 250, [STILL], pod_w=400, drop=False)
-    tab(s, 720, 720, 1120, 90, "СТИЛЛАВИТ 3 РАЗА В ДЕНЬ 2 НЕДЕЛИ:", size=26)
+    tab(s, 720, 720, 1120, 90, [("СТИЛЛАВИТ", {}), ("®", {"sup": True}), (" 3 РАЗА В ДЕНЬ 2 НЕДЕЛИ:", {})], size=26)
     plaque(s, 720, 850, 545, 100, ["СТАБИЛИЗАЦИЯ", "СЛЕЗНОЙ ПЛЕНКИ"], size=21)
     plaque(s, 1295, 850, 545, 100, ["УМЕНЬШЕНИЕ", "ПОКРАСНЕНИЯ ГЛАЗ"], size=21)
     footnote(s, CASE)
@@ -479,8 +484,9 @@ def slide_06(prs):
 def slide_08(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     background(s)
-    title(s, [("ВАЖНО!!!", {"color": YELLOW})], "НАЛИЧИЕ ХОНДРОИТИНА СУЛЬФАТА НАТРИЯ",
-          line2="ДЕЙСТВИЕ НА ГЛАЗНУЮ ПОВЕРХНОСТЬ")
+    title(s, [("ВАЖНО!!!", {"color": YELLOW})], "НАЛИЧИЕ ХОНДРОИТИНА СУЛЬФАТА НАТРИЯ")
+    # по замечанию медиков: отдельной строкой под линией, как подпись к схеме, а не часть заголовка
+    text(s, 360, 168, 1200, 50, "ДЕЙСТВИЕ НА ГЛАЗНУЮ ПОВЕРХНОСТЬ", size=20, color="BFEFFF")
     # Схема как в исходнике клиента: 4 механизма-стрелки остриём к хондроитину,
     # сверху и снизу — два итоговых эффекта. Цвет пар как в исходнике: синие (верх) и серые (низ).
     # Строгая сетка, всё симметрично относительно центра слайда:
@@ -520,14 +526,14 @@ def slide_08(prs):
             icon(s, ic, x + AW - PAD - ICON / 2, y + AH / 2, ICON)
             tx, al = x + tip + 10, PP_ALIGN.RIGHT
         tw = AW - PAD - ICON - 24 - tip - 10
-        text(s, tx, y, tw, AH, lab, size=17, color=WHITE if blue else NAVY, align=al, line_spacing=1.0)
+        text(s, tx, y, tw, AH, lab, size=17, color=WHITE if blue else NAVY, line_spacing=1.0)
     arrow(ROW1, True, True, "ic_collagen_link", "СВЯЗЬ С ПОВРЕЖДЕННЫМИ КОЛЛАГЕНОВЫМИ ЧАСТЯМИ РОГОВИЦЫ")
     arrow(ROW2, True, False, "ic_fibers", "ОРГАНИЗАЦИЯ ПРОТОФИБРИЛЛ В ФИБРИЛЛЫ И В ВОЛОКНА КОЛЛАГЕНА")
     arrow(ROW1, False, True, "ic_mediators_down", "УМЕНЬШЕНИЕ ХЕМОАТТРАКЦИИ МЕДИАТОРОВ ВОСПАЛЕНИЯ")
     arrow(ROW2, False, False, "ic_gag_up", "СТИМУЛЯЦИЯ СОБСТВЕННЫХ ГЛИКОЗАМИНОГЛИКАНОВ – РЕГУЛЯЦИЯ ЗАЖИВЛЕНИЯ")
     # молекула и подпись (подпись по центру на нижнем крае круга)
     photo_circle(s, A / "mol_big.png", cx, cy, r, ring_w=5)
-    tab(s, cx - 180, cy + r - 26, 360, 52, "ХОНДРОИТИН СУЛЬФАТ", size=16)
+    tab(s, cx - 200, cy + r - 26, 400, 52, "ХОНДРОИТИН СУЛЬФАТ НАТРИЯ", size=14)
     # итоговые эффекты: одинаковые плашки, по центру сверху и снизу
     RW = 1020
     def result(y, ic, lab):
@@ -562,7 +568,7 @@ def slide_09(prs):
     for i, (v, lab, t) in enumerate(rows):
         y = 265 + i * 225
         tab(s, 80, y, 410, 170, [[(v, {})], [(lab, {"size": 18, "color": "BFEFFF"})]], size=30)
-        plaque(s, 510, y, 700, 170, t, size=19, align=PP_ALIGN.LEFT, pad=32)
+        plaque(s, 510, y, 700, 170, t, size=19, pad=32)
     photo_circle(s, A / "ph_red_eye.png", 1530, 600, 290, ring_w=5)
     footnote(s, ["*Бензалкония хлорид",
                  "Epstein SP, Ahdoot M, Marcus E, Asbell PA. Comparative toxicity of preservatives on immortalized corneal "
@@ -624,7 +630,7 @@ def slide_12(prs):
                "Улучшает секрецию всех компонентов слезы, начиная с муцинового"]),
              ("mol_panthenol", "D-ПАНТЕНОЛ",
               ["Стимулирует репаративные процессы в тканях глазной поверхности после перенесенного воспаления"]),
-             ("mol_chondroitin", "ХОНДРОИТИНА СУЛЬФАТ НАТРИЯ",
+             ("mol_chondroitin", "ХОНДРОИТИН СУЛЬФАТ НАТРИЯ",
               ["Оказывает противовоспалительное, противоотечное действие, снижает рубцевание",
                "Уменьшает отек, механическое сдавление протоков желез, рубцовые изменения тканей конъюнктивы, "
                "особенно при вирусных конъюнктивитах"])]
@@ -709,7 +715,8 @@ def animate(slide, n, mapping):
 
 def client_bg(prs, n):
     s = prs.slides.add_slide(prs.slide_layouts[6])
-    picture(s, A / "client_slides" / f"ret_s{n}_clean.jpg", 0, 0, 1920, 1080)
+    name = "ret_s7_fixed" if n == 7 else f"ret_s{n}_clean"   # сл. 7: «хондроитин» по замечанию медиков
+    picture(s, A / "client_slides" / f"{name}.jpg", 0, 0, 1920, 1080)
     return s
 
 
