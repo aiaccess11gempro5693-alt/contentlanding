@@ -1,0 +1,23 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff}
+body.L{background:linear-gradient(100deg,#58A9E0 0%,#56A7DF 55%,#4F9BD9 100%)}
+body.B{background:linear-gradient(100deg,#4692DD 0%,#3F88D6 55%,#3479CB 100%)}
+.l{position:absolute}
+#nz{right:80px;top:60px}#nz img{width:330px;display:block}
+#title{font-weight:800;font-size:66px;line-height:1.06}
+.it{display:flex;gap:28px;align-items:center}
+.ic{flex:0 0 128px;height:128px;border-radius:50%;border:3px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;position:relative}
+.ic::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:6px solid transparent;border-top-color:#fff;border-right-color:#fff;transform:rotate(-20deg);opacity:.9}
+.ic img{width:72px;height:72px;object-fit:contain}
+.it p{font-size:40px;line-height:1.18;font-weight:400}
+.it b{display:block;font-weight:700}
+.ck{flex:0 0 80px;height:80px;border-radius:50%;background:#fff;color:#3E86CC;font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ring{border-radius:50%;border:3px solid rgba(255,255,255,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+.ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:8px solid transparent;border-top-color:#fff;border-right-color:#fff;transform:rotate(-20deg)}
+.ring img{width:92px;height:92px;object-fit:contain;margin-bottom:14px}
+.ring p{font-size:31px;line-height:1.2}.ring b{display:block;font-weight:700}
+.card{background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 26px 50px rgba(10,40,100,.25)}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pk{filter:drop-shadow(0 28px 28px rgba(10,40,100,.32))}
+#src{left:0;right:0;top:948px;text-align:center;font-size:24px;color:rgba(255,255,255,.92)}
+#bad{left:0;right:0;bottom:22px;height:90px;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:300;font-size:85.9px;line-height:1;color:rgba(255,255,255,.42);white-space:nowrap;transform:scaleY(1.12)}
