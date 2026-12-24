@@ -1,0 +1,6 @@
+[
+ {"id": "customer", "out": "layers/customer.png", "aspect": "16:9",
+  "prompt": "Photorealistic bright photo in a modern light pharmacy: an attractive friendly woman customer about 30 years old with natural makeup and soft wavy hair, standing at the pharmacy counter on the right side of the frame, holding a doctor's prescription, looking at the camera with a slightly questioning, pleasant expression and a gentle smile. Bright, high-key lighting, her face well lit, clean white and light-blue pharmacy shelves softly blurred behind her. The left half of the frame is light and softly out of focus. Editorial healthcare photography, realistic. No readable text, no logos, no brand names."},
+ {"id": "portrait", "out": "layers/portrait.png", "aspect": "4:5",
+  "prompt": "Photorealistic waist-up portrait of an attractive young woman about 30 years old in a light-blue knitted sweater, holding a glass of water in one hand and a blister pack of capsules in the other, looking at the camera with a calm pleasant smile. Plain bright white studio background, soft even high-key light, editorial healthcare advertising photography, natural skin. No text, no logos."}
+]
