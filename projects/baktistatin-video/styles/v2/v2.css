@@ -11,9 +11,8 @@ body{width:1920px;height:1080px;overflow:hidden;font-family:Montserrat,sans-seri
 .ring p{font-size:32px;line-height:1.2;font-weight:500}
 .ring b{font-weight:800;display:block}
 .pk{filter:drop-shadow(0 30px 30px rgba(0,8,30,.5))}
-#src{left:0;right:0;top:858px;text-align:center;font-size:24px;color:rgba(255,255,255,.85)}
-#info{left:0;right:0;top:900px;text-align:center;font-size:26px;font-weight:600}
-#bad{left:0;right:0;bottom:26px;height:90px;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:400;font-size:83.8px;line-height:1;color:rgba(255,255,255,.28);white-space:nowrap;transform:scaleY(1.12)}
+#src{left:0;right:0;top:994px;text-align:center;font-size:24px;color:rgba(255,255,255,.85)}
+#info{left:0;right:0;top:1032px;text-align:center;font-size:26px;font-weight:600}
 .ck{flex:0 0 76px;height:76px;border-radius:50%;background:#fff;color:#1E3E8C;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .row{display:flex;gap:24px;align-items:center}
 .row p{font-size:40px;line-height:1.18;font-weight:500}
