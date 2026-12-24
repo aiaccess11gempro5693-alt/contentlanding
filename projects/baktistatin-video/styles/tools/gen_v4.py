@@ -10,9 +10,9 @@ PATS = {
  'grid': "<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><path d='M56 0H0V56' fill='none' stroke='white' stroke-width='1.5'/></svg>",
  'rhomb': "<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><path d='M48 10L86 48L48 86L10 48Z' fill='none' stroke='white' stroke-width='2'/><path d='M0 -6L6 0L0 6L-6 0Z M96 -6L102 0L96 6L90 0Z M0 90L6 96L0 102L-6 96Z M96 90L102 96L96 102L90 96Z' fill='white'/></svg>",
  'wave': "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='44'><path d='M0 22 C40 4 80 4 120 22 S200 40 240 22' fill='none' stroke='white' stroke-width='1.6'/></svg>",
- 'star': "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><g fill='white'><path d='M40 20 L44 36 L60 40 L44 44 L40 60 L36 44 L20 40 L36 36Z'/><path d='M150 110 L152.5 120 L162 122.5 L152.5 125 L150 135 L147.5 125 L138 122.5 L147.5 120Z'/><path d='M90 170 L91.5 176 L97 177.5 L91.5 179 L90 185 L88.5 179 L83 177.5 L88.5 176Z'/><circle cx='190' cy='40' r='2.5'/><circle cx='20' cy='130' r='2'/></g></svg>",
+ 'star': "<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='white'><path d='M40 24 L42 34 L52 36 L42 38 L40 48 L38 38 L28 36 L38 34Z'/><path d='M170 120 L171.3 126 L177 127.3 L171.3 128.6 L170 134 L168.7 128.6 L163 127.3 L168.7 126Z'/><circle cx='100' cy='200' r='1.8'/><circle cx='220' cy='40' r='1.6'/><circle cx='20' cy='150' r='1.4'/></g></svg>",
 }
-PAT_OP = {'grid': .16, 'rhomb': .22, 'wave': .22, 'star': .45, 'none': 0}
+PAT_OP = {'grid': .16, 'rhomb': .22, 'wave': .22, 'star': .22, 'none': 0}
 
 def pat_css(p, fade):
     if p == 'none': return ''
@@ -54,6 +54,8 @@ def frame(n, spec):
     css, body = [], []
     css.append(pat_css(pat, spec.get('fade', 'all')))
     core = None
+    if spec.get('split'):
+        body.append('<div class="l" style="left:%dpx;top:0;right:0;bottom:0;background:linear-gradient(100deg,#4692DD,#3479CB)"></div>' % spec['split'])
     if pos != 'none':
         c, core = swirl(pos, tone, spec.get('sh', 1080))
         css.append(c)
@@ -68,7 +70,8 @@ def frame(n, spec):
     # фото
     if 'win' in spec:
         wx, wy, wh = spec['winpos']
-        body.insert(1, f'<img class="l" src="layers/win_{spec["win"]}.png" style="left:{wx}px;top:{wy}px;height:{wh}px;filter:drop-shadow(0 20px 40px rgba(10,40,100,.25))">')
+        body.insert(1, f'<img class="l" src="layers/win_{spec["win"]}.png" style="left:{wx}px;top:{wy}px;height:{wh}px">')
+        body.insert(2, '<div class="l" style="left:0;right:0;bottom:0;height:230px;background:linear-gradient(0deg,%s 0%%,%s 45%%,rgba(0,0,0,0) 100%%)"></div>' % (('rgba(60,130,205,.97)','rgba(60,130,205,.8)') if tone=='L' else ('rgba(45,110,195,.97)','rgba(45,110,195,.8)')))
     if 'card' in spec:
         cx, cy, cw, ch = spec['card']
         body.append(f'<div class="l card" style="left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px"><img src="layers/portrait.png"></div>')
