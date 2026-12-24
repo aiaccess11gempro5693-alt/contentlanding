@@ -1,0 +1,142 @@
+[
+ {
+  "id": "M01",
+  "gender": "male",
+  "role": "Эксперт для врачей",
+  "ru": "глубокий бас, 50–60, медленный, авторитетный «профессор»",
+  "desc": "Native Russian male voice, 55 years old, deep resonant bass, slow deliberate pace, calm authoritative medical professor delivering an expert lecture, warm but serious, studio-quality voice-over recording, no accent."
+ },
+ {
+  "id": "M02",
+  "gender": "male",
+  "role": "Реклама для пациентов",
+  "ru": "бархатный баритон, 40–45, тёплый, доверительный",
+  "desc": "Native Russian male voice, 42 years old, velvety warm baritone, medium pace, gentle trustworthy and caring tone, as if speaking to a friend, premium TV commercial voice-over, studio-quality recording, no accent."
+ },
+ {
+  "id": "M03",
+  "gender": "male",
+  "role": "Новостной диктор",
+  "ru": "чистый баритон, 35–40, чёткая дикция, «новостной»",
+  "desc": "Native Russian male voice-over announcer, 35-40 years old, clear neutral baritone, crisp diction, steady medium pace, confident news-anchor delivery, studio-quality recording, no accent."
+ },
+ {
+  "id": "M04",
+  "gender": "male",
+  "role": "Динамичная реклама",
+  "ru": "светлый баритон, 30–35, быстрый, энергичный",
+  "desc": "Native Russian male voice, 32 years old, bright light baritone, fast energetic pace, upbeat dynamic promo delivery with drive and enthusiasm, modern advertising voice-over, studio-quality recording, no accent."
+ },
+ {
+  "id": "M05",
+  "gender": "male",
+  "role": "Соцсети, молодая аудитория",
+  "ru": "тенор, 25–30, дружеский, разговорный",
+  "desc": "Native Russian young man, 27 years old, light tenor voice, relaxed conversational tone, friendly and casual like a video blogger talking to followers, natural and smiling, clean studio recording, no accent."
+ },
+ {
+  "id": "M06",
+  "gender": "male",
+  "role": "Имиджевый ролик",
+  "ru": "низкий баритон с хрипотцой, 45–55, кинематографичный",
+  "desc": "Native Russian male voice, 50 years old, low raspy baritone with slight gravel and husky texture, slow dramatic cinematic movie-trailer delivery, powerful and atmospheric, studio-quality recording, no accent."
+ },
+ {
+  "id": "M07",
+  "gender": "male",
+  "role": "Обучающий ролик",
+  "ru": "средний баритон, 35–45, ровный лектор",
+  "desc": "Native Russian male voice, 40 years old, medium baritone, even measured pace, clear structured explanatory tone of an e-learning instructor, calm and neutral, easy to follow, studio-quality recording, no accent."
+ },
+ {
+  "id": "M08",
+  "gender": "male",
+  "role": "Деликатные темы",
+  "ru": "мягкий высокий баритон, 40–50, тихий, заботливый",
+  "desc": "Native Russian male voice, 45 years old, soft high baritone, quiet intimate close-microphone delivery, slow gentle soothing and empathetic tone, reassuring, studio-quality recording, no accent."
+ },
+ {
+  "id": "M09",
+  "gender": "male",
+  "role": "Аудитория 55+",
+  "ru": "зрелый, 60–70, неторопливый «семейный врач»",
+  "desc": "Native Russian elderly man, 65 years old, mature slightly dry aged voice, unhurried wise and kind delivery like an experienced family doctor, warm grandfatherly authority, studio-quality recording, no accent."
+ },
+ {
+  "id": "M10",
+  "gender": "male",
+  "role": "Корпоративный, B2B",
+  "ru": "собранный, 30–40, деловой",
+  "desc": "Native Russian male voice, 35 years old, firm mid-range voice, brisk businesslike medium pace, focused confident corporate presentation delivery, precise and professional, studio-quality recording, no accent."
+ },
+ {
+  "id": "F01",
+  "gender": "female",
+  "role": "Эксперт для врачей",
+  "ru": "низкий грудной альт, 45–55, авторитетный эксперт",
+  "desc": "Native Russian female voice, 50 years old, low chesty contralto, slow composed pace, authoritative expert physician delivering a medical lecture, serious and trustworthy, studio-quality voice-over recording, no accent."
+ },
+ {
+  "id": "F02",
+  "gender": "female",
+  "role": "Реклама для пациентов",
+  "ru": "средний тёплый, 35–40, доверительный",
+  "desc": "Native Russian female voice, 37 years old, warm medium-pitched voice, medium pace, caring trustworthy tone like a close friend or mother, soft smile in the voice, premium TV commercial voice-over, studio-quality recording, no accent."
+ },
+ {
+  "id": "F03",
+  "gender": "female",
+  "role": "Новостной диктор",
+  "ru": "чистый средний, 30–35, «новостной»",
+  "desc": "Native Russian female news anchor, 32 years old, clear neutral medium-pitched voice, crisp diction, steady medium pace, confident informative broadcast delivery, studio-quality recording, no accent."
+ },
+ {
+  "id": "F04",
+  "gender": "female",
+  "role": "Динамичная реклама",
+  "ru": "высокий звонкий, 25–30, энергичный, с улыбкой",
+  "desc": "Native Russian young woman, 27 years old, bright high ringing voice, fast energetic pace, cheerful upbeat promo delivery with a big smile, modern advertising voice-over, studio-quality recording, no accent."
+ },
+ {
+  "id": "F05",
+  "gender": "female",
+  "role": "Соцсети, молодая аудитория",
+  "ru": "мягкий средний, 25–30, разговорный блогер",
+  "desc": "Native Russian young woman, 26 years old, soft medium-pitched voice, relaxed casual conversational tone like a lifestyle video blogger talking to followers, natural and friendly, clean studio recording, no accent."
+ },
+ {
+  "id": "F06",
+  "gender": "female",
+  "role": "Имиджевый ролик",
+  "ru": "бархатный низкий, 35–45, премиальный",
+  "desc": "Native Russian female voice, 40 years old, velvety low sensual voice, slow elegant pace, premium luxury brand delivery, refined sophisticated and calm, studio-quality recording, no accent."
+ },
+ {
+  "id": "F07",
+  "gender": "female",
+  "role": "Обучающий ролик",
+  "ru": "средний, 35–45, ровный лектор",
+  "desc": "Native Russian female voice, 40 years old, medium-pitched voice, even measured pace, clear structured explanatory tone of an e-learning instructor, calm neutral and easy to follow, studio-quality recording, no accent."
+ },
+ {
+  "id": "F08",
+  "gender": "female",
+  "role": "Деликатные темы",
+  "ru": "мягкий тихий, 30–40, успокаивающий",
+  "desc": "Native Russian female voice, 35 years old, soft quiet breathy voice, close-microphone intimate delivery, slow gentle soothing and empathetic tone, reassuring, studio-quality recording, no accent."
+ },
+ {
+  "id": "F09",
+  "gender": "female",
+  "role": "Аудитория 55+",
+  "ru": "зрелый тёплый, 55–65, опытный терапевт",
+  "desc": "Native Russian elderly woman, 63 years old, clearly aged mature voice with natural soft rasp and slight age texture, lower pitch, unhurried calm warm delivery like a kind experienced general practitioner doctor, grandmotherly wisdom and authority, studio-quality recording, no accent."
+ },
+ {
+  "id": "F10",
+  "gender": "female",
+  "role": "Корпоративный, B2B",
+  "ru": "собранный, 30–40, деловой",
+  "desc": "Native Russian female voice, 35 years old, firm clear mid-range voice, brisk businesslike medium pace, focused confident corporate presentation delivery, precise and professional, studio-quality recording, no accent."
+ }
+]

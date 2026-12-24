@@ -1,0 +1,2171 @@
+{
+ "M03": {
+  "spec": {
+   "id": "M03",
+   "gender": "male",
+   "role": "Новостной диктор",
+   "ru": "чистый баритон, 35–40, чёткая дикция, «новостной»",
+   "desc": "Native Russian male voice-over announcer, 35-40 years old, clear neutral baritone, crisp diction, steady medium pace, confident news-anchor delivery, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "Zhn1Qpw2TPBZbkVzU8hZ",
+     "path": "scratch/previews/M03_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "30-35",
+      "timbre": "baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent professional performance. Perfect diction, natural native pronunciation, and high-quality studio recording without any background noise or digital artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "6Kmr3Ys3T9kfVAYwSseF",
+     "path": "scratch/previews/M03_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "35-40",
+      "timbre": "baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice-over is of excellent quality, perfectly matching the target profile. The delivery is confident and professional, in a clear baritone with crisp diction and steady pacing. All terms, including 'жэ-ка-тэ', are pronounced correctly without any accent or background noise."
+     }
+    },
+    {
+     "generated_voice_id": "5fGuICdAqlTDEiCjG60R",
+     "path": "scratch/previews/M03_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "35-40",
+      "timbre": "baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent professional performance. Perfect diction, clear native Russian pronunciation, and ideal pacing matching the target news-anchor/announcer style perfectly."
+     }
+    }
+   ]
+  ],
+  "voice_id": "Zhn1Qpw2TPBZbkVzU8hZ",
+  "generated_voice_id": "Zhn1Qpw2TPBZbkVzU8hZ",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "30-35",
+   "timbre": "baritone",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent professional performance. Perfect diction, natural native pronunciation, and high-quality studio recording without any background noise or digital artifacts."
+  },
+  "design_preview": "audio/design/M03_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M03.mp3"
+  },
+  "duration_sec": 92.4,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "35-40",
+   "timbre": "baritone",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent professional performance with clear diction, steady medium pace, and confident neutral delivery. Fully matches the target profile."
+  },
+  "stt_diffs": []
+ },
+ "M01": {
+  "spec": {
+   "id": "M01",
+   "gender": "male",
+   "role": "Эксперт для врачей",
+   "ru": "глубокий бас, 50–60, медленный, авторитетный «профессор»",
+   "desc": "Native Russian male voice, 55 years old, deep resonant bass, slow deliberate pace, calm authoritative medical professor delivering an expert lecture, warm but serious, studio-quality voice-over recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "O5EpJ3e5X9eB3EPgCewn",
+     "path": "scratch/previews/M01_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "55",
+      "timbre": "deep resonant bass",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match. The voice is deep, calm, and highly authoritative, precisely conveying the tone of an experienced medical professor. Pronunciation of 'ЖКТ' (жэ-ка-тэ) is correct, and the pace is deliberate and clear."
+     }
+    },
+    {
+     "generated_voice_id": "x7txx2OVa9EZbUInfWf7",
+     "path": "scratch/previews/M01_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "55",
+      "timbre": "deep resonant bass",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent voice-over. The narrator sounds like a calm, authoritative medical professor with a deep, resonant bass voice. The pace is slow and deliberate, matching the target profile perfectly. No accents or pronunciation issues detected."
+     }
+    },
+    {
+     "generated_voice_id": "1vRUwniVrksgx8LthQhd",
+     "path": "scratch/previews/M01_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "48",
+      "timbre": "deep resonant baritone",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 9,
+      "quality_score": 10,
+      "comment": "The voice-over is exceptional, with a highly professional, calm, and authoritative delivery that perfectly matches the requested medical expert persona. The timbre is rich and deep, the pace is deliberate and easy to follow, and the recording is of pristine studio quality."
+     }
+    }
+   ]
+  ],
+  "voice_id": "O5EpJ3e5X9eB3EPgCewn",
+  "generated_voice_id": "O5EpJ3e5X9eB3EPgCewn",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "55",
+   "timbre": "deep resonant bass",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match. The voice is deep, calm, and highly authoritative, precisely conveying the tone of an experienced medical professor. Pronunciation of 'ЖКТ' (жэ-ка-тэ) is correct, and the pace is deliberate and clear."
+  },
+  "design_preview": "audio/design/M01_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M01.mp3"
+  },
+  "duration_sec": 107.5,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "55",
+   "timbre": "deep resonant bass-baritone",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "An exceptional match for the requested persona. The speaker's voice is deep, warm, and highly professional, perfectly evoking the authority of a medical professor. The recording quality is flawless, and the pronunciation is natural and accurate."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "десяти",
+    "10"
+   ]
+  ]
+ },
+ "M02": {
+  "spec": {
+   "id": "M02",
+   "gender": "male",
+   "role": "Реклама для пациентов",
+   "ru": "бархатный баритон, 40–45, тёплый, доверительный",
+   "desc": "Native Russian male voice, 42 years old, velvety warm baritone, medium pace, gentle trustworthy and caring tone, as if speaking to a friend, premium TV commercial voice-over, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "RQZiMRQHzhDmaPlY7C2K",
+     "path": "scratch/previews/M02_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "38",
+      "timbre": "warm baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "An exceptionally professional, warm, and trustworthy male voice-over that perfectly aligns with the target persona. The pronunciation is correct, the pacing is natural and engaging, and the recording is of high studio quality."
+     }
+    },
+    {
+     "generated_voice_id": "wJTvN52GRIqA7ptuiONf",
+     "path": "scratch/previews/M02_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "42",
+      "timbre": "velvety warm baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice-over is exceptionally professional, matching the target profile perfectly. The tone is warm, trustworthy, and caring, suitable for a premium TV commercial. Recording quality is pristine with no background noise or digital artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "hIUSrSSD6jIedSgzSfEM",
+     "path": "scratch/previews/M02_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "42",
+      "timbre": "velvety warm baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent performance. The voice is warm, caring, and trustworthy, perfectly matching the desired velvety baritone profile. Pronunciation of 'жэ-ка-тэ' (ЖКТ) is spot on, and the pacing is ideal for a premium TV commercial style."
+     }
+    }
+   ]
+  ],
+  "voice_id": "RQZiMRQHzhDmaPlY7C2K",
+  "generated_voice_id": "RQZiMRQHzhDmaPlY7C2K",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "38",
+   "timbre": "warm baritone",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "An exceptionally professional, warm, and trustworthy male voice-over that perfectly aligns with the target persona. The pronunciation is correct, the pacing is natural and engaging, and the recording is of high studio quality."
+  },
+  "design_preview": "audio/design/M02_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M02.mp3"
+  },
+  "duration_sec": 96.0,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "40",
+   "timbre": "warm baritone",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The voiceover is of excellent quality. The speaker has a warm, professional baritone voice, perfectly matching the target description of a trustworthy, premium TV commercial narrator. Pronunciation and stress are flawless, including medical terminology like 'микробиота' and 'ЖКТ'."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ],
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "M04": {
+  "spec": {
+   "id": "M04",
+   "gender": "male",
+   "role": "Динамичная реклама",
+   "ru": "светлый баритон, 30–35, быстрый, энергичный",
+   "desc": "Native Russian male voice, 32 years old, bright light baritone, fast energetic pace, upbeat dynamic promo delivery with drive and enthusiasm, modern advertising voice-over, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "Jgg70sNVcrdvCkYi7RAK",
+     "path": "scratch/previews/M04_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "30-35",
+      "timbre": "bright light baritone",
+      "pace": "fast",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match to the target profile. The voice is a native Russian male with a bright, energetic, and dynamic baritone timbre, suitable for an upbeat advertising/promo. Excellent audio quality with zero noise or distortion."
+     }
+    },
+    {
+     "generated_voice_id": "I0YIhXbWYTvPPQDpL278",
+     "path": "scratch/previews/M04_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "32",
+      "timbre": "bright light baritone",
+      "pace": "fast",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent, highly professional promo delivery. The voice is energetic, bright, and perfectly matches the modern advertising style with an upbeat, dynamic pace. Great studio recording quality with zero artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "UWSJXTlz4a4ONn2YTU50",
+     "path": "scratch/previews/M04_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "30-35",
+      "timbre": "bright light baritone",
+      "pace": "fast",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Outstanding voice-over work. Energetic, dynamic promo delivery matching all requirements perfectly. Clear, professional studio sound quality."
+     }
+    }
+   ]
+  ],
+  "voice_id": "Jgg70sNVcrdvCkYi7RAK",
+  "generated_voice_id": "Jgg70sNVcrdvCkYi7RAK",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "30-35",
+   "timbre": "bright light baritone",
+   "pace": "fast",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match to the target profile. The voice is a native Russian male with a bright, energetic, and dynamic baritone timbre, suitable for an upbeat advertising/promo. Excellent audio quality with zero noise or distortion."
+  },
+  "design_preview": "audio/design/M04_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M04.mp3"
+  },
+  "duration_sec": 90.3,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "30-35",
+   "timbre": "bright light baritone",
+   "pace": "fast",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent dynamic promo delivery. The speaker sounds energetic, modern, and highly professional, perfectly matching the target description of a bright light baritone with an upbeat, fast-paced commercial drive."
+  },
+  "stt_diffs": []
+ },
+ "M05": {
+  "spec": {
+   "id": "M05",
+   "gender": "male",
+   "role": "Соцсети, молодая аудитория",
+   "ru": "тенор, 25–30, дружеский, разговорный",
+   "desc": "Native Russian young man, 27 years old, light tenor voice, relaxed conversational tone, friendly and casual like a video blogger talking to followers, natural and smiling, clean studio recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "5njxv1VgXdE45eTRzHPM",
+     "path": "scratch/previews/M05_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "27",
+      "timbre": "light tenor",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voiceover perfectly matches the requested target profile. The speaker delivers a friendly, relaxed, and smiling tone, reminiscent of a natural video blogger. The voice is a clear light tenor, and the recording is of high studio quality with no artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "iUMrGoqd7K9ALmVaKoHs",
+     "path": "scratch/previews/M05_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "25-30",
+      "timbre": "light tenor",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 9,
+      "quality_score": 10,
+      "comment": "The speaker delivers the text with a natural, friendly, and conversational tone, sounding like an engaging video blogger. The voice fits the 27-year-old light tenor requirement perfectly, with clean recording and excellent articulation of terms like 'ЖКТ'."
+     }
+    },
+    {
+     "generated_voice_id": "q9tHNgkupppzLWOKmf6X",
+     "path": "scratch/previews/M05_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "25-30",
+      "timbre": "light tenor",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent native performance matching the target description perfectly. Friendly, conversational, smiling tone with natural pacing and clean studio sound."
+     }
+    }
+   ]
+  ],
+  "voice_id": "5njxv1VgXdE45eTRzHPM",
+  "generated_voice_id": "5njxv1VgXdE45eTRzHPM",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "27",
+   "timbre": "light tenor",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The voiceover perfectly matches the requested target profile. The speaker delivers a friendly, relaxed, and smiling tone, reminiscent of a natural video blogger. The voice is a clear light tenor, and the recording is of high studio quality with no artifacts."
+  },
+  "design_preview": "audio/design/M05_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M05.mp3"
+  },
+  "duration_sec": 96.5,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "26-28",
+   "timbre": "light tenor",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The voice actor perfectly matches the target profile: a native Russian young man with a friendly, relaxed, and casual tone reminiscent of a video blogger. The delivery is smiling and natural, with excellent pacing and pristine studio recording quality. No mispronunciations or technical artifacts detected."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ],
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ],
+   [
+    "replace",
+    "десяти",
+    "10"
+   ]
+  ]
+ },
+ "M06": {
+  "spec": {
+   "id": "M06",
+   "gender": "male",
+   "role": "Имиджевый ролик",
+   "ru": "низкий баритон с хрипотцой, 45–55, кинематографичный",
+   "desc": "Native Russian male voice, 50 years old, low raspy baritone with slight gravel and husky texture, slow dramatic cinematic movie-trailer delivery, powerful and atmospheric, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "tfSk0E0pzGwciSCAi1Cs",
+     "path": "scratch/previews/M06_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "35-40",
+      "timbre": "warm, smooth, clear baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 6,
+      "quality_score": 10,
+      "comment": "Highly professional, clean studio recording with native Russian pronunciation. However, the voice profile does not match the requested target: instead of a 50-year-old's low, raspy, gravelly baritone with a dramatic cinematic movie-trailer delivery, the speaker has a smooth, friendly, and professional corporate tone."
+     }
+    },
+    {
+     "generated_voice_id": "aHrqNqBDLfcrfFcMkLUA",
+     "path": "scratch/previews/M06_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "50",
+      "timbre": "low raspy baritone with gravelly, husky texture",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice perfectly matches the target description. It has a deep, dramatic, movie-trailer quality with an excellent raspy, gravelly texture. Delivery is slow, atmospheric, and powerful. Pronunciation of 'ЖКТ' (жэ-ка-тэ) and specialized terminology is correct."
+     }
+    },
+    {
+     "generated_voice_id": "yWWcM7qQ81GNNu4PpdFm",
+     "path": "scratch/previews/M06_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "35-40",
+      "timbre": "baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 5,
+      "quality_score": 9,
+      "comment": "The voice is professional and native, but it does not match the requested '50-year-old low raspy cinematic baritone with gravel.' Instead, it is a standard medium-paced commercial voice of a younger man with a smooth timbre."
+     }
+    }
+   ]
+  ],
+  "voice_id": "aHrqNqBDLfcrfFcMkLUA",
+  "generated_voice_id": "aHrqNqBDLfcrfFcMkLUA",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "50",
+   "timbre": "low raspy baritone with gravelly, husky texture",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The voice perfectly matches the target description. It has a deep, dramatic, movie-trailer quality with an excellent raspy, gravelly texture. Delivery is slow, atmospheric, and powerful. Pronunciation of 'ЖКТ' (жэ-ка-тэ) and specialized terminology is correct."
+  },
+  "design_preview": "audio/design/M06_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M06.mp3"
+  },
+  "duration_sec": 106.4,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "50",
+   "timbre": "low raspy baritone, husky, with a slight gravelly texture",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Superb match to the target description. A deep, dramatic, and gravelly baritone with excellent cinematic delivery and immaculate studio quality."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "часов",
+    "ч"
+   ]
+  ]
+ },
+ "M07": {
+  "spec": {
+   "id": "M07",
+   "gender": "male",
+   "role": "Обучающий ролик",
+   "ru": "средний баритон, 35–45, ровный лектор",
+   "desc": "Native Russian male voice, 40 years old, medium baritone, even measured pace, clear structured explanatory tone of an e-learning instructor, calm and neutral, easy to follow, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "ZoSYRTEktWSjwdhIKEjj",
+     "path": "scratch/previews/M07_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "40",
+      "timbre": "medium baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The narrator's voice perfectly matches the target profile: a calm, professional, and clear Russian male voice around 40 years old with a medium baritone. The pace is even and measured, highly suitable for e-learning. No pronunciation issues or recording artifacts were detected."
+     }
+    },
+    {
+     "generated_voice_id": "poqw8LT9eiX3ilG7mr4l",
+     "path": "scratch/previews/M07_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "40",
+      "timbre": "medium baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voiceover perfectly matches the target profile: a calm, professional, and clear male baritone acting as an e-learning instructor. Outstanding Russian pronunciation and studio quality."
+     }
+    },
+    {
+     "generated_voice_id": "7f4jezBRrS9LRVbOthcZ",
+     "path": "scratch/previews/M07_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "40",
+      "timbre": "medium baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match for the target voice profile. Excellent clear, structured delivery with an e-learning instructor vibe. Calm, professional, and well-paced. High-quality studio recording."
+     }
+    }
+   ]
+  ],
+  "voice_id": "ZoSYRTEktWSjwdhIKEjj",
+  "generated_voice_id": "ZoSYRTEktWSjwdhIKEjj",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "40",
+   "timbre": "medium baritone",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The narrator's voice perfectly matches the target profile: a calm, professional, and clear Russian male voice around 40 years old with a medium baritone. The pace is even and measured, highly suitable for e-learning. No pronunciation issues or recording artifacts were detected."
+  },
+  "design_preview": "audio/design/M07_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M07.mp3"
+  },
+  "duration_sec": 98.4,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "35-40",
+   "timbre": "medium baritone",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent studio recording. The voice is a perfect match for the target profile—calm, professional, and clear explanatory tone typical of a high-quality e-learning course or medical presentation. Flawless Russian pronunciation."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотики"
+   ],
+   [
+    "replace",
+    "биотиков",
+    "биотики"
+   ]
+  ]
+ },
+ "M08": {
+  "spec": {
+   "id": "M08",
+   "gender": "male",
+   "role": "Деликатные темы",
+   "ru": "мягкий высокий баритон, 40–50, тихий, заботливый",
+   "desc": "Native Russian male voice, 45 years old, soft high baritone, quiet intimate close-microphone delivery, slow gentle soothing and empathetic tone, reassuring, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "LFIhTouF9izgU4m6XOCr",
+     "path": "scratch/previews/M08_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "40-45",
+      "timbre": "soft high baritone, warm and intimate",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent match to the target voice. The voice is soft, intimate, reassuring, and slow-paced with a gentle, empathetic tone. High-quality professional studio recording with no background noise or artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "UmzKAv5T8bi1lS3IVRpO",
+     "path": "scratch/previews/M08_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "45",
+      "timbre": "soft high baritone",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [
+       "В категории средств... (remaining text skipped): the recording is incomplete and cuts off after 'растёт с каждым годом'"
+      ],
+      "match_score": 10,
+      "quality_score": 6,
+      "comment": "The speaker's voice is an excellent match for the target profile: a warm, gentle, reassuring Russian male voice with excellent intimate delivery and no accent. However, the recording is incomplete and covers only the first half of the reference script, omitting the last three paragraphs."
+     }
+    },
+    {
+     "generated_voice_id": "bk34vaMrtaLTm2wZwtzr",
+     "path": "scratch/previews/M08_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "45",
+      "timbre": "soft high baritone",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice perfectly matches the target profile: warm, empathetic, slow-paced, and highly professional Russian voice-over. Excellent sound quality."
+     }
+    }
+   ]
+  ],
+  "voice_id": "LFIhTouF9izgU4m6XOCr",
+  "generated_voice_id": "LFIhTouF9izgU4m6XOCr",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "40-45",
+   "timbre": "soft high baritone, warm and intimate",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent match to the target voice. The voice is soft, intimate, reassuring, and slow-paced with a gentle, empathetic tone. High-quality professional studio recording with no background noise or artifacts."
+  },
+  "design_preview": "audio/design/M08_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M08.mp3"
+  },
+  "duration_sec": 106.6,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "40-45",
+   "timbre": "soft high baritone",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match to the target description. The delivery is intimate, reassuring, close-mic, with an exceptionally soothing and empathetic tone. The recording is of pristine studio quality."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "M09": {
+  "spec": {
+   "id": "M09",
+   "gender": "male",
+   "role": "Аудитория 55+",
+   "ru": "зрелый, 60–70, неторопливый «семейный врач»",
+   "desc": "Native Russian elderly man, 65 years old, mature slightly dry aged voice, unhurried wise and kind delivery like an experienced family doctor, warm grandfatherly authority, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "GJ8rM0HLeyP8u54rnNbd",
+     "path": "scratch/previews/M09_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "45-55",
+      "timbre": "warm, professional, clear baritone",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 5,
+      "quality_score": 10,
+      "comment": "The recording quality and pronunciation are excellent, but the voice does not match the requested target description. Instead of a 65-year-old elderly man with a slightly dry, aged voice and wise, unhurried, grandfatherly authority, we hear a middle-aged, professional voice-over talent with an energetic and standard educational/advertising delivery."
+     }
+    },
+    {
+     "generated_voice_id": "HvDDw064QxkDvbky4AML",
+     "path": "scratch/previews/M09_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "60-65",
+      "timbre": "mature, slightly dry, warm and authoritative",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 9,
+      "quality_score": 9,
+      "comment": "The voice perfectly matches the requested profile: a mature, trustworthy, grandfatherly tone that sounds like an experienced doctor. Excellent pacing and clear pronunciation."
+     }
+    },
+    {
+     "generated_voice_id": "eTN41umMB0tf6CRfZJl2",
+     "path": "scratch/previews/M09_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "65",
+      "timbre": "mature, slightly dry, warm, wise and authoritative",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice perfectly matches the target persona. It has a warm, grandfatherly tone with the wise, calm authority of an experienced family doctor. Pacing is unhurried and highly engaging. Recording quality is pristine."
+     }
+    }
+   ]
+  ],
+  "voice_id": "eTN41umMB0tf6CRfZJl2",
+  "generated_voice_id": "eTN41umMB0tf6CRfZJl2",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "65",
+   "timbre": "mature, slightly dry, warm, wise and authoritative",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The voice perfectly matches the target persona. It has a warm, grandfatherly tone with the wise, calm authority of an experienced family doctor. Pacing is unhurried and highly engaging. Recording quality is pristine."
+  },
+  "design_preview": "audio/design/M09_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M09.mp3"
+  },
+  "duration_sec": 104.9,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "55-60",
+   "timbre": "warm, deep, mature, slightly dry, authoritative yet kind",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 9,
+   "quality_score": 10,
+   "comment": "Excellent performance. The voice has a trustworthy, reassuring tone that fits the 'experienced doctor' persona very well. The pace is controlled and the delivery is clear, with pristine studio recording quality. The voice age feels slightly younger than 65, closer to late 50s, but still highly appropriate."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотики"
+   ]
+  ]
+ },
+ "M10": {
+  "spec": {
+   "id": "M10",
+   "gender": "male",
+   "role": "Корпоративный, B2B",
+   "ru": "собранный, 30–40, деловой",
+   "desc": "Native Russian male voice, 35 years old, firm mid-range voice, brisk businesslike medium pace, focused confident corporate presentation delivery, precise and professional, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "TKG8tzqnk1YFAGoMs1RV",
+     "path": "scratch/previews/M10_a1_0.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "35",
+      "timbre": "firm, warm mid-range, authoritative and reassuring",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match for the target voice profile. Excellent, confident corporate presentation style with flawless Russian pronunciation and stellar studio-quality recording."
+     }
+    },
+    {
+     "generated_voice_id": "7S6dpJOoYdUgo2P9HNjK",
+     "path": "scratch/previews/M10_a1_1.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "35-40",
+      "timbre": "firm mid-range",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent native Russian voice-over. Highly professional, confident corporate delivery, matching the requested profile perfectly. Note: Only the first three paragraphs of the reference script were read in this sample."
+     }
+    },
+    {
+     "generated_voice_id": "YbQTsILYyMFWlRUmPTkJ",
+     "path": "scratch/previews/M10_a1_2.mp3",
+     "qa": {
+      "gender": "male",
+      "age_estimate": "35",
+      "timbre": "firm mid-range",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice-over is outstanding, perfectly aligned with the target voice description. The speaker delivers a confident, precise, and professional corporate presentation. Recording is of pristine studio quality with no audible artifacts."
+     }
+    }
+   ]
+  ],
+  "voice_id": "TKG8tzqnk1YFAGoMs1RV",
+  "generated_voice_id": "TKG8tzqnk1YFAGoMs1RV",
+  "design_qa": {
+   "gender": "male",
+   "age_estimate": "35",
+   "timbre": "firm, warm mid-range, authoritative and reassuring",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match for the target voice profile. Excellent, confident corporate presentation style with flawless Russian pronunciation and stellar studio-quality recording."
+  },
+  "design_preview": "audio/design/M10_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/M10.mp3"
+  },
+  "duration_sec": 89.4,
+  "tts_qa": {
+   "gender": "male",
+   "age_estimate": "35",
+   "timbre": "firm mid-range",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Outstanding, professional delivery that perfectly matches all the requested parameters. The voice is confident, crisp, and businesslike, with flawless pronunciation and native accent. Studio-grade quality."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "F01": {
+  "spec": {
+   "id": "F01",
+   "gender": "female",
+   "role": "Эксперт для врачей",
+   "ru": "низкий грудной альт, 45–55, авторитетный эксперт",
+   "desc": "Native Russian female voice, 50 years old, low chesty contralto, slow composed pace, authoritative expert physician delivering a medical lecture, serious and trustworthy, studio-quality voice-over recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "ByIcjonrbwMjY6puTww9",
+     "path": "scratch/previews/F01_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "50",
+      "timbre": "low chesty contralto",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Superb medical lecture delivery. The speaker's voice has a deep, chesty resonance and a highly authoritative, confident tone that perfectly conveys trustworthiness and expertise. Pacing is deliberate, slow, and composed, exactly as requested for an expert physician presentation. No technical issues or pronunciation errors detected."
+     }
+    },
+    {
+     "generated_voice_id": "IrYBrlW6EwU8LUjnXRLH",
+     "path": "scratch/previews/F01_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35-45",
+      "timbre": "warm mezzo-soprano",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 8,
+      "quality_score": 10,
+      "comment": "The voice is professional, warm, and highly credible, fitting for a medical or pharmaceutical topic. However, the speaker sounds slightly younger than the requested 50 years old and has a mid-range timbre rather than a low chesty contralto. The audio quality is excellent with no background noise or artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "6HGTgww1GRnvFNi52h5X",
+     "path": "scratch/previews/F01_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "40-45",
+      "timbre": "warm, low-to-medium, chesty contralto",
+      "pace": "medium-slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 9,
+      "quality_score": 10,
+      "comment": "The voice is mature, composed, and highly professional, sounding very much like an expert physician. It perfectly matches the desired style, although the voice age is slightly younger than 50."
+     }
+    }
+   ]
+  ],
+  "voice_id": "ByIcjonrbwMjY6puTww9",
+  "generated_voice_id": "ByIcjonrbwMjY6puTww9",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "50",
+   "timbre": "low chesty contralto",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Superb medical lecture delivery. The speaker's voice has a deep, chesty resonance and a highly authoritative, confident tone that perfectly conveys trustworthiness and expertise. Pacing is deliberate, slow, and composed, exactly as requested for an expert physician presentation. No technical issues or pronunciation errors detected."
+  },
+  "design_preview": "audio/design/F01_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F01.mp3"
+  },
+  "duration_sec": 106.0,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "50",
+   "timbre": "low chesty contralto",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match to the target profile. The voice is deep, mature, and authoritative, delivering the medical text with a calm, trust-inspiring pace. Recording is studio-grade."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ],
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "F02": {
+  "spec": {
+   "id": "F02",
+   "gender": "female",
+   "role": "Реклама для пациентов",
+   "ru": "средний тёплый, 35–40, доверительный",
+   "desc": "Native Russian female voice, 37 years old, warm medium-pitched voice, medium pace, caring trustworthy tone like a close friend or mother, soft smile in the voice, premium TV commercial voice-over, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "SNQLaBypHNik7QYNaN2z",
+     "path": "scratch/previews/F02_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35-38",
+      "timbre": "warm, medium-pitched, caring and trustworthy",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent performance that perfectly matches the target profile. The voice sounds exceptionally warm, professional, and convincing, with a natural caring tone and a subtle smile. The recording quality is flawless."
+     }
+    },
+    {
+     "generated_voice_id": "UtZYHJv5x0lZkdlsJO7o",
+     "path": "scratch/previews/F02_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35-40",
+      "timbre": "warm, medium-pitched, trustworthy, inviting",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice-over is exceptional, perfectly matching all the target parameters. The tone is warm and professional, reminiscent of a premium TV commercial, with a subtle soft smile. The recording quality is flawless."
+     }
+    },
+    {
+     "generated_voice_id": "xRNXio3cYsdu9RmF3DFk",
+     "path": "scratch/previews/F02_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "32",
+      "timbre": "warm, friendly, clear, medium-pitched, professional",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voiceover is of excellent quality. The voice sounds natural, warm, and highly professional. Pronunciation is perfect with no accent or speech impediments, and the audio recording is clean and studio-grade."
+     }
+    }
+   ]
+  ],
+  "voice_id": "SNQLaBypHNik7QYNaN2z",
+  "generated_voice_id": "SNQLaBypHNik7QYNaN2z",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "35-38",
+   "timbre": "warm, medium-pitched, caring and trustworthy",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent performance that perfectly matches the target profile. The voice sounds exceptionally warm, professional, and convincing, with a natural caring tone and a subtle smile. The recording quality is flawless."
+  },
+  "design_preview": "audio/design/F02_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F02.mp3"
+  },
+  "duration_sec": 100.2,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "35",
+   "timbre": "warm, medium-pitched, professional",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "An exceptionally high-quality voice-over, perfectly matching the target description. The tone is warm and professional, suitable for a premium TV commercial. There are no mispronunciations or recording artifacts."
+  },
+  "stt_diffs": []
+ },
+ "F03": {
+  "spec": {
+   "id": "F03",
+   "gender": "female",
+   "role": "Новостной диктор",
+   "ru": "чистый средний, 30–35, «новостной»",
+   "desc": "Native Russian female news anchor, 32 years old, clear neutral medium-pitched voice, crisp diction, steady medium pace, confident informative broadcast delivery, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "qvGITm17YookOK6Ne0Z1",
+     "path": "scratch/previews/F03_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "32",
+      "timbre": "clear, neutral, medium-pitched",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "An exceptionally professional voiceover that perfectly matches the requested profile. The delivery is confident, informative, and has the crisp diction of a professional news anchor. The recording quality is immaculate with zero noise or artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "jifVT93qUyNcLhacNUtL",
+     "path": "scratch/previews/F03_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "32",
+      "timbre": "clear, neutral, medium-pitched",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent delivery. The voice matches the target profile perfectly: a native Russian female speaker with a clear, neutral news-anchor style, crisp diction, steady medium pace, and high studio recording quality."
+     }
+    },
+    {
+     "generated_voice_id": "dT8KBmvrEMvpqs5rPPz6",
+     "path": "scratch/previews/F03_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "32",
+      "timbre": "clear, neutral, medium-pitched, professional",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match for the target voice profile. Excellent clear diction, confident informative broadcast-style delivery, and pristine studio-quality audio."
+     }
+    }
+   ]
+  ],
+  "voice_id": "qvGITm17YookOK6Ne0Z1",
+  "generated_voice_id": "qvGITm17YookOK6Ne0Z1",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "32",
+   "timbre": "clear, neutral, medium-pitched",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "An exceptionally professional voiceover that perfectly matches the requested profile. The delivery is confident, informative, and has the crisp diction of a professional news anchor. The recording quality is immaculate with zero noise or artifacts."
+  },
+  "design_preview": "audio/design/F03_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F03.mp3"
+  },
+  "duration_sec": 97.9,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "32",
+   "timbre": "clear, medium-pitched, professional",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent professional delivery. The voice fits the news anchor profile perfectly with clear diction, a steady pace, and a confident, informative tone."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "F04": {
+  "spec": {
+   "id": "F04",
+   "gender": "female",
+   "role": "Динамичная реклама",
+   "ru": "высокий звонкий, 25–30, энергичный, с улыбкой",
+   "desc": "Native Russian young woman, 27 years old, bright high ringing voice, fast energetic pace, cheerful upbeat promo delivery with a big smile, modern advertising voice-over, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "VOWHEM8OLN3Bifs6EyEN",
+     "path": "scratch/previews/F04_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "25-30",
+      "timbre": "bright, high, ringing, cheerful and friendly",
+      "pace": "fast",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice perfectly matches the target profile: a native Russian female with a bright, energetic, and professional commercial delivery. Great smile-infused tone, ideal for promotional and educational material. No pronunciation issues or audio artifacts detected."
+     }
+    },
+    {
+     "generated_voice_id": "V2SJj92Br3nUTNpx3Xyp",
+     "path": "scratch/previews/F04_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "27",
+      "timbre": "bright, high, ringing",
+      "pace": "fast",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice-over is of professional studio quality, perfectly matching the target characteristics. The delivery is energetic, cheerful, and fast-paced, aligning with a modern promotional style. No accents or mispronunciations were detected."
+     }
+    },
+    {
+     "generated_voice_id": "kfEs11NKQPsYdBMp5nDX",
+     "path": "scratch/previews/F04_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "27",
+      "timbre": "bright, high-pitched, ringing",
+      "pace": "fast",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent voice-over matching all the requirements perfectly. The delivery is highly energetic, bright, and upbeat with a noticeable smile, consistent with a professional advertising promo. No pronunciation issues or audio artifacts detected."
+     }
+    }
+   ]
+  ],
+  "voice_id": "VOWHEM8OLN3Bifs6EyEN",
+  "generated_voice_id": "VOWHEM8OLN3Bifs6EyEN",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "25-30",
+   "timbre": "bright, high, ringing, cheerful and friendly",
+   "pace": "fast",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The voice perfectly matches the target profile: a native Russian female with a bright, energetic, and professional commercial delivery. Great smile-infused tone, ideal for promotional and educational material. No pronunciation issues or audio artifacts detected."
+  },
+  "design_preview": "audio/design/F04_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F04.mp3"
+  },
+  "duration_sec": 90.7,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "25-27",
+   "timbre": "bright, high, ringing, youthful",
+   "pace": "fast",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match for the target voice profile. Energetic and cheerful promo delivery with a clear 'smile' in the voice. Excellent studio recording quality with crisp pronunciation of medical terms like 'микробиота' and 'синбиотики', and the abbreviation 'ЖКТ' is correctly read as 'жэ-ка-тэ'."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ],
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "F05": {
+  "spec": {
+   "id": "F05",
+   "gender": "female",
+   "role": "Соцсети, молодая аудитория",
+   "ru": "мягкий средний, 25–30, разговорный блогер",
+   "desc": "Native Russian young woman, 26 years old, soft medium-pitched voice, relaxed casual conversational tone like a lifestyle video blogger talking to followers, natural and friendly, clean studio recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "Mbg6Quq8KLwZSMksf1eL",
+     "path": "scratch/previews/F05_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "26",
+      "timbre": "soft, medium-pitched, warm",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match for the target description. Extremely natural, friendly, and soft delivery with a conversational, lifestyle-blogger-like tone. High-quality studio recording."
+     }
+    },
+    {
+     "generated_voice_id": "iPE1J0NFTw0jyrl3iQzv",
+     "path": "scratch/previews/F05_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "26-28",
+      "timbre": "soft, medium-pitched, warm, professional yet friendly",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent voice-over. The speaker matches all target characteristics perfectly: a young native Russian female with a pleasant, warm, conversational yet highly professional tone. The studio recording quality is pristine with no artifacts or background noise."
+     }
+    },
+    {
+     "generated_voice_id": "R75QUIyI1AOeYcatebTq",
+     "path": "scratch/previews/F05_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "25",
+      "timbre": "soft, medium-pitched, warm",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "The voice perfectly matches the target profile: it is a natural, warm, and conversational Russian female voice, reminiscent of a friendly lifestyle video blogger. Excellent pronunciation, clean studio recording, and great pacing."
+     }
+    }
+   ]
+  ],
+  "voice_id": "Mbg6Quq8KLwZSMksf1eL",
+  "generated_voice_id": "Mbg6Quq8KLwZSMksf1eL",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "26",
+   "timbre": "soft, medium-pitched, warm",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match for the target description. Extremely natural, friendly, and soft delivery with a conversational, lifestyle-blogger-like tone. High-quality studio recording."
+  },
+  "design_preview": "audio/design/F05_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F05.mp3"
+  },
+  "duration_sec": 93.5,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "26",
+   "timbre": "soft, warm, medium-pitched",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match to the target description. Natural, friendly, conversational tone of a young Russian woman. Clean studio recording and flawless pronunciation."
+  },
+  "stt_diffs": []
+ },
+ "F06": {
+  "spec": {
+   "id": "F06",
+   "gender": "female",
+   "role": "Имиджевый ролик",
+   "ru": "бархатный низкий, 35–45, премиальный",
+   "desc": "Native Russian female voice, 40 years old, velvety low sensual voice, slow elegant pace, premium luxury brand delivery, refined sophisticated and calm, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "KOsKNQr5eeHSqODWqABY",
+     "path": "scratch/previews/F06_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "30-35",
+      "timbre": "clear, warm, professional, informative",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 7,
+      "quality_score": 10,
+      "comment": "The voiceover is of excellent quality, clean studio recording, and native delivery. However, the tone is more informative and professional/commercial rather than the requested velvety, sensual, slow luxury-brand delivery. The pace is medium, and the voice sounds slightly younger than 40."
+     }
+    },
+    {
+     "generated_voice_id": "qintSDbcwTa6N8taRrxb",
+     "path": "scratch/previews/F06_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "30-35",
+      "timbre": "clear, professional, warm, corporate-friendly",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 6,
+      "quality_score": 10,
+      "comment": "The voiceover is of excellent studio quality and has native Russian pronunciation. However, the tone is corporate and educational rather than the requested 'velvety low sensual' voice with a 'premium luxury' delivery."
+     }
+    },
+    {
+     "generated_voice_id": "kOnEEsAsSIHgAVGWljuq",
+     "path": "scratch/previews/F06_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35-40",
+      "timbre": "velvety, warm, elegant, sophisticated, and calm",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 9,
+      "quality_score": 10,
+      "comment": "The voice perfectly matches the requested premium, refined, and sophisticated persona. It sounds native, professional, and calm. The pacing is elegant and well-measured, and the recording is clean and studio-quality."
+     }
+    }
+   ]
+  ],
+  "voice_id": "kOnEEsAsSIHgAVGWljuq",
+  "generated_voice_id": "kOnEEsAsSIHgAVGWljuq",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "35-40",
+   "timbre": "velvety, warm, elegant, sophisticated, and calm",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 9,
+   "quality_score": 10,
+   "comment": "The voice perfectly matches the requested premium, refined, and sophisticated persona. It sounds native, professional, and calm. The pacing is elegant and well-measured, and the recording is clean and studio-quality."
+  },
+  "design_preview": "audio/design/F06_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F06.mp3"
+  },
+  "duration_sec": 108.5,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "35-40",
+   "timbre": "velvety, warm, elegant, low-toned",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "An exceptionally professional performance that perfectly matches the target profile. The delivery is refined, calm, sophisticated, and has a premium/luxury educational tone. Pronunciation of all terms, including the acronym 'ЖКТ', is completely natural and correct."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "F07": {
+  "spec": {
+   "id": "F07",
+   "gender": "female",
+   "role": "Обучающий ролик",
+   "ru": "средний, 35–45, ровный лектор",
+   "desc": "Native Russian female voice, 40 years old, medium-pitched voice, even measured pace, clear structured explanatory tone of an e-learning instructor, calm neutral and easy to follow, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "sxYfsA6uJol2Lzf1FL3e",
+     "path": "scratch/previews/F07_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35",
+      "timbre": "medium-pitched, warm, professional",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 9,
+      "quality_score": 10,
+      "comment": "The voiceover is of excellent quality, matching the requested e-learning instructor tone perfectly. The voice sounds slightly younger than 40, but is mature, calm, and easy to follow."
+     }
+    },
+    {
+     "generated_voice_id": "jZ3B70QMnsKIuACoqCmv",
+     "path": "scratch/previews/F07_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "40",
+      "timbre": "medium-pitched, professional, warm",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent performance that fully matches the target profile. The voice is mature and structured, perfect for e-learning content, with a calm, neutral, and clear explanatory tone. Studio-quality recording with no background noise or artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "SPeIbx8wtINyt4MlAjj0",
+     "path": "scratch/previews/F07_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "38",
+      "timbre": "warm medium-pitched",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent studio-quality recording. The voice-over perfectly matches the requested target profile: a native Russian female with a clear, calm, e-learning instructor tone, even pace, and flawless pronunciation."
+     }
+    }
+   ]
+  ],
+  "voice_id": "jZ3B70QMnsKIuACoqCmv",
+  "generated_voice_id": "jZ3B70QMnsKIuACoqCmv",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "40",
+   "timbre": "medium-pitched, professional, warm",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent performance that fully matches the target profile. The voice is mature and structured, perfect for e-learning content, with a calm, neutral, and clear explanatory tone. Studio-quality recording with no background noise or artifacts."
+  },
+  "design_preview": "audio/design/F07_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F07.mp3"
+  },
+  "duration_sec": 96.2,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "35-40",
+   "timbre": "medium-pitched, warm, clear",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Perfect match to the target voice profile. Excellent, clear, and well-paced e-learning delivery with no errors or acoustic defects."
+  },
+  "stt_diffs": []
+ },
+ "F08": {
+  "spec": {
+   "id": "F08",
+   "gender": "female",
+   "role": "Деликатные темы",
+   "ru": "мягкий тихий, 30–40, успокаивающий",
+   "desc": "Native Russian female voice, 35 years old, soft quiet breathy voice, close-microphone intimate delivery, slow gentle soothing and empathetic tone, reassuring, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "C3PyY0TGAmNLOMLnYGpy",
+     "path": "scratch/previews/F08_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "30-35",
+      "timbre": "soft, warm, gentle, reassuring, close-microphone delivery",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Exceptional delivery. The voice matches all the requested attributes perfectly, including the soft, soothing, intimate, and empathetic tone. The recording is of pristine studio quality with no background noise or artifacts."
+     }
+    },
+    {
+     "generated_voice_id": "XrY7XISvIPaS2rcAoCqf",
+     "path": "scratch/previews/F08_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "30-35",
+      "timbre": "soft, warm, breathy, close-mic",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match for the requested profile. The voice is soft, breathy, and highly reassuring with an intimate close-microphone delivery, typical of a professional studio recording."
+     }
+    },
+    {
+     "generated_voice_id": "QyziPAQsXzUqTYRpimLX",
+     "path": "scratch/previews/F08_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "30-35",
+      "timbre": "warm, soft, professional, slightly breathy",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 8,
+      "quality_score": 10,
+      "comment": "The voice is native, professional, and clear with excellent studio quality. While it is warm and soft, the delivery leans slightly more towards a standard educational/commercial voice-over rather than an ultra-slow, intimate, whispered delivery, but still fits the requirements extremely well."
+     }
+    }
+   ]
+  ],
+  "voice_id": "C3PyY0TGAmNLOMLnYGpy",
+  "generated_voice_id": "C3PyY0TGAmNLOMLnYGpy",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "30-35",
+   "timbre": "soft, warm, gentle, reassuring, close-microphone delivery",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Exceptional delivery. The voice matches all the requested attributes perfectly, including the soft, soothing, intimate, and empathetic tone. The recording is of pristine studio quality with no background noise or artifacts."
+  },
+  "design_preview": "audio/design/F08_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F08.mp3"
+  },
+  "duration_sec": 103.4,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "35",
+   "timbre": "soft, breathy, quiet, close-microphone intimate delivery",
+   "pace": "slow",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "The voiceover perfectly matches the requested persona. The tone is incredibly gentle, soothing, and reassuring, with a warm and intimate close-mic quality. Excellent native pronunciation, smooth pacing, and studio-grade audio quality with no background noise or digital artifacts."
+  },
+  "stt_diffs": []
+ },
+ "F10": {
+  "spec": {
+   "id": "F10",
+   "gender": "female",
+   "role": "Корпоративный, B2B",
+   "ru": "собранный, 30–40, деловой",
+   "desc": "Native Russian female voice, 35 years old, firm clear mid-range voice, brisk businesslike medium pace, focused confident corporate presentation delivery, precise and professional, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "obxj91hqMj8bFgYC76K8",
+     "path": "scratch/previews/F10_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35",
+      "timbre": "firm, clear, mid-range",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent professional delivery, perfectly matching the target persona. The voice is confident, brisk, and businesslike, with clear and precise pronunciation of medical terms like 'микробиота' and 'ЖКТ' (correctly pronounced as 'жэ-ка-тэ'). Studio quality is flawless."
+     }
+    },
+    {
+     "generated_voice_id": "I87BudMFdOXGS39MBXI7",
+     "path": "scratch/previews/F10_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35",
+      "timbre": "mid-range, clear, professional",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Excellent studio recording. The voice matches the target profile perfectly—confident, professional, brisk, with clear pronunciation and native Russian accentuation."
+     }
+    },
+    {
+     "generated_voice_id": "ewvQuPu6ivurkYbGw5uP",
+     "path": "scratch/previews/F10_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "35",
+      "timbre": "firm, clear, mid-range",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 10,
+      "quality_score": 10,
+      "comment": "Perfect match with the target profile. The voice is highly professional, confident, and businesslike. Excellent studio-quality recording with precise pronunciation of complex medical and physiological terms."
+     }
+    }
+   ]
+  ],
+  "voice_id": "obxj91hqMj8bFgYC76K8",
+  "generated_voice_id": "obxj91hqMj8bFgYC76K8",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "35",
+   "timbre": "firm, clear, mid-range",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent professional delivery, perfectly matching the target persona. The voice is confident, brisk, and businesslike, with clear and precise pronunciation of medical terms like 'микробиота' and 'ЖКТ' (correctly pronounced as 'жэ-ка-тэ'). Studio quality is flawless."
+  },
+  "design_preview": "audio/design/F10_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "speed": null,
+   "file": "audio/F10.mp3"
+  },
+  "duration_sec": 88.3,
+  "tts_qa": {
+   "gender": "female",
+   "age_estimate": "35",
+   "timbre": "firm clear mid-range",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 10,
+   "quality_score": 10,
+   "comment": "Excellent professional recording. The voice-over matches the target profile perfectly: a crisp, confident, corporate presentation style with flawless Russian pronunciation and no accent. Very clear and engaging delivery."
+  },
+  "stt_diffs": [
+   [
+    "replace",
+    "биотиков",
+    "биотикав"
+   ]
+  ]
+ },
+ "F09": {
+  "spec": {
+   "id": "F09",
+   "gender": "female",
+   "role": "Аудитория 55+",
+   "ru": "зрелый тёплый, 55–65, опытный терапевт",
+   "desc": "Native Russian elderly woman, 63 years old, clearly aged mature voice with natural soft rasp and slight age texture, lower pitch, unhurried calm warm delivery like a kind experienced general practitioner doctor, grandmotherly wisdom and authority, studio-quality recording, no accent."
+  },
+  "design_attempts": [
+   [
+    {
+     "generated_voice_id": "aty0x84KwLX7uKhsQdio",
+     "path": "scratch/previews/F09_a1_0.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "60",
+      "timbre": "warm, mature, slightly raspy, lower pitch",
+      "pace": "medium",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [],
+      "match_score": 9,
+      "quality_score": 10,
+      "comment": "The voice matches the requested profile perfectly. It is a native Russian female voice of mature/elderly age (around 60 years old) with a warm, trustworthy, and calm delivery reminiscent of an experienced doctor or a kind grandmother. Excellent studio quality."
+     }
+    },
+    {
+     "generated_voice_id": "FNcIBu3g7L9862GX2okX",
+     "path": "scratch/previews/F09_a1_1.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "62-65",
+      "timbre": "warm, mature, slightly raspy, deep and authoritative, doctor-like",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "minor mouth clicks, easily cleanable in post-production",
+      "mispronounced_words": [
+       "жэ-ка-тэ: pronounced 'же-ка-те' with soft 'т' instead of 'тэ'"
+      ],
+      "match_score": 9,
+      "quality_score": 9,
+      "comment": "The voice perfectly matches the target profile of an experienced, warm, and trustworthy elderly doctor. The delivery is unhurried, reassuring, and professional. The only issue is the soft pronunciation of 'жэ-ка-тэ' as 'же-ка-те', which is common but should be corrected."
+     }
+    },
+    {
+     "generated_voice_id": "qosmd0kqDcuTUKsUf0B7",
+     "path": "scratch/previews/F09_a1_2.mp3",
+     "qa": {
+      "gender": "female",
+      "age_estimate": "65",
+      "timbre": "warm, deep, slightly raspy, mature, authoritative yet gentle",
+      "pace": "slow",
+      "russian_native_no_accent": true,
+      "artifacts": "none",
+      "mispronounced_words": [
+       "микробиоты: wrong stress, pronounced as микрОбиоты instead of микробиОты"
+      ],
+      "match_score": 9,
+      "quality_score": 10,
+      "comment": "The voice perfectly matches the target profile: a native Russian elderly woman with a warm, caring, yet highly authoritative tone resembling an experienced doctor. Excellent natural raspy texture and deliberate, calm pace. Only one minor stress error on 'микробиоты'."
+     }
+    }
+   ]
+  ],
+  "voice_id": "aty0x84KwLX7uKhsQdio",
+  "generated_voice_id": "aty0x84KwLX7uKhsQdio",
+  "design_qa": {
+   "gender": "female",
+   "age_estimate": "60",
+   "timbre": "warm, mature, slightly raspy, lower pitch",
+   "pace": "medium",
+   "russian_native_no_accent": true,
+   "artifacts": "none",
+   "mispronounced_words": [],
+   "match_score": 9,
+   "quality_score": 10,
+   "comment": "The voice matches the requested profile perfectly. It is a native Russian female voice of mature/elderly age (around 60 years old) with a warm, trustworthy, and calm delivery reminiscent of an experienced doctor or a kind grandmother. Excellent studio quality."
+  },
+  "design_preview": "audio/design/F09_design-preview.mp3",
+  "voice_settings": {
+   "stability": 0.5,
+   "use_speaker_boost": true,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "tts": {
+   "model_id": "eleven_v4",
+   "output_format": "mp3_44100_192",
+   "voice_settings": {
+    "stability": 0.8,
+    "similarity_boost": 0.95,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   },
+   "file": "audio/F09.mp3"
+  },
+  "duration_sec": 108.7,
+  "note": "Оценка возраста по автоматической проверке нестабильна (30–63 года на одном файле); проба Voice Design оценена как ~60 лет. Обязательно прослушать человеком.",
+  "stt_diffs": []
+ }
+}
