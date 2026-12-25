@@ -1,0 +1,20 @@
+[
+ {
+  "id": "t10_patient_capsules",
+  "model": "gemini-nano-banana-3",
+  "size": "1K",
+  "aspect": "3:4",
+  "refs": [
+   "capsule_ref.png"
+  ],
+  "prompt": "Photorealistic photo of a Russian man about 50 years old at a bright modern home kitchen, holding a glass of water in one hand and showing two identical capsules on his open palm of the other hand, about to take them, calm friendly expression, looking at the capsules. Each capsule is exactly like the reference image: one half white, the other half blue, glossy. Soft daylight, white and pale blue interior tones with subtle warm orange accent, waist-up, shallow depth of field, editorial medical photography, no text, no logos, no packaging"
+ },
+ {
+  "id": "ag_patient",
+  "model": "gemini-nano-banana-3",
+  "size": "1K",
+  "aspect": "3:4",
+  "refs": [],
+  "prompt": "Photorealistic photo of a Russian man about 62 years old sitting at a desk at home or office, tired and thoughtful, one hand at his temple, looking at papers with difficulty concentrating, a digital blood pressure monitor with cuff lies on the desk, reading glasses, light blue shirt, soft daylight, white and pale blue interior tones with subtle warm orange accent, waist-up, shallow depth of field, editorial medical photography, no text on any screen or paper, no logos"
+ }
+]
