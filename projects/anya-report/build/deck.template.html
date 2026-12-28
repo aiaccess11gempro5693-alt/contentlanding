@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Валокордин и Валокордин-Доксиламин — отчёт об информационной кампании</title>
+<style>
+/*__FONTS__*/
+:root{
+  --ink:#0B1F44; --ink2:#3A4A6B; --mute:#7A879E; --line:#E3E9F3; --bg:#F4F7FB; --card:#fff;
+  --blue:#1F63F5; --vd:#6D4AE8; --before:#C4CEDE; --sky:#E9EFFA;
+  --red:#E5484D; --redbg:#FDECEC; --green:#14A05A; --greenbg:#E7F6EE; --amber:#F2A100; --amberbg:#FFF5DC;
+  --navy:#0A2557;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0E1A33;font-family:'Manrope',system-ui,sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"lnum" 1}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;width:1600px;height:900px;background:var(--bg);padding:60px 80px 0;
+  overflow:hidden;display:none;border-radius:2px}
+.slide.on{display:block}
+.slide::before{content:"";position:absolute;right:-260px;top:-300px;width:760px;height:760px;border-radius:50%;
+  background:radial-gradient(circle,rgba(31,99,245,.07),rgba(31,99,245,0) 70%);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);
+  display:flex;align-items:center;gap:12px}
+.kicker b{display:inline-block;width:28px;height:2px;background:var(--blue)}
+h1{font-size:44px;line-height:1.14;font-weight:700;letter-spacing:-.01em;margin-top:14px;max-width:1180px}
+h1 em{font-style:normal;color:var(--blue)}
+.logo{height:62px;opacity:.95}
+.foot{position:absolute;left:80px;right:80px;bottom:22px;display:flex;justify-content:space-between;
+  align-items:flex-end;font-size:12.5px;color:var(--mute);gap:40px;line-height:1.4}
+.foot .pg{font-weight:700;color:var(--ink2);white-space:nowrap;letter-spacing:.06em}
+.body{position:relative;z-index:2;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,40,90,.06);padding:26px 28px;position:relative}
+.ct{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.ct.v{color:var(--blue)} .ct.d{color:var(--vd)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.big{font-size:52px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.mid{font-size:34px;font-weight:800;letter-spacing:-.015em;line-height:1}
+.sm{font-size:14px;color:var(--ink2);line-height:1.45}
+.xs{font-size:12.5px;color:var(--mute);line-height:1.4}
+.lbl{font-size:15px;font-weight:600;color:var(--ink2);line-height:1.35}
+.c-v{color:var(--blue)}.c-d{color:var(--vd)}.c-r{color:var(--red)}.c-g{color:var(--green)}.c-m{color:var(--mute)}
+.take{display:flex;gap:22px;align-items:center;background:var(--navy);color:#fff;border-radius:18px;
+  padding:20px 30px;font-size:18px;line-height:1.5;font-weight:500}
+.take .tl{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8FB2FF;
+  border-right:1px solid rgba(255,255,255,.18);padding-right:22px;align-self:stretch;display:flex;align-items:center}
+.take b{color:#fff;font-weight:800}
+.pos-take{position:absolute;left:80px;right:80px;bottom:62px;z-index:3}
+/* сегментный переключатель */
+.seg{display:inline-flex;background:#E6ECF6;border-radius:999px;padding:4px;gap:2px;position:relative;z-index:5}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--ink2);
+  padding:9px 18px;border-radius:999px;cursor:pointer;transition:all .18s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.seg button.on.bv{color:var(--blue)}.seg button.on.bd{color:var(--vd)}
+.segrow{display:flex;align-items:center;gap:14px;margin-top:20px}
+.segrow .hint{font-size:12.5px;color:var(--mute)}
+.var{display:none}.var.on{display:block}
+/* полосы */
+.hb{display:grid;grid-template-columns:var(--lw,210px) 1fr var(--vw,54px);align-items:center;gap:12px;margin:7px 0}
+.hb .l{font-size:14px;color:var(--ink2);text-align:right;line-height:1.2}
+.hb .t{height:12px;background:#EEF2F8;border-radius:99px;position:relative;overflow:hidden}
+.hb .f{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.hb .n{font-size:14px;font-weight:800}
+.leg{display:flex;gap:18px;font-size:13px;color:var(--ink2);font-weight:600;flex-wrap:wrap}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:800}
+.chip.g{background:var(--greenbg);color:var(--green)}.chip.r{background:var(--redbg);color:var(--red)}
+.chip.b{background:#E8EFFE;color:var(--blue)}.chip.p{background:#EFEAFD;color:var(--vd)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+table.t th{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);
+  text-align:center;padding:10px 10px;border-bottom:1px solid var(--line)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:11px 10px;border-bottom:1px solid #EEF2F8;text-align:center;font-weight:600;color:var(--ink)}
+table.t tr:last-child td{border-bottom:0}
+table.t td.hg{background:var(--greenbg);color:var(--green);font-weight:800}
+table.t td.hr{background:var(--redbg);color:var(--red);font-weight:800}
+table.t tr.tot td{font-weight:800;background:#F6F8FC}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#fff;flex:0 0 auto}
+.link{cursor:pointer}
+.link:hover{border-color:#B9CBF4}
+.more{font-size:13px;font-weight:700;color:var(--blue);margin-top:12px;display:inline-block}
+.q{background:#F5F7FB;border-radius:14px;padding:13px 18px;font-size:15px;line-height:1.45;color:var(--ink2);font-style:italic;
+  border-left:3px solid var(--before);margin-top:10px}
+/* обложка */
+.dark{background:linear-gradient(135deg,#061535 0%,#0A2A6B 55%,#1446B8 100%);color:#fff}
+.dark::before{background:radial-gradient(circle,rgba(120,170,255,.22),rgba(120,170,255,0) 68%);width:1100px;height:1100px;right:-380px;top:-420px}
+.dark::after{content:"";position:absolute;left:-200px;bottom:-380px;width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(109,74,232,.25),rgba(109,74,232,0) 70%)}
+.logos{display:flex;align-items:center;gap:34px;background:#fff;border-radius:18px;padding:16px 30px}
+/* навигация */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:12px;z-index:50;
+  opacity:.0;transition:opacity .25s}
+#ui:hover,body.mouse #ui{opacity:1}
+#ui button{font:inherit;font-weight:700;font-size:13px;border:0;border-radius:99px;padding:9px 16px;
+  background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#bar{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,#1F63F5,#6D4AE8);z-index:60;transition:width .25s}
+#toc{position:fixed;inset:0;background:rgba(6,16,40,.72);backdrop-filter:blur(6px);display:none;z-index:70;
+  align-items:center;justify-content:center}
+#toc.on{display:flex}
+#toc .in{background:#fff;border-radius:22px;padding:34px 40px;width:980px;max-height:86vh;overflow:auto}
+#toc h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:16px 0 6px}
+#toc a{display:flex;gap:14px;padding:7px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+#toc a:hover{background:var(--sky)}
+#toc a span{color:var(--mute);width:28px}
+.navbtn{position:absolute;z-index:6;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;display:none}
+@media print{
+  html,body{background:#fff}
+  #stage{position:static;display:block}
+  #deck{transform:none!important;position:static!important;width:1600px;height:auto}
+  .slide{display:block!important;position:relative;page-break-after:always;break-after:page}
+  #ui,#bar,#toc{display:none!important}
+  @page{size:1600px 900px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"><div id="deck"></div></div>
+<div id="ui">
+  <button onclick="go(cur-1)">← Назад</button>
+  <button onclick="toggleToc()">Содержание</button>
+  <button onclick="go(cur+1)">Вперёд →</button>
+</div>
+<div id="toc"><div class="in" id="tocin"></div></div>
+<script>
+const D = /*__DATA__*/;
+const IMG = /*__IMG__*/;
+// ---------------------------------------------------------------- утилиты
+const PREP="(?:в|и|к|с|о|у|а|на|по|до|из|за|от|не|без|при|для|что|но|их|ни|то|же|ли|об|со|во|ко|—)";
+function nb(t){
+  t=String(t);
+  t=t.replace(/(\d) (?=\d{3}\b)/g,"$1\u00a0");
+  t=t.replace(/(\d) (?=[А-Яа-яЁёA-Za-z%№])/g,"$1\u00a0");
+  t=t.replace(new RegExp("(^|[\\s(«])("+PREP+") ","gi"),"$1$2\u00a0");
+  t=t.replace(/ (—|–)/g,"\u00a0$1");
+  t=t.replace(/(^|[^\w])-(?=\d)/g,"$1\u2212");
+  t=t.replace(/(Валокордин-Доксиламин[а-яё]*)/g,'<span style="white-space:nowrap">$1</span>');
+  return t;
+}
+const f1=(v,d=1)=>v.toFixed(d).replace(".",",");
+const pc=(v,d=0)=>f1(v,d)+"%";
+const sgn=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const SP=D.SPEC, SPK=["all",...SP];
+const SPL={all:"Все врачи","Терапевты":"Терапевты","Кардиологи":"Кардиологи","Неврологи":"Неврологи"};
+const BR={V:{n:"Валокордин",c:"var(--blue)",cls:"v",hex:"#1F63F5"},D:{n:"Валокордин-Доксиламин",c:"var(--vd)",cls:"d",hex:"#6D4AE8"}};
+const ABBR_NPS="NPS (Net Promoter Score) — индекс лояльности: доля сторонников (9–10 баллов) минус доля критиков (1–6 баллов); п.\u00a0п. — процентные пункты.";
+
+function hbars(rows,{max,color="var(--blue)",lw=210,vw=54,fmt=v=>v,hl={}}={}){
+  max=max||Math.max(...rows.map(r=>r[1]))||1;
+  return `<div style="--lw:${lw}px;--vw:${vw}px">`+rows.map(([l,v],i)=>`<div class="hb"><div class="l">${nb(l)}</div>
+   <div class="t"><div class="f" style="width:${Math.max(v>0?3:0,v/max*100)}%;background:${hl[i]||color}"></div></div>
+   <div class="n">${fmt(v)}</div></div>`).join("")+`</div>`;
+}
+// парные полосы (две серии)
+function pbars(cats,a,b,{ca,cb,max,lw=190}){
+  max=max||Math.max(...a,...b);
+  return `<div style="--lw:${lw}px;--vw:48px">`+cats.map((c,i)=>`<div style="margin:12px 0">
+   <div class="hb" style="margin:0"><div class="l" style="font-weight:700;color:var(--ink)">${nb(c)}</div>
+     <div class="t"><div class="f" style="width:${a[i]/max*100}%;background:${ca}"></div></div><div class="n">${Math.round(a[i])}%</div></div>
+   <div class="hb" style="margin:4px 0 0"><div class="l"></div>
+     <div class="t"><div class="f" style="width:${b[i]/max*100}%;background:${cb}"></div></div><div class="n" style="color:var(--ink2)">${Math.round(b[i])}%</div></div>
+  </div>`).join("")+`</div>`;
+}
+// гантель: rows=[{l, b, a, d}] шкала min..max
+function dumbbell(rows,{min=0,max=100,color="#1F63F5",w=620,rowH=62,lw=130,zones=true,showDelta=true,top=false}){
+  const W=w, X0=top?18:lw, X1=W-(showDelta?92:40), H=rows.length*rowH+40;
+  const x=v=>X0+(v-min)/(max-min)*(X1-X0);
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;font-family:Manrope;overflow:visible">`;
+  if(zones&&min>=0){
+    [[30,50,"#F1F5FC"],[50,70,"#E8EFFB"],[70,100,"#DEE8FA"]].forEach(([a,b,c])=>{s+=`<rect x="${x(a)}" y="6" width="${x(b)-x(a)}" height="${H-34}" fill="${c}"/>`});
+    [0,30,50,70,100].forEach(v=>{s+=`<text x="${x(v)}" y="${H-12}" font-size="12" fill="#7A879E" font-weight="700" text-anchor="middle">${v}</text>`});
+  }
+  [min,0,max].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="6" y2="${H-34}" stroke="${v===0&&min<0?'#9AA7BD':'#D5DDEA'}" stroke-width="${v===0&&min<0?1.5:1}" ${v===0&&min<0?'':'stroke-dasharray="3 4"'}/>`;
+    if(!zones||min<0) s+=`<text x="${x(v)}" y="${H-12}" font-size="11.5" fill="#7A879E" text-anchor="middle" font-weight="600">${sgn(v)}</text>`});
+  rows.forEach((r,i)=>{
+    const y=24+i*rowH+rowH/2-6, xb=x(r.b), xa=x(r.a);
+    s+=top?`<text x="0" y="${y-20}" font-size="14" font-weight="700" fill="#3A4A6B">${r.l}</text>`:`<text x="0" y="${y+5}" font-size="15" font-weight="${r.bold?800:600}" fill="#0B1F44">${r.l}</text>`;
+    s+=`<line x1="${xb}" x2="${xa}" y1="${y}" y2="${y}" stroke="${color}" stroke-opacity=".28" stroke-width="8" stroke-linecap="round"/>`;
+    s+=`<circle cx="${xb}" cy="${y}" r="8" fill="#C4CEDE"/><circle cx="${xa}" cy="${y}" r="11" fill="${color}"/>`;
+    const lb=r.a>=r.b?"end":"start", la=r.a>=r.b?"start":"end", db=r.a>=r.b?-14:14, da=r.a>=r.b?18:-18;
+    s+=`<text x="${xb+db}" y="${y+5}" font-size="14" font-weight="700" fill="#7A879E" text-anchor="${lb}">${sgn(r.b).replace("+","")}</text>`;
+    s+=`<text x="${xa+da}" y="${y+6}" font-size="18" font-weight="800" fill="${color}" text-anchor="${la}">${sgn(r.a).replace("+","")}</text>`;
+    if(showDelta&&r.d!=null) s+=`<rect x="${W-80}" y="${y-15}" width="78" height="30" rx="15" fill="#E7F6EE"/><text x="${W-41}" y="${y+5}" font-size="14" font-weight="800" fill="#14A05A" text-anchor="middle">+${f1(r.d)}</text>`;
+  });
+  return s+"</svg>";
+}
+// столбики
+function cols(cats,series,{colors,max,w=640,h=300,fmt=v=>Math.round(v),lab=true}){
+  const W=w,H=h,b=34,t=26,n=cats.length,k=series.length,gw=(W-10)/n,bw=Math.min(34,(gw-18)/k);
+  max=max||Math.max(...series.flatMap(s=>s[1]))*1.15;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;font-family:Manrope">`;
+  s+=`<line x1="0" x2="${W}" y1="${H-b}" y2="${H-b}" stroke="#D5DDEA"/>`;
+  cats.forEach((c,i)=>{
+    const gx=5+i*gw+(gw-k*bw-(k-1)*4)/2;
+    series.forEach((se,j)=>{const v=se[1][i],bh=(H-b-t)*v/max,x=gx+j*(bw+4),y=H-b-bh;
+      s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="5" fill="${colors[j]}"/>`;
+      if(lab) s+=`<text x="${x+bw/2}" y="${y-7}" font-size="12.5" font-weight="800" fill="#0B1F44" text-anchor="middle">${fmt(v)}</text>`;});
+    s+=`<text x="${5+i*gw+gw/2}" y="${H-12}" font-size="13.5" font-weight="700" fill="#3A4A6B" text-anchor="middle">${c}</text>`;
+  });
+  return s+"</svg>";
+}
+function stack(parts,{h=34,n}){ // parts [{v,c,tc}]
+  n=n||sum(parts.map(p=>p.v));
+  return `<div style="display:flex;height:${h}px;border-radius:10px;overflow:hidden;background:#EEF2F8">`+
+   parts.filter(p=>p.v>0).map(p=>{const w=p.v/n*100;return `<div style="width:${w}%;background:${p.c};color:${p.tc||'#fff'};display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800">${w>=7?Math.round(w)+"%":""}</div>`}).join("")+`</div>`;
+}
+function seg(group,opts,cls=""){ // opts [[key,label,cls]]
+  return `<div class="seg" data-group="${group}">`+opts.map((o,i)=>`<button class="${i?'':'on'} ${o[2]||''}" data-k="${o[0]}">${o[1]}</button>`).join("")+`</div>`;
+}
+const SEGSP=g=>seg(g,SPK.map(k=>[k,SPL[k]]));
+const SEGBR=g=>seg(g,[["V","Валокордин","bv"],["D","Валокордин-Доксиламин","bd"]]);
+function vars(group,keys,fn){return keys.map((k,i)=>`<div class="var ${i?'':'on'}" data-group="${group}" data-k="${k}">${fn(k)}</div>`).join("")}
+function take(t){return `<div class="pos-take take"><div class="tl">Что это значит</div><div>${nb(t)}</div></div>`}
+// ---------------------------------------------------------------- агрегаты
+const TR=(sp,br)=>{if(sp!=="all")return D.TRANS[sp][br];
+  const a=[0,1].map(k=>[0,1,2].map(i=>sum(SP.map(s=>D.TRANS[s][br][k][i]))));return [a[0],a[1],sum(SP.map(s=>D.TRANS[s][br][2]))]};
+const DRB=(sp,br,idx)=>sp!=="all"?D.DRB[sp][br][idx]:[0,1,2,3,4,5].map(i=>sum(SP.map(s=>D.DRB[s][br][idx][i])));
+function OPPL(sp,br,key){const acc={};(sp==="all"?SP:[sp]).forEach(s=>D.OPP[s][br][key].forEach(([k,v])=>acc[k]=(acc[k]||0)+v));
+  return Object.entries(acc).sort((a,b)=>b[1]-a[1])}
+const OPPN=(sp,br)=>sp==="all"?sum(SP.map(s=>D.OPP[s][br].n)):D.OPP[sp][br].n;
+function SURV(sp,key){ if(sp!=="all") return Object.entries(D.SURVEY[key][sp]);
+  const ks=Object.keys(D.SURVEY[key]["Терапевты"]);
+  return ks.map(k=>[k,sum(SP.map((s,i)=>D.SURVEY[key][s][k]*D.DONE[i]))/sum(D.DONE)]).sort((a,b)=>b[1]-a[1])}
+function RATEX(sp){ if(sp!=="all") return D.RATE[sp];
+  return D.RATE["Терапевты"].map((_,j)=>sum(SP.map((s,i)=>D.RATE[s][j]*D.DONE[i]))/sum(D.DONE))}
+const DONE_=sp=>sp==="all"?843:D.DONE[SP.indexOf(sp)];
+// ---------------------------------------------------------------- слайды
+const S=[];  // {sec, title(for toc), html, note, dark}
+function add(o){S.push(o)}
+const SEC=["","01 · Охват","02 · Лояльность","03 · Барьеры и конкуренты","04 · Знания и контент","05 · Специальности","06 · Выводы"];
+
+// 1 обложка
+add({dark:true,toc:"Обложка",html:`
+ <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <div class="kicker" style="color:#8FB2FF"><b style="background:#8FB2FF"></b>Отчёт о проведении информационной кампании</div>
+   <div class="kicker" style="color:#8FB2FF">Врачи · 2026</div></div>
+  <div style="margin-top:120px;font-size:22px;font-weight:600;color:#BBD0FF">Информационный модуль по брендам</div>
+  <div style="font-size:84px;line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-top:14px">Валокордин<br><span style="color:#B7A6FF">Валокордин-Доксиламин</span></div>
+  <div style="margin-top:34px;font-size:20px;color:#D5E1FF;font-weight:500;max-width:900px;line-height:1.5">${nb("Терапевты, кардиологи, неврологи · Пензенская, Ярославская области и Алтайский край · 18 сентября — 30 октября 2026")}</div>
+  <div style="margin-top:auto;margin-bottom:60px;display:flex;justify-content:space-between;align-items:flex-end">
+   <div class="logos"><img src="${IMG.cp}" style="height:40px"><img src="${IMG.dt}" style="height:62px;margin:-8px 0"><img src="${IMG.cbt}" style="height:48px"></div>
+   <div style="font-size:14px;color:#9FB6E8;text-align:right;line-height:1.6">Центр Бизнес-Технологий<br>для ЦентрФармы</div>
+  </div></div>`});
+
+// 2 главное
+add({sec:0,z:1.22,toc:"Главное за минуту",kick:"Главное за минуту",
+ title:"Курс поднял лояльность к обоим брендам. Главный резерв — <em>Валокордин-Доксиламин</em> и кардиологи",
+ html:`<div class="grid g4">
+  ${[["843","эффективных просмотра","84% плана в 1 000","var(--ink)"],["38 → 76","NPS Валокордина","+38 п.\u00a0п. после курса","var(--blue)"],
+     ["26 → 66","NPS Валокордин-Доксиламина","+40 п.\u00a0п. после курса","var(--vd)"],["8,3","оценка материала из 10","9–10 ставит половина врачей","var(--ink)"]]
+    .map(k=>`<div class="card" style="padding:24px 26px"><div class="big" style="color:${k[3]};font-size:46px">${k[0]}</div>
+      <div class="lbl" style="margin-top:12px;color:var(--ink);font-weight:700">${nb(k[1])}</div><div class="xs" style="margin-top:4px">${nb(k[2])}</div></div>`).join("")}
+ </div>
+ <div class="grid g2" style="margin-top:20px">
+  ${[["var(--green)","Курс работает","Лояльность выросла у всех трёх специальностей. Ни один сторонник бренда не стал критиком.","nps"],
+     ["var(--red)","Валокордин-Доксиламин мало знают","Половина комментариев до курса — «не знаю препарат». У неназначающих NPS и после курса ниже нуля.","freq"],
+     ["var(--amber)","Кардиологи не дошли до конца","Лучший NPS после курса, но 70% плана и только половина подключённых завершила курс.","reach"],
+     ["var(--blue)","Барьер — сомнения в эффективности","Главная причина у оставшихся оппонентов. Главный конкурент — Донормил с той же молекулой.","drv"]]
+    .map((c,i)=>`<div class="card link" data-go="${c[3]}" style="display:flex;gap:18px;padding:22px 26px">
+      <div class="num" style="background:${c[0]}">${i+1}</div>
+      <div><div style="font-size:18px;font-weight:800">${nb(c[1])}</div><div class="sm" style="margin-top:6px;font-size:15px">${nb(c[2])}</div>
+      <div class="more">Подробнее →</div></div></div>`).join("")}
+ </div>`,note:ABBR_NPS});
+
+// 3 содержание
+add({sec:0,z:1.12,toc:"Содержание",kick:"Содержание",title:"Что внутри отчёта",id:"toc",
+ html:`<div class="grid g3" style="gap:18px">${[
+  ["01","Охват и география","План и факт, воронка участников, регионы","goals"],
+  ["02","Лояльность","NPS до и после, переходы, практика назначения","npsm"],
+  ["03","Барьеры и конкуренты","Причины оценок, оппоненты, конкурентное окружение","drv"],
+  ["04","Знания и контент","Тест, оценка материала, комментарии врачей","test"],
+  ["05","Специальности","Сравнение и портреты: терапевты, кардиологи, неврологи","cmp"],
+  ["06","Выводы и рекомендации","Что оставить, улучшить и добавить","concl"]]
+  .map(c=>`<div class="card link" data-go="${c[3]}" style="padding:30px 30px;min-height:200px">
+    <div style="font-size:46px;font-weight:800;color:#D3DDF0;letter-spacing:-.02em">${c[0]}</div>
+    <div style="font-size:22px;font-weight:800;margin-top:14px">${c[1]}</div><div class="sm" style="margin-top:8px">${nb(c[2])}</div></div>`).join("")}</div>
+  <div class="xs" style="margin-top:22px">Нажмите на раздел, чтобы перейти. Листать — стрелками или кнопками внизу экрана. На слайдах с переключателями можно выбрать бренд или специальность.</div>`});
+
+// 4 цели и механика
+add({sec:1,id:"goals",z:1.04,toc:"Цели и механика проекта",kick:SEC[1],title:"Как был устроен проект",
+ html:`<div class="card" style="padding:30px 34px">
+   <div class="ct">Путь врача по курсу</div>
+   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative">
+   ${[["NPS до","Оценка каждого бренда по шкале 1–10"],["Ролик","Клинические случаи, разграничение двух препаратов"],
+      ["Тест","8 вопросов, для зачёта — 6 верных; при 3+ ошибках — вторая партия"],["NPS после","Повторная оценка сразу после ролика и теста"],
+      ["Опрос","3 вопроса о запросах и 2 оценки материала"]].map((s,i)=>`<div style="position:relative;padding-right:24px">
+      <div style="display:flex;align-items:center"><div class="num" style="background:${i==1?'var(--vd)':'var(--blue)'};width:42px;height:42px;font-size:17px">${i+1}</div>
+      ${i<4?'<div style="flex:1;height:2px;background:linear-gradient(90deg,#BFD0F5,#E3E9F3);margin-left:10px"></div>':''}</div>
+      <div style="font-size:19px;font-weight:800;margin-top:16px">${s[0]}</div><div class="sm" style="margin-top:6px">${nb(s[1])}</div></div>`).join("")}
+   </div></div>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:20px">
+   <div class="card"><div class="ct">Цели проекта</div>
+    ${["Дать терапевтам, неврологам и кардиологам качественный контент о брендах Валокордин и Валокордин-Доксиламин",
+       "Проверить усвоение материала тестом","Измерить лояльность (NPS) к каждому бренду до и после ролика",
+       "Выявить барьеры и конкурентов у врачей, оценивших бренд на 1–8 баллов","Оценить контент и узнать информационные запросы аудитории"]
+      .map((g,i)=>`<div style="display:flex;gap:14px;align-items:baseline;margin:9px 0"><span style="font-weight:800;color:var(--blue);width:18px">${i+1}</span><span class="sm" style="font-size:15.5px;color:var(--ink)">${nb(g)}</span></div>`).join("")}</div>
+   <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;align-content:center">
+    ${[["6 нед.","18.09–30.10.2026"],["3","специальности"],["3","региона"],["165","ЛПУ"]].map(k=>`<div><div class="mid">${k[0]}</div><div class="xs" style="margin-top:6px">${k[1]}</div></div>`).join("")}</div>
+  </div>`,note:"NPS — индекс лояльности; ЛПУ — лечебно-профилактическое учреждение."});
+
+// 5 охват
+add({sec:1,id:"reach",z:1.08,toc:"Охват: план и факт",kick:SEC[1],title:"План выполнен на 84%: терапевты и неврологи почти закрыли план, <em>кардиологи — нет</em>",
+ html:`<div class="grid" style="grid-template-columns:1.35fr 1fr">
+  <div class="card"><div class="ct">Эффективные просмотры по специальностям</div>
+   ${SP.map((s,i)=>{const p=D.DONE[i]/D.PLAN[i]*100,ok=p>=85;return `<div style="margin:18px 0 26px">
+     <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:18px;font-weight:800">${s}</div>
+      <div><span style="font-size:26px;font-weight:800;color:${ok?'var(--green)':'var(--red)'}">${f1(p)}%</span><span class="xs"> плана</span></div></div>
+     <div style="position:relative;height:22px;background:#EEF2F8;border-radius:99px;margin-top:10px">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:${Math.min(p,100)/1.1}%;background:${ok?'var(--blue)':'var(--red)'};border-radius:99px"></div>
+      <div style="position:absolute;left:${100/1.1}%;top:-6px;bottom:-6px;width:2px;background:var(--ink)"></div></div>
+     <div class="xs" style="margin-top:8px">${nb(`завершили ${D.DONE[i]} из ${D.PLAN[i]} по плану · подключено ${D.CONN[i]} · дошли до конца ${Math.round(D.DONE[i]/D.CONN[i]*100)}%`)}</div></div>`}).join("")}
+   <div class="xs">Чёрная черта — 100% плана.</div></div>
+  <div class="card"><div class="ct">Воронка участников</div>
+   ${[["1 311","подключено","#E3EAF7","var(--ink)",100],["854","начали курс · 65%","#9DB9F7","var(--ink)",854/1311*100],["843","завершили · 64%","var(--blue)","#fff",843/1311*100]]
+    .map(f=>`<div style="margin:0 auto 12px;width:${f[4]}%;background:${f[2]};color:${f[3]};border-radius:14px;padding:16px 20px;display:flex;align-items:baseline;gap:12px;justify-content:center">
+      <span style="font-size:30px;font-weight:800">${f[0]}</span><span style="font-size:14.5px;font-weight:700">${f[1]}</span></div>`).join("")}
+   <div style="margin-top:20px;padding:16px 18px;border-radius:14px;background:var(--redbg)"><span style="font-size:24px;font-weight:800;color:var(--red)">457</span>
+    <span class="sm" style="color:var(--ink)">${nb("врачей (35%) подключились, но не начали курс; ещё 11 — в процессе на дату выгрузки")}</span></div>
+  </div></div>`,
+ take:"Подключили с запасом (1 311 при плане 1 000), но треть не начала курс. В следующей волне важнее <b>довести подключённых до старта</b>, чем подключать новых, — особенно кардиологов."});
+
+// 6 география
+add({sec:1,z:1.1,toc:"География",kick:SEC[1],title:"Регионы отработали ровно; слабое место во всех трёх — <em>кардиологи</em>",
+ html:`<div class="grid g3">${D.REG.map(r=>{const c=sum(r[3].map(x=>x[0])),d=sum(r[3].map(x=>x[1]));return `<div class="card" style="padding:22px 26px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:18px;font-weight:800">${r[0]}</div><span class="chip b">${r[1]} · ${r[2]}</span></div>
+   <div style="display:flex;align-items:baseline;gap:12px;margin-top:14px"><span class="big" style="font-size:46px">${d}</span><span class="sm">эффективных<br>просмотров</span></div>
+   <div class="xs" style="margin-top:10px">${nb(`подключено ${c} · дошли ${Math.round(d/c*100)}% · ЛПУ: ${r[4]}`)}</div></div>`}).join("")}</div>
+ <div class="card" style="margin-top:20px;padding:18px 26px"><div class="ct" style="margin-bottom:6px">Доходимость: доля завершивших из подключённых</div>
+  <table class="t"><tr><th>Регион</th>${SP.map(s=>`<th>${s}</th>`).join("")}<th>Все врачи</th></tr>
+  ${D.REG.map(r=>`<tr><td>${r[0]} <span class="c-m">(${r[1]})</span></td>${r[3].map(([a,b])=>{const v=b/a*100;return `<td class="${v<55?'hr':v>=70?'hg':''}">${Math.round(v)}% <span style="font-weight:500;color:var(--mute);font-size:12.5px">${b} из ${a}</span></td>`}).join("")}
+   <td>${Math.round(sum(r[3].map(x=>x[1]))/sum(r[3].map(x=>x[0]))*100)}%</td></tr>`).join("")}
+  <tr class="tot"><td>Итого</td><td>70%</td><td class="hr">51%</td><td>65%</td><td>64%</td></tr></table></div>`,
+ take:"Регионы близки между собой (60–67% доходимости). Хуже всего — <b>кардиологи Алтайского края: курс прошли 31 из 75</b> (41%).",
+ note:"ЛПУ — лечебно-профилактическое учреждение; ПФО, ЦФО, СФО — Приволжский, Центральный, Сибирский федеральные округа. Зелёным — 70% и выше, красным — ниже 55%."});
+
+// 7 как читать NPS
+add({sec:2,id:"npsm",z:1.28,toc:"Как мы измеряем лояльность",kick:SEC[2],title:"Как мы измеряем лояльность врачей",
+ html:`<div class="card" style="padding:32px 36px"><div class="ct">Врач оценивает каждый бренд по шкале от 1 до 10 — до ролика и после него</div>
+  <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:10px">
+   ${[...Array(10)].map((_,i)=>`<div style="height:70px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;
+     background:${i<6?'#FBDADB':i<8?'#E3E8F1':'#D3F0E0'};color:${i<6?'var(--red)':i<8?'var(--ink2)':'var(--green)'}">${i+1}</div>`).join("")}</div>
+  <div style="display:grid;grid-template-columns:6fr 2fr 2fr;gap:10px;margin-top:12px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.1em">
+   <div class="c-r">КРИТИКИ</div><div style="color:var(--ink2)">НЕЙТРАЛЫ</div><div class="c-g">СТОРОННИКИ</div></div>
+  <div style="margin-top:30px;text-align:center;font-size:28px;font-weight:800">NPS = <span class="c-g">% сторонников</span> − <span class="c-r">% критиков</span></div>
+  <div class="sm" style="text-align:center;margin-top:6px">${nb("Шкала от −100 до +100. Нейтралы в расчёте не участвуют")}</div></div>
+ <div class="grid g3" style="margin-top:20px">${[["> 30","высокий","#7FA6F8"],["> 50","очень высокий","var(--blue)"],["> 70","отличный","var(--navy)"]]
+   .map(k=>`<div class="card" style="display:flex;align-items:center;gap:20px;padding:20px 26px"><span class="mid" style="color:${k[2]}">${k[0]}</span><span class="lbl">NPS — ${k[1]}</span></div>`).join("")}</div>`,
+ take:"Оба замера сделаны в одной сессии: NPS «после» — отношение сразу после ролика и теста. Это <b>верхняя оценка эффекта</b>; проверить, сохранился ли он, можно отсроченным замером через 2–3 месяца."});
+
+// 8 NPS до/после
+add({sec:2,id:"nps",z:1.0,toc:"NPS до и после курса",kick:SEC[2],title:"NPS вырос по обоим брендам у всех специальностей — <em style='white-space:nowrap'>на 30–43 п.\u00a0п.</em>",
+ html:`<div class="leg" style="margin-bottom:14px"><span><i style="background:var(--before)"></i>до курса</span><span><i style="background:var(--blue)"></i>после курса · Валокордин</span><span><i style="background:var(--vd)"></i>после курса · Валокордин-Доксиламин</span><span><i style="background:#DEE8FA"></i>зоны: высокий · очень высокий · отличный</span></div>
+ <div class="grid g2">${["V","D"].map(b=>`<div class="card" style="padding:22px 22px 10px"><div class="ct ${BR[b].cls}">${BR[b].n}</div>
+   ${dumbbell([...SP.map((s,i)=>({l:s,b:D.NPS[b][i][0],a:D.NPS[b][i][1],d:D.NPS[b][i][2]})),{l:"Все врачи",b:D.NPS_ALL[b][0],a:D.NPS_ALL[b][1],d:D.NPS_ALL[b][2],bold:1}],
+     {color:BR[b].hex,w:660,rowH:88,lw:120})}</div>`).join("")}</div>`,
+ take:"Валокордин после курса — в зоне «отлично» (выше 70) у всех трёх специальностей. Валокордин-Доксиламин стартует ниже и <b>сохраняет отставание на 7–10 п.\u00a0п.</b>",
+ note:ABBR_NPS+" Справа — прирост, п.\u00a0п. «Все врачи» — по всем ответившим (854 до, 843–844 после)."});
+
+// 9 переходы
+add({sec:2,z:1.16,toc:"Кто изменил мнение",kick:SEC[2],title:"Курс никого не оттолкнул, а нейтралов Валокордин-Доксиламина <em>убедил почти всех</em>",
+ seg:SEGSP("tr"),
+ html:vars("tr",SPK,sp=>`<div class="card" style="padding:24px 30px">
+   <div class="leg" style="margin-bottom:10px"><span><i style="background:var(--green)"></i>после курса: сторонники</span><span><i style="background:var(--before)"></i>нейтралы</span><span><i style="background:#F58F92"></i>критики</span></div>
+   ${["V","D"].map(b=>{const t=TR(sp,b);const rows=[["критики до курса",t[0]],["нейтралы до курса",t[1]],["сторонники до курса",[t[2],0,0]]];
+    return `<div style="font-size:15px;font-weight:800;color:${BR[b].c};margin:16px 0 4px;letter-spacing:.06em;text-transform:uppercase">${BR[b].n}</div>`+
+     rows.map(r=>`<div style="display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;margin:8px 0">
+      <div class="lbl">${r[0]} <b style="color:var(--ink)">— ${sum(r[1])}</b></div>
+      ${stack([{v:r[1][0],c:"var(--green)"},{v:r[1][1],c:"var(--before)",tc:"var(--ink)"},{v:r[1][2],c:"#F58F92"}],{h:30})}</div>`).join("")}).join("")}
+   </div>`),
+ take:"Все сторонники остались сторонниками. Нейтралов Валокордин-Доксиламина курс убеждает почти полностью (88%), а <b>критиков — хуже, чем у Валокордина: 26% против 45%</b>. Им нужен другой аргумент.",
+ note:"Сторонники — 9–10 баллов, нейтралы — 7–8, критики — 1–6. Завершившие курс. Итог в выводе — по всем специальностям."});
+
+// 10 практика назначения
+add({sec:2,id:"freq",z:1.0,toc:"Лояльность и практика назначения",kick:SEC[2],title:"Тех, кто не назначал Валокордин, курс переубеждает. <em>С Валокордин-Доксиламином так не выходит</em>",
+ seg:SEGBR("fq"),
+ html:vars("fq",["V","D"],b=>`<div class="grid g3">${SP.map(sp=>{const F=D.FREQ[sp][b];
+   return `<div class="card" style="padding:20px 18px 6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:18px;font-weight:800">${sp}</div>
+     <div class="xs">не назначали: <b style="color:var(--ink)">${F[2][0]} (${F[2][1]}%)</b></div></div>
+    ${dumbbell([["Назначали регулярно",F[0]],["Время от времени",F[1]],["Не назначали",F[2]]].map(([l,f])=>({l,b:f[2],a:f[3]})),{min:-100,max:100,color:BR[b].hex,w:420,rowH:96,lw:104,zones:false,showDelta:false,top:true})}</div>`}).join("")}</div>
+   <div class="xs" style="margin-top:12px">Шкала NPS от −100 до +100; серая точка — до курса, цветная — после. Группы — как часто врач назначал препарат до курса.</div>`),
+ take:"У неназначавших Валокордин NPS вырос с −76…−85 до +11…+33. У неназначавших Валокордин-Доксиламин он <b>остаётся ниже нуля (−13…−44)</b>. Это 97 врачей — им нужна отдельная коммуникация о препарате.",
+ note:ABBR_NPS});
+
+// 11 причины
+add({sec:3,id:"drv",z:1.14,toc:"Причины оценок",kick:SEC[3],title:"Эффективность — главный довод и «за», и «против»",
+ seg:SEGSP("dr"),
+ html:vars("dr",SPK,sp=>`<div class="grid g2">${["V","D"].map(b=>{const dr=DRB(sp,b,1),ba=DRB(sp,b,3),nd=sum(dr),nbr=sum(ba);
+   return `<div class="card" style="padding:22px 26px"><div class="ct ${BR[b].cls}">${BR[b].n}</div>
+    <div class="leg"><span><i style="background:${BR[b].c}"></i>сторонники (${nd}): почему 9–10</span><span><i style="background:#F58F92"></i>оппоненты (${nbr}): почему 1–8</span></div>
+    ${pbars(D.REASONS,dr.map(v=>v/nd*100),ba.map(v=>v/nbr*100),{ca:BR[b].c,cb:"#F58F92",max:60,lw:190})}</div>`}).join("")}</div>`),
+ take:"Эффективность называют 43–45% сторонников и 35–40% оппонентов: курс убеждает в ней не всех, <b>оставшимся нужны данные исследований</b>. Цена почти не влияет — после курса её называют 1–3% врачей.",
+ note:"После курса, один ответ на врача. Оппоненты — оценившие бренд на 1–8 баллов. В выводе — по всем специальностям."});
+
+// 12 оппоненты
+add({sec:3,toc:"Оппоненты после курса",kick:SEC[3],title:"Оппоненты верят коллегам и опыту пациентов, <em>а не медпредставителям</em>",
+ seg:SEGSP("op"),
+ html:vars("op",SPK,sp=>["V","D"].map(b=>`<div class="card" style="padding:16px 26px 10px;margin-bottom:14px">
+   <div style="display:flex;gap:14px;align-items:baseline"><div class="ct ${BR[b].cls}" style="margin:0">${BR[b].n}</div><div class="xs">оппонентов после курса: <b style="color:var(--ink)">${OPPN(sp,b)}</b></div></div>
+   <div class="grid g3" style="gap:30px;margin-top:8px">${[["base","На чём основано мнение"],["why","Почему выбирают конкурентов"],["trust","Причины недоверия к производителю"]]
+    .map(([k,t])=>`<div><div class="xs" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase">${t}</div>
+      ${hbars(OPPL(sp,b,k).slice(0,5).map(([l,v])=>[l.replace("Рекомендации коллег / КОЛ","Коллеги / КОЛ"),v]),{color:BR[b].c,lw:200,vw:30,max:Math.max(...["V","D"].map(bb=>OPPL(sp,bb,k)[0][1]))})}</div>`).join("")}</div></div>`).join("")),
+ take:"Конкурентов выбирают по рекомендациям коллег и КОЛ и по опыту пациентов. Медпредставители влияют слабо. С оппонентами лучше работать <b>через КОЛ, клинические случаи и данные исследований</b>.",
+ note:"КОЛ — ключевые лидеры мнений. Число — сколько врачей назвали вариант."});
+
+// 13 конкуренты
+add({sec:3,z:1.06,toc:"Конкурентное окружение",kick:SEC[3],title:"Главный соперник Валокордин-Доксиламина — <em>Донормил</em>",
+ html:`<div class="grid g2">${[["V","Тревога, стресс",[["Считают эффективнее · ответили 52",[["Атаракс",34],["Грандаксин",28],["Стрезам",17],["Феназепам",15],["Алпразолам",8],["Афобазол",5]]],
+      ["Считают безопаснее · ответили 44",[["Валериана",22],["Пустырник",21],["Афобазол",13],["Тенотен",10],["Ново-Пассит",7],["Глицин",7]]]]],
+   ["D","Инсомния",[["Считают эффективнее · ответили 77",[["Донормил",37],["Триттико",30],["Сновитер",21],["доксиламин (МНН)",19],["Сомнол",14],["Золпидем",10]]],
+      ["Считают безопаснее · ответили 45",[["Мелатонин*",44],["Донормил",31],["доксиламин (МНН)",8],["Персен",7],["Ново-Пассит",6],["Магне B6",2]]]]]]
+  .map(([b,ind,parts])=>`<div class="card" style="padding:22px 28px"><div style="display:flex;justify-content:space-between"><div class="ct ${BR[b].cls}">${BR[b].n}</div><span class="chip ${b=='V'?'b':'p'}">${ind}</span></div>
+   ${parts.map(([h,rows])=>`<div class="xs" style="font-weight:800;margin-top:10px">${h}</div>${hbars(rows,{max:44,color:BR[b].c,lw:150,vw:34,hl:Object.fromEntries(rows.map((r,i)=>[i,r[0]=="Донормил"?"var(--red)":null]).filter(x=>x[1]))})}`).join("")}</div>`).join("")}</div>`,
+ take:"Валокордин по эффективности сравнивают с рецептурными анксиолитиками, по безопасности — с фитопрепаратами. Донормил есть в обоих списках против Валокордин-Доксиламина: <b>без чёткого отличия у врача нет причины выбирать наш препарат</b>.",
+ note:"Открытые ответы оппонентов, число упоминаний, все специальности. МНН — международное непатентованное наименование. * Мелатонин / Мелаксен / Меларена. «Доксиламин» без бренда может означать и Валокордин-Доксиламин, и Донормил."});
+
+// 14 голос врачей до курса
+add({sec:3,z:1.16,toc:"Что говорили врачи до курса",kick:SEC[3],title:"Валокордин-Доксиламин <em>просто не знают</em>, у Валокордина — образ «устаревшего» препарата",
+ html:`<div class="grid g2">${[["V",43,[["Не назначают / не используют",21,"var(--before)","var(--ink)"],["Позитивный опыт",15,"var(--green)"],["Устарел, барбитураты, синдром отмены",7,"var(--red)"]],
+     ["Устаревший препарат, есть более современные","Не назначаю, т.\u00a0к. есть альтернатива без барбитуратов","Опасаюсь синдрома отмены"]],
+   ["D",77,[["Не знают препарат, мало информации",40,"var(--red)"],["Позитивный опыт",24,"var(--green)"],["Не назначают, нет показаний, свои схемы",13,"var(--before)","var(--ink)"]],
+     ["Первый раз слышу об этом препарате","Не знаю, чем отличается от обычного Валокордина","Не назначаю, не знаю дозировку"]]]
+  .map(([b,n,parts,qs])=>`<div class="card" style="padding:24px 28px"><div style="display:flex;gap:14px;align-items:baseline"><div class="ct ${BR[b].cls}" style="margin:0">${BR[b].n}</div><div class="xs">${n} комментариев к первой оценке</div></div>
+   ${parts.map(p=>`<div style="display:flex;gap:16px;align-items:center;margin-top:14px"><div style="width:84px;text-align:center;border-radius:12px;padding:9px 0;font-size:20px;font-weight:800;background:${p[2]};color:${p[3]||'#fff'}">${Math.round(p[1]/n*100)}%</div>
+     <div class="lbl" style="color:var(--ink)">${nb(p[0])} <span class="c-m">— ${p[1]}</span></div></div>`).join("")}
+   <div style="margin-top:18px">${qs.map(q=>`<div class="q">«${nb(q)}»</div>`).join("")}</div></div>`).join("")}</div>`,
+ take:"У Валокордин-Доксиламина главная проблема — <b>не отношение, а знание</b>: половина комментариев — «не знаю препарат». С образом «устаревшего» Валокордина с барбитуратом стоит работать отдельно."});
+
+// 15 тест
+add({sec:4,id:"test",z:1.06,toc:"Тестирование",kick:SEC[4],title:"69% сдали тест с первой попытки; <em>«провального» вопроса нет</em>",
+ seg:SEGSP("ts"),
+ html:vars("ts",SPK,sp=>{const T=sp==="all"?D.TEST_ALL:D.TEST[sp],n=DONE_(sp);
+  const q1=sp==="all"?D.QERR1.map(v=>v/843*100):D.QERR_SPEC[sp];
+  return `<div class="grid" style="grid-template-columns:1fr 1.25fr">
+  <div class="card"><div class="ct">Результат теста · ${n} врачей</div>
+   ${[[T[0],"без ошибок с первой попытки","var(--green)"],[T[1],"1–2 ошибки — сдали с первой попытки","var(--blue)"],[T[2],"3+ ошибки — вторая партия вопросов","var(--amber)"]]
+    .map(r=>`<div style="display:flex;gap:18px;align-items:center;margin:14px 0"><div style="width:110px;border-radius:14px;background:${r[2]};color:#fff;text-align:center;padding:10px 0">
+      <div style="font-size:26px;font-weight:800;line-height:1">${r[0]}</div><div style="font-size:12.5px;font-weight:700;opacity:.9;margin-top:3px">${Math.round(r[0]/n*100)}%</div></div><div class="lbl" style="color:var(--ink)">${nb(r[1])}</div></div>`).join("")}
+   <div style="display:flex;gap:18px;align-items:center;margin:4px 0 0 30px"><div style="width:80px;border-radius:12px;background:var(--redbg);color:var(--red);text-align:center;padding:8px 0;font-size:20px;font-weight:800">${T[3]}</div>
+     <div class="sm">${nb("из них и во второй партии ошиблись в 3+ вопросах — засчитаны, т.\u00a0к. вторая партия не блокирует прохождение")}</div></div></div>
+  <div class="card"><div class="ct">Доля ошибок по вопросам, первая попытка</div>
+   ${cols(["В1","В2","В3","В4","В5","В6","В7","В8"],[["",q1]],{colors:[sp==="all"?"#1F63F5":"#1F63F5"],max:34,w:700,h:290,fmt:v=>Math.round(v)+"%"})}
+   <div class="sm" style="margin-top:8px">${nb("В1 — Валокордин при остром стрессе и тревоге; В2 — Валокордин-Доксиламин при острой инсомнии; В3 — привыкание при кратковременном приёме; В7 — разовая доза капель Валокордина.")}</div></div></div>`}),
+ take:"Ошибки распределены ровно — 20–23% на вопрос в целом: дело во <b>внимательности просмотра</b>, а не в одном непонятом факте. Врачей, не сдавших и вторую попытку, стоит отмечать отдельно.",
+ note:"Доли — от завершивших курс выбранной группы."});
+
+// 16 оценка курса
+add({sec:4,z:0.95,toc:"Оценка курса и запросы врачей",kick:SEC[4],title:"Материал оценили на 8,3 из 10; врачи хотят <em>больше доказательств эффективности</em>",
+ seg:SEGSP("ct"),
+ html:vars("ct",SPK,sp=>{const R=RATEX(sp);return `<div class="grid" style="grid-template-columns:330px 1fr 1fr;gap:18px">
+  <div style="display:grid;gap:18px">${[[R[0],"будут применять информацию в работе",R[1]],[R[3],"общее мнение о материале",R[4]]].map(r=>`<div class="card" style="padding:20px 24px">
+    <div style="display:flex;align-items:baseline;gap:8px"><span class="big" style="color:var(--blue)">${f1(r[0])}</span><span class="xs">из 10</span></div>
+    <div class="lbl" style="margin-top:8px;color:var(--ink)">${r[1]}</div>
+    <div style="margin-top:12px">${stack([{v:r[2],c:"var(--blue)"},{v:100-r[2],c:"#EEF2F8",tc:"var(--ink2)"}],{h:22,n:100})}</div>
+    <div class="xs" style="margin-top:6px">9–10 баллов ставят ${Math.round(r[2])}%</div></div>`).join("")}</div>
+  <div class="card" style="grid-column:span 2"><div class="ct">Что влияет на решение о назначении</div>
+   ${hbars(SURV(sp,"influence"),{max:36,color:"var(--before)",lw:230,vw:52,fmt:v=>pc(v),hl:{0:"var(--navy)",1:"var(--navy)"}})}
+   <div class="grid g2" style="gap:30px;margin-top:18px">
+    <div><div class="ct" style="margin-bottom:6px">Какие свойства обсудить</div>${hbars(SURV(sp,"props"),{max:30,color:"var(--blue)",lw:200,vw:46,fmt:v=>pc(v)})}</div>
+    <div><div class="ct" style="margin-bottom:6px">Темы следующего курса</div>${hbars(SURV(sp,"topics"),{max:30,color:"var(--vd)",lw:190,vw:46,fmt:v=>pc(v)})}</div></div></div></div>`}),
+ take:"На назначение влияют прежде всего <b>коллеги, КОЛ и клинические исследования</b> (около 60%), медпредставители — 2–4%. Врачи просят больше об эффективности, механизме действия и сложных клинических случаях.",
+ note:"КОЛ — ключевые лидеры мнений. «Все врачи» — средние по специальностям с учётом числа завершивших."});
+
+// 17 комментарии после
+add({sec:4,z:1.28,toc:"Комментарии после курса",kick:SEC[4],title:"В отзывах хвалят клинические случаи; <em>замечания — только от кардиологов</em>",
+ html:`<div class="grid" style="grid-template-columns:300px 1fr">
+  <div class="card"><div class="big">75</div><div class="lbl" style="margin-top:10px;color:var(--ink)">комментариев в конце курса</div><div class="xs">оставили 8,9% завершивших</div>
+   <div style="margin-top:26px">${[["Терапевты",40,"9,1%"],["Кардиологи",13,"9,3%"],["Неврологи",22,"8,3%"]].map(r=>`<div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)">
+     <span class="lbl">${r[0]}</span><span><b style="font-size:20px">${r[1]}</b> <span class="xs">${r[2]}</span></span></div>`).join("")}</div></div>
+  <div class="card"><div class="ct">О чём пишут врачи</div>
+   ${hbars([["Только благодарность («спасибо»)",28],["Общая положительная оценка",14],["Формат клинических случаев, «детектив»",10],["Разграничение двух препаратов, показания",10],["Безопасность, миф о привыкании",6],["Дозировка, титрация, формы выпуска",5],["Критика и замечания",2]],{color:"var(--blue)",lw:330,vw:36,hl:{6:"var(--red)"}})}
+   <div class="grid g3" style="gap:12px;margin-top:10px">${[["Формат детектива понравился, необычно для медицинского обучения",""],["Теперь чётко разделяю, когда назначать Валокордин, а когда Доксиламин",""],["Длинноват материал","кардиолог"]].map(q=>`<div class="q" style="font-size:14px">«${nb(q[0])}»${q[1]?` <span style="font-style:normal;color:var(--mute)">— ${q[1]}</span>`:""}</div>`).join("")}</div></div></div>`,
+ take:"37% комментариев — формальное «спасибо». Содержательные отзывы хвалят клинические случаи и разграничение препаратов. <b>Оба замечания — от кардиологов</b>: материал длинный и воспринимается как «неврологический»."});
+
+// 18 сравнение
+add({sec:5,id:"cmp",z:0.94,toc:"Сравнение специальностей",kick:SEC[5],title:"Кардиологи самые лояльные, но <em>хуже всех дошли до конца курса</em>",
+ html:`<div class="card" style="padding:14px 28px"><table class="t" style="font-size:15.5px">
+  <tr><th style="width:40%">Показатель</th>${SP.map(s=>`<th>${s}</th>`).join("")}</tr>
+  ${[["Выполнение плана",["87,6%","70,0%","88,3%"],["","r","g"]],["Завершили из подключённых",["69,6%","51,5%","64,6%"],["g","r",""]],
+    ["NPS Валокордин: до → после",["36 → 74 (+37,5)","51 → 81 (+29,7)","35 → 77 (+42,6)"],["","g","g"]],
+    ["NPS Валокордин-Доксиламин: до → после",["20 → 63 (+42,9)","34 → 74 (+39,1)","31 → 68 (+36,8)"],["r","g",""]],
+    ["Не назначали Валокордин до курса",["13%","4%","10%"],["","",""]],["Не назначали Валокордин-Доксиламин до курса",["14%","9%","9%"],["","",""]],
+    ["Оппоненты после: Валокордин",["86 (20%)","19 (14%)","40 (15%)"],["r","g",""]],["Оппоненты после: Валокордин-Доксиламин",["108 (25%)","25 (18%)","57 (22%)"],["r","g",""]],
+    ["Тест сдан с первой попытки",["71%","66%","68%"],["g","r",""]],["Оценка материала: применимость / мнение",["8,3 / 8,3","8,4 / 8,3","8,2 / 8,2"],["","",""]]]
+   .map(r=>`<tr><td>${nb(r[0])}</td>${r[1].map((v,i)=>`<td class="${r[2][i]?'h'+r[2][i]:''}">${nb(v)}</td>`).join("")}</tr>`).join("")}</table></div>`,
+ take:"Терапевты — самый низкий стартовый NPS Валокордин-Доксиламина и больше всего оппонентов. Неврологи — <b>наибольший прирост NPS Валокордина (+42,6 п.\u00a0п.)</b>. Кардиологам нужен свой, более короткий модуль.",
+ note:ABBR_NPS+" Зелёным — лучший результат среди специальностей, красным — худший."});
+
+// 19 портреты
+const PROF={
+ "Терапевты":{f:["Самая большая группа: 438 из 843 завершивших.","Самый низкий стартовый NPS Валокордин-Доксиламина (20) и больше всего оппонентов: 86 и 108.","У неназначавших Валокордин-Доксиламин NPS остаётся ниже нуля: −70 → −13.","Главный барьер у обоих брендов — сомнения в эффективности."],
+   t:["Отдельная волна про Валокордин-Доксиламин для терапевтов, которые его не назначают","Чёткое отличие от Донормила и понятная схема дозирования"]},
+ "Кардиологи":{f:["Самые лояльные: NPS после курса 81 и 74.","Но план выполнен на 70%, курс завершила половина подключённых; в Алтайском крае — 41%.","Барьер Валокордина — безопасность (7 из 19), Валокордин-Доксиламина — эффективность (13 из 25).","Замечания: «длинноват материал», «материал для неврологов»."],
+   t:["Кардиологический блок: стрессовая тахикардия, артериальная гипертензия и тревога","Короче ролик и напоминания тем, кто подключился, но не начал"]},
+ "Неврологи":{f:["Наибольший рост NPS Валокордина: 35 → 77 (+42,6 п.\u00a0п.).","У неназначавших Валокордин-Доксиламин — худший итог: −87 → −44.","Доверие производителю — сильный драйвер: 30% сторонников Валокордин-Доксиламина.","Чаще всего ошибаются в разовой дозе капель Валокордина (25%)."],
+   t:["Сравнение с Донормилом и Триттико, место препарата в лечении инсомнии","Больше о производителе (Германия, GMP) и дозировках"]}};
+add({sec:5,z:1.2,toc:"Портреты специальностей",kick:SEC[5],title:"Портрет каждой специальности: <em>что важно и что делать</em>",
+ seg:seg("pf",SP.map(s=>[s,s])),
+ html:vars("pf",SP,sp=>{const i=SP.indexOf(sp),v=D.NPS.V[i],d=D.NPS.D[i],T=D.TEST[sp],R=D.RATE[sp];
+  return `<div class="grid g4">${[[String(D.DONE[i]),`из ${D.PLAN[i]} по плану · ${f1(D.DONE[i]/D.PLAN[i]*100)}%`,D.DONE[i]/D.PLAN[i]>=.85?"var(--green)":"var(--red)"],
+     [Math.round(D.DONE[i]/D.CONN[i]*100)+"%",`дошли до конца из ${D.CONN[i]} подключённых`,D.DONE[i]/D.CONN[i]>=.6?"var(--green)":"var(--red)"],
+     [`${v[0]} → ${v[1]}`,`NPS Валокордина · +${f1(v[2])} п.\u00a0п.`,"var(--blue)"],[`${d[0]} → ${d[1]}`,`NPS Валокордин-Доксиламина · +${f1(d[2])} п.\u00a0п.`,"var(--vd)"]]
+   .map(k=>`<div class="card" style="padding:20px 24px"><div class="mid" style="color:${k[2]};font-size:38px">${k[0]}</div><div class="xs" style="margin-top:8px;color:var(--ink2);font-weight:600">${nb(k[1])}</div></div>`).join("")}</div>
+  <div class="grid" style="grid-template-columns:1.5fr 1fr;margin-top:18px">
+   <div class="card"><div class="ct">Что важно</div>${PROF[sp].f.map(x=>`<div style="display:flex;gap:14px;margin:12px 0"><span style="width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:9px;flex:0 0 auto"></span><span style="font-size:16.5px;line-height:1.5">${nb(x)}</span></div>`).join("")}</div>
+   <div class="card" style="background:var(--navy);border:0;color:#fff"><div class="ct" style="color:#8FB2FF">Что делать</div>${PROF[sp].t.map(x=>`<div style="display:flex;gap:12px;margin:14px 0;font-size:17px;line-height:1.45;font-weight:600"><span style="color:#8FB2FF">→</span><span>${nb(x)}</span></div>`).join("")}
+    <div style="border-top:1px solid rgba(255,255,255,.16);margin-top:20px;padding-top:14px;font-size:14px;color:#C9D7F5;line-height:1.7">Тест с первой попытки: <b style="color:#fff">${Math.round((T[0]+T[1])/D.DONE[i]*100)}%</b><br>Оценка материала: <b style="color:#fff">${f1(R[0])} / ${f1(R[3])}</b></div></div></div>`}),
+ note:ABBR_NPS+" Оценка материала — применимость / общее мнение, средний балл из 10."});
+
+// 20 NPS подробно
+add({sec:5,z:1.18,toc:"NPS по специальностям: данные",kick:SEC[5],title:"Данные NPS по специальностям",
+ seg:seg("nd",SP.map(s=>[s,s])),
+ html:vars("nd",SP,sp=>`<div class="grid g2">${["V","D"].map(b=>{const t=D.NPSTAB[sp][b],F=D.FREQ[sp][b],TT=D.TRANS[sp][b];
+  return `<div class="card" style="padding:20px 24px"><div class="ct ${BR[b].cls}">${BR[b].n}</div>
+   <table class="t" style="font-size:14px"><tr><th>Замер</th><th>Ответов</th><th>Критики</th><th>Нейтралы</th><th>Сторонники</th><th>NPS</th><th>Ср. балл</th></tr>
+    ${t.map((r,i)=>`<tr><td>${i?"После":"До"}</td><td>${r[0]}</td><td>${r[1]} <span class="c-m">${Math.round(r[1]/r[0]*100)}%</span></td><td>${r[2]} <span class="c-m">${Math.round(r[2]/r[0]*100)}%</span></td><td>${r[3]} <span class="c-m">${Math.round(r[3]/r[0]*100)}%</span></td><td style="font-weight:800;color:${BR[b].c}">${r[4]}</td><td>${r[5]}</td></tr>`).join("")}</table>
+   <table class="t" style="font-size:14px;margin-top:14px"><tr><th>Назначение до курса</th><th>Врачей</th><th>NPS до</th><th>NPS после</th></tr>
+    ${["Регулярно","Время от времени","Не назначают"].map((g,i)=>`<tr><td>${g}</td><td>${F[i][0]} <span class="c-m">${F[i][1]}%</span></td><td>${nb(String(F[i][2]))}</td><td class="${F[i][3]<0?'hr':''}">${nb(String(F[i][3]))}</td></tr>`).join("")}</table>
+   <div class="sm" style="margin-top:12px;line-height:1.7">${nb(`Критики до (${sum(TT[0])}): стали сторонниками ${TT[0][0]}, нейтралами ${TT[0][1]}, остались ${TT[0][2]}.`)}<br>
+    ${nb(`Нейтралы до (${sum(TT[1])}): стали сторонниками ${TT[1][0]}, остались ${TT[1][1]}${TT[1][2]?`, стали критиками ${TT[1][2]}`:""}. Сторонники до (${TT[2]}) — все остались.`)}</div></div>`}).join("")}</div>`),
+ note:ABBR_NPS+" Критики — 1–6 баллов, нейтралы — 7–8, сторонники — 9–10."});
+
+// 21 выводы
+add({sec:6,id:"concl",z:1.28,toc:"Выводы",kick:SEC[6],title:"Шесть главных выводов",
+ html:`<div class="grid g3" style="gap:18px">${[["Охват","План выполнен на 84,3%: терапевты и неврологи — около 88%, кардиологи — 70%. Треть подключённых не начала курс."],
+   ["Лояльность","NPS вырос по обоим брендам у всех специальностей: Валокордин 38 → 76, Валокордин-Доксиламин 26 → 66. Это верхняя оценка эффекта."],
+   ["Оппоненты","После курса остаются 145 оппонентов Валокордина и 190 — Валокордин-Доксиламина. Их главный барьер — сомнение в эффективности."],
+   ["Конкуренты","Валокордин уступает анксиолитикам по эффективности и фитопрепаратам по безопасности. Валокордин-Доксиламин конкурирует с Донормилом."],
+   ["Знание бренда","Валокордин-Доксиламин мало известен: половина комментариев до курса — «не знаю препарат»; у неназначающих NPS ниже нуля."],
+   ["Контент","Оценка 8,2–8,4 из 10. Ценят клинические случаи и разграничение препаратов. Каждый третий не сдал тест с первого раза."]]
+  .map((c,i)=>`<div class="card" style="padding:24px 26px;min-height:224px"><div style="display:flex;align-items:center;gap:14px"><div class="num" style="background:var(--blue)">${i+1}</div><div style="font-size:19px;font-weight:800">${c[0]}</div></div>
+   <div style="font-size:15.5px;line-height:1.55;margin-top:14px;color:var(--ink2)">${nb(c[1])}</div></div>`).join("")}</div>`,note:ABBR_NPS});
+
+// 22 рекомендации
+add({sec:6,z:1.4,toc:"Рекомендации",kick:SEC[6],title:"Что делать в следующей волне",
+ html:`<div class="grid g3" style="gap:18px">${[["Оставить","var(--green)","var(--greenbg)",["Формат клинических случаев — его чаще всего хвалят","Разграничение препаратов: «стресс ≠ бессонница»","Разбор мифа о привыкании","Показ верных ответов после второй партии"]],
+   ["Улучшить","var(--amber)","var(--amberbg)",["Доказательность эффективности: данные исследований, а не только тезисы","Ответ на Донормил: капли, титрация дозы, производство в Германии","Кардиологический блок и более короткий ролик","Отмечать врачей, не сдавших и вторую попытку"]],
+   ["Добавить","var(--blue)","#E8EFFE",["Отсроченный замер NPS через 2–3 месяца","Мнение КОЛ и коллег — главный фактор назначения","О производителе: GMP, Германия","Отдельная волна о Валокордин-Доксиламине для неназначающих терапевтов"]]]
+  .map(c=>`<div class="card" style="padding:24px 26px"><span class="chip" style="background:${c[2]};color:${c[1]};font-size:14px;letter-spacing:.1em;text-transform:uppercase">${c[0]}</span>
+   ${c[3].map(x=>`<div style="display:flex;gap:12px;margin:16px 0 0;font-size:16px;line-height:1.45"><span style="width:8px;height:8px;border-radius:50%;background:${c[1]};margin-top:8px;flex:0 0 auto"></span><span>${nb(x)}</span></div>`).join("")}</div>`).join("")}</div>`,
+ take:"<b>Новый вопрос в NPS:</b> «Назначите ли вы препарат в ближайший месяц?» — он лучше отражает практику, чем оценка доверия.",
+ note:"КОЛ — ключевые лидеры мнений; GMP — международный стандарт качества производства лекарств; NPS — индекс лояльности."});
+
+// 23 контакты
+add({dark:true,toc:"Контакты",html:`<div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker" style="color:#8FB2FF"><b style="background:#8FB2FF"></b>Центр Бизнес-Технологий</div>
+  <div style="font-size:72px;font-weight:800;letter-spacing:-.03em;margin-top:20px;line-height:1.05">Мы рады ответить<br>на ваши вопросы</div>
+  <div style="display:flex;gap:16px;margin-top:50px;flex-wrap:wrap">${["info@onlinecbt.ru","+7 495 008 69 72","onlinecbt.ru","centerpharma.ru"].map(c=>`<div style="border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:16px 28px;font-size:20px;font-weight:700;background:rgba(255,255,255,.06)">${c}</div>`).join("")}</div>
+  <div class="logos" style="margin-top:70px;align-self:flex-start"><img src="${IMG.cp}" style="height:40px"><img src="${IMG.cbt}" style="height:48px"></div></div>`});
+
+// ---------------------------------------------------------------- сборка DOM
+const deck=document.getElementById("deck");
+const N=S.length;
+S.forEach((o,i)=>{
+  const el=document.createElement("section");
+  el.className="slide"+(o.dark?" dark":"");
+  if(o.id) el.dataset.id=o.id;
+  el.dataset.idx=i;
+  let h="";
+  if(!o.dark){
+    h+=`<div class="top"><div><div class="kicker"><b></b>${o.kick||""}</div><h1>${nb(o.title)}</h1>${o.seg?`<div class="segrow">${o.seg}<span class="hint">переключите, чтобы посмотреть</span></div>`:""}</div>
+        <img class="logo" src="${IMG.cbt}"></div><div class="body" style="zoom:${o.z||1}">${o.html}</div>`;
+    if(o.take) h+=take(o.take);
+    h+=`<div class="foot"><div>${nb(o.note||"")}</div><div class="pg">${String(i+1).padStart(2,"0")} / ${N}</div></div>`;
+  } else h=o.html;
+  el.innerHTML=h;
+  deck.appendChild(el);
+});
+// переключатели
+deck.addEventListener("click",e=>{
+  const b=e.target.closest(".seg button");
+  if(b){const sl=b.closest(".slide"),g=b.parentElement.dataset.group,k=b.dataset.k;
+    b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    sl.querySelectorAll(`.var[data-group="${g}"]`).forEach(v=>v.classList.toggle("on",v.dataset.k===k));return;}
+  const l=e.target.closest("[data-go]");
+  if(l){const t=deck.querySelector(`.slide[data-id="${l.dataset.go}"]`);if(t)go(+t.dataset.idx);}
+});
+let cur=0;
+function go(i){cur=Math.max(0,Math.min(N-1,i));deck.querySelectorAll(".slide").forEach((s,j)=>s.classList.toggle("on",j===cur));
+  document.getElementById("bar").style.width=((cur+1)/N*100)+"%";if(!window.PRINT)history.replaceState(null,"","#"+(cur+1));}
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener("resize",fit);fit();
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(["ArrowLeft","PageUp"].includes(e.key))go(cur-1);if(e.key==="Home")go(0);if(e.key==="End")go(N-1);
+  if(e.key==="Escape")document.getElementById("toc").classList.remove("on");});
+let mt;addEventListener("mousemove",()=>{document.body.classList.add("mouse");clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove("mouse"),1800)});
+// оглавление
+document.getElementById("tocin").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:26px;font-weight:800">Содержание</div><button onclick="toggleToc()" style="border:0;background:#EEF2F8;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer">Закрыть ✕</button></div>
+ <div style="columns:2;column-gap:30px;margin-top:10px">`+S.map((o,i)=>(i===0||o.sec!==S[i-1].sec)&&o.sec?`<h3>${SEC[o.sec]}</h3><a onclick="go(${i});toggleToc()"><span>${i+1}</span>${o.toc}</a>`:`<a onclick="go(${i});toggleToc()"><span>${i+1}</span>${o.toc}</a>`).join("")+`</div>`;
+function toggleToc(){document.getElementById("toc").classList.toggle("on")}
+// режим печати: каждый вариант переключателя — отдельная страница
+window.expandForPrint=function(){
+  window.PRINT=true;
+  [...deck.querySelectorAll(".slide")].forEach(sl=>{
+    const segs=[...sl.querySelectorAll(".seg")];
+    if(!segs.length) return;
+    const sg=segs[0],keys=[...sg.querySelectorAll("button")].map(b=>b.dataset.k);
+    let after=sl;
+    keys.forEach((k,j)=>{
+      const c=j===0?sl:sl.cloneNode(true);
+      c.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+      c.querySelectorAll(".var").forEach(v=>v.classList.toggle("on",v.dataset.k===k));
+      const h=c.querySelector(".hint"); if(h) h.textContent="";
+      if(j>0){after.after(c);after=c;}
+    });
+  });
+  const all=[...deck.querySelectorAll(".slide")];
+  all.forEach((s,i)=>{s.classList.add("on");const p=s.querySelector(".pg");if(p)p.textContent=String(i+1).padStart(2,"0")+" / "+all.length;
+    s.querySelectorAll("[data-go]").forEach(x=>{x.querySelector(".more")&&x.querySelector(".more").remove()});});
+  return all.length;
+};
+const h0=parseInt(location.hash.slice(1));go(isNaN(h0)?0:h0-1);
+</script>
+</body>
+</html>
