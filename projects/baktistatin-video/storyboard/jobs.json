@@ -1,0 +1,196 @@
+[
+ {
+  "id": "p1",
+  "out": "layers/p1_antibiotics.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png"
+  ],
+  "prompt": "Photorealistic photo in a modern bright pharmacy. On the right: the same female pharmacist as in the reference image (same face, hair, white coat, no stethoscope) behind the counter, attentive and friendly. On the left half: a woman customer about 35, attractive, natural makeup, light-beige sweater, standing at the counter holding a doctor's prescription, slightly worried but pleasant, talking to the pharmacist. Both faces clearly visible and well lit, bright high-key lighting, clean white and light-blue shelves softly blurred. Editorial healthcare photography. No readable text, no logos."
+ },
+ {
+  "id": "p2",
+  "out": "layers/p2_bloating.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png"
+  ],
+  "prompt": "Photorealistic photo in a modern bright pharmacy. On the right: the same female pharmacist as in the reference image (same face, hair, white coat, no stethoscope) behind the counter, listening attentively. On the left half: a man customer about 40, friendly, casual light-blue shirt, standing at the counter with one hand gently on his stomach, slight discomfort on his face, explaining his problem. Both faces clearly visible and well lit, bright high-key lighting, light shelves softly blurred. Editorial healthcare photography. No readable text, no logos."
+ },
+ {
+  "id": "p3",
+  "out": "layers/p3_travel.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png"
+  ],
+  "prompt": "Photorealistic photo in a modern bright pharmacy. On the right: the same female pharmacist as in the reference image (same face, hair, white coat, no stethoscope) behind the counter, smiling. On the left half: a cheerful young woman about 27 with a small travel suitcase and a passport in her hand, sunglasses on her head, standing at the counter asking a question. Both faces clearly visible and well lit, bright high-key lighting, light shelves softly blurred. Editorial healthcare photography. No readable text, no logos."
+ },
+ {
+  "id": "p4",
+  "out": "layers/p4_shelf.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png"
+  ],
+  "prompt": "Photorealistic photo: the same female pharmacist as in the reference image (same face, hair, white coat, no stethoscope) standing in front of a pharmacy shelf with many different small white and blue boxes of probiotics, looking at them thoughtfully, one hand raised to the shelf, placed on the right third of the frame. Bright clean pharmacy, soft daylight, shallow depth of field, editorial photography. Boxes have no readable text and no logos."
+ },
+ {
+  "id": "p5",
+  "out": "layers/p5_answer.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png",
+   "layers/p1_antibiotics.png"
+  ],
+  "prompt": "Photorealistic photo in the same bright pharmacy as in the second reference image, with the same two people: the female pharmacist (first reference, white coat, no stethoscope) on the right behind the counter, now smiling and confidently explaining, placing a small white box on the counter towards the customer; the same woman customer (second reference, light-beige sweater) on the left, relieved and smiling, listening. Both faces clearly visible and well lit, bright high-key lighting. Editorial healthcare photography. The box has no readable text, no logos."
+ },
+ {
+  "id": "p6",
+  "out": "layers/p6_cold.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png"
+  ],
+  "prompt": "Photorealistic photo in a modern bright pharmacy. On the right: the same female pharmacist as in the reference image (same face, hair, white coat, no stethoscope) behind the counter, caring and friendly. On the left half: a man customer about 35 in a warm knitted scarf, holding a tissue, slightly tired from a seasonal cold but pleasant, talking to the pharmacist. Both faces clearly visible and well lit, bright high-key lighting, light shelves softly blurred. Editorial healthcare photography. No readable text, no logos."
+ },
+ {
+  "id": "p7",
+  "out": "layers/p7_skin.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png"
+  ],
+  "prompt": "Photorealistic photo in a modern bright pharmacy. On the right: the same female pharmacist as in the reference image (same face, hair, white coat, no stethoscope) behind the counter, friendly. On the left half: an attractive young woman about 25 touching her cheek with her fingertips (concern about minor skin imperfections, the skin looks natural and almost clear), asking the pharmacist. Both faces clearly visible and well lit, bright high-key lighting, light shelves softly blurred. Editorial healthcare photography. No readable text, no logos."
+ },
+ {
+  "id": "p8",
+  "out": "layers/p8_travel_answer.png",
+  "aspect": "16:9",
+  "refs": [
+   "layers/ref_pharm.png",
+   "layers/p3_travel.png"
+  ],
+  "prompt": "Photorealistic photo in the same bright pharmacy as in the second reference image, with the same two people: the female pharmacist (first reference, white coat, no stethoscope) on the right, smiling and recommending, placing a small white box on the counter; the same cheerful young traveller with the suitcase (second reference) on the left, happy, putting the box into her travel bag. Both faces clearly visible and well lit, bright high-key lighting. Editorial photography. The box has no readable text, no logos."
+ },
+ {
+  "id": "p9",
+  "out": "layers/p9_diet.png",
+  "aspect": "4:5",
+  "prompt": "Photorealistic portrait of a busy young man about 30 in a light shirt eating a burger on the go, holding a coffee cup, city background softly blurred and bright, natural daylight, editorial photography, looking slightly rushed but friendly. No text, no logos."
+ },
+ {
+  "id": "g_intestine",
+  "out": "layers/g_intestine.png",
+  "aspect": "1:1",
+  "prompt": "Elegant glowing illustration of the human intestine (large and small intestine) made of soft translucent cyan-white light, fine glowing contour lines and gentle inner glow, tiny luminous particles inside like healthy microbiota, premium medical visualization, simple soft volume. Perfectly uniform pure black background. No text, no labels."
+ },
+ {
+  "id": "g_microbiota",
+  "out": "layers/g_microbiota.png",
+  "aspect": "1:1",
+  "prompt": "Elegant glowing cluster of friendly gut microbiota: many small rounded rod-shaped and spherical bacteria made of soft translucent cyan, white and light-blue light, gentle bokeh glow, premium medical visualization, simple soft volume, arranged in a round cluster in the center. Perfectly uniform pure black background. No text."
+ },
+ {
+  "id": "g_capsule",
+  "out": "layers/g_capsule.png",
+  "aspect": "1:1",
+  "prompt": "A single glossy hard pharmaceutical capsule, realistic, one half deep navy blue, the other half pearlescent light silver-grey, lying diagonally, soft studio lighting with gentle highlights, simple and clean. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow on the background, no text."
+ },
+ {
+  "id": "g_capsule_open",
+  "out": "layers/g_capsule_open.png",
+  "aspect": "16:9",
+  "prompt": "A realistic glossy hard pharmaceutical capsule opening in the middle: the deep navy blue half on the left and the pearlescent light silver-grey half on the right separate, and three groups of contents fly out between them: small glossy royal-blue spheres (metabolites), small glossy golden-orange spheres (prebiotic) and one white-grey porous stone-like particle with many small holes (zeolite). Soft studio lighting, clean. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow on the background, no text."
+ },
+ {
+  "id": "g_metab",
+  "out": "layers/g_metab.png",
+  "aspect": "1:1",
+  "prompt": "A beautiful cluster of small glossy translucent royal-blue and light-blue spheres with tiny bubbles, like active metabolites, soft studio light, simple volume, compact round cluster in the center. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow, no text."
+ },
+ {
+  "id": "g_prebio",
+  "out": "layers/g_prebio.png",
+  "aspect": "1:1",
+  "prompt": "A beautiful cluster of small glossy translucent golden-orange spheres like honey drops, representing a prebiotic, soft studio light, simple volume, compact round cluster in the center. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow, no text."
+ },
+ {
+  "id": "g_zeolite",
+  "out": "layers/g_zeolite.png",
+  "aspect": "1:1",
+  "prompt": "A single white-grey porous natural mineral particle (zeolite) with many small round holes and pores, a few small glossy royal-blue and golden-orange spheres sitting in its pores, soft studio light, simple volume, centered. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow, no text."
+ },
+ {
+  "id": "i_stress",
+  "out": "layers/i_stress.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a stressed person head with lightning bolt and tension lines. Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_pills",
+  "out": "layers/i_pills.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: two capsules and a round tablet (antibiotics). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_germ",
+  "out": "layers/i_germ.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a harmful bacterium germ with small spikes (intestinal infection). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_burger",
+  "out": "layers/i_burger.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a burger and soda cup (unhealthy food). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_virus",
+  "out": "layers/i_virus.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a thermometer next to a virus particle (frequent colds). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_chronic",
+  "out": "layers/i_chronic.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a clipboard with a heart and pulse line (chronic diseases). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_shield",
+  "out": "layers/i_shield.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a shield with a small intestine symbol inside (immunity). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_clock",
+  "out": "layers/i_clock.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a clock face with a fast arrow (acts immediately). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_person",
+  "out": "layers/i_person.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a simple standing human figure pictogram. Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_child",
+  "out": "layers/i_child.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: an adult and a child holding hands. Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_meal",
+  "out": "layers/i_meal.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a plate with fork and knife (during meals). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "i_leaf",
+  "out": "layers/i_leaf.png",
+  "aspect": "1:1",
+  "prompt": "A single minimalist line icon centered: a leaf with sparkles (skin health). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ }
+]
