@@ -122,6 +122,7 @@
 | Голоса дикторов: 10 мужских + 10 женских (ElevenLabs) | `projects/voice-pack/` | `claude/voice-pack` | [«Голоса дикторов: 10 мужских + 10 женских (ElevenLabs)»](https://claude.ai/code/session_018W6J4x125DSaqyPRsLbKCJ) | старт 24.12; задача Олега, текст Ирины (Бактистатин) |
 | Промомед / Амбене Био: листовка | `projects/promomed-ambene-leaflet/` | `claude/promomed-ambene-leaflet` | [«Промомед / Амбене Био: листовка»](https://claude.ai/code/session_018W6J4zjsbGu4HJkmJdf1pt) | ждём указаний клиента (QR-код на ролик, стр. 2 — меньше текста, отрисовка); пример «стили но-шпа» к нему не относится |
 | Апиксанта (Teva): правки ролика | репозиторий `n8n`, `docs/clients/apiksanta/` | `claude/apiksanta-edits-dec` (первая волна — `claude/eloquent-hypatia-fnxwzc`) | [«Апиксанта (Teva): правки ролика, вторая волна»](https://claude.ai/code/session_018W6J4wN8JWirmVyTE1Ynv3) | клиент вернул раскадровку с правками; созвон с Ириной 23.12 утром |
+| Презентация-отчёт для Ани (внутренний) | `projects/anya-report/` | `claude/anya-report` | чат «Презентация-отчёт для Ани» | старт 28.12; ждём от пользователя тему, материалы и срок |
 | Промомед: CLM | `projects/promomed-clm/` | `claude/promomed-clm` | [«Промомед: CLM»](https://claude.ai/code/session_018W6J4wFmZvQ8iB4BpiYTBF) | старт 14.12.2026 |
 
 ## 10. Люди
