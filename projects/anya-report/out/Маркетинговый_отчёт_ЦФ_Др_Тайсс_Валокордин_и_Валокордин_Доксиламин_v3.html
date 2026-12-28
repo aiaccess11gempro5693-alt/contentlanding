@@ -88,6 +88,20 @@ table.t tr.tot td{font-weight:800;background:#F6F8FC}
 .num{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;
   font-weight:800;font-size:15px;color:#fff;flex:0 0 auto}
 .link{cursor:pointer}
+a.card,a.ti,a.sh,a.hero-go{color:inherit;text-decoration:none}a.hero-go{color:#fff}
+.home{position:absolute;top:58px;right:212px;z-index:20;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(16,40,90,.08);transition:all .18s}
+.home:hover{background:var(--blue);border-color:var(--blue)}.home:hover svg{stroke:#fff}
+.home svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dark .home{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);right:80px;top:52px}.dark .home svg{stroke:#fff}
+.sc{padding:22px 24px 14px!important;display:flex;flex-direction:column}
+.sh{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.sh .no{font-size:15px;font-weight:800;color:#fff;background:var(--blue);border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sh .nm{font-size:20px;font-weight:800;line-height:1.15}
+a.ti{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;margin:2px -12px;border-radius:10px;font-size:15.5px;font-weight:600;color:var(--ink2)}
+a.ti i{font-style:normal;color:var(--blue);font-weight:800;opacity:.5}
+a.ti:hover{background:var(--sky);color:var(--ink)}a.ti:hover i{opacity:1}
+.hero-go{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:18px;padding:18px 26px;margin-bottom:18px}
 .link:hover{border-color:#B9CBF4}
 .more{font-size:13px;font-weight:700;color:var(--blue);margin-top:12px;display:inline-block}
 .q{background:#F5F7FB;border-radius:14px;padding:13px 18px;font-size:15px;line-height:1.45;color:var(--ink2);font-style:italic;
@@ -1538,25 +1552,14 @@ add({sec:0,z:1.22,toc:"Главное за минуту",kick:"Главное з
      ["var(--red)","Валокордин-Доксиламин мало знают","Половина комментариев до курса — «не знаю препарат». У неназначающих NPS и после курса ниже нуля.","freq"],
      ["var(--amber)","Кардиологи не дошли до конца","Лучший NPS после курса, но 70% плана и только половина подключённых завершила курс.","reach"],
      ["var(--blue)","Барьер — сомнения в эффективности","Главная причина у оставшихся оппонентов. Главный конкурент — Донормил с той же молекулой.","drv"]]
-    .map((c,i)=>`<div class="card link" data-go="${c[3]}" style="display:flex;gap:18px;padding:22px 26px">
+    .map((c,i)=>`<a class="card link" href="#sl-${c[3]}" style="display:flex;gap:18px;padding:22px 26px">
       <div class="num" style="background:${c[0]}">${i+1}</div>
       <div><div style="font-size:18px;font-weight:800">${nb(c[1])}</div><div class="sm" style="margin-top:6px;font-size:15px">${nb(c[2])}</div>
-      <div class="more">Подробнее →</div></div></div>`).join("")}
+      <div class="more">Подробнее →</div></div></a>`).join("")}
  </div>`,note:ABBR_NPS});
 
 // 3 содержание
-add({sec:0,z:1.12,toc:"Содержание",kick:"Содержание",title:"Что внутри отчёта",id:"toc",
- html:`<div class="grid g3" style="gap:18px">${[
-  ["01","Охват и география","План и факт, воронка участников, регионы","goals"],
-  ["02","Лояльность","NPS до и после, переходы, практика назначения","npsm"],
-  ["03","Барьеры и конкуренты","Причины оценок, оппоненты, конкурентное окружение","drv"],
-  ["04","Знания и контент","Тест, оценка материала, комментарии врачей","test"],
-  ["05","Специальности","Сравнение и портреты: терапевты, кардиологи, неврологи","cmp"],
-  ["06","Выводы и рекомендации","Что оставить, улучшить и добавить","concl"]]
-  .map(c=>`<div class="card link" data-go="${c[3]}" style="padding:30px 30px;min-height:200px">
-    <div style="font-size:46px;font-weight:800;color:#D3DDF0;letter-spacing:-.02em">${c[0]}</div>
-    <div style="font-size:22px;font-weight:800;margin-top:14px">${c[1]}</div><div class="sm" style="margin-top:8px">${nb(c[2])}</div></div>`).join("")}</div>
-  <div class="xs" style="margin-top:22px">Нажмите на раздел, чтобы перейти. Листать — стрелками или кнопками внизу экрана. На слайдах с переключателями можно выбрать бренд или специальность.</div>`});
+add({sec:0,toc:"Содержание",kick:"Навигация",title:"Содержание",id:"toc",html:"__TOC__"});
 
 // 4 цели и механика
 add({sec:1,id:"goals",z:1.04,toc:"Цели и механика проекта",kick:SEC[1],title:"Как был устроен проект",
@@ -1832,9 +1835,25 @@ add({dark:true,toc:"Контакты",html:`<div style="position:relative;z-inde
 // ---------------------------------------------------------------- сборка DOM
 const deck=document.getElementById("deck");
 const N=S.length;
+S.forEach((o,i)=>{o.key=o.id||("s"+i)});
+const HOME=`<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>`;
+(function(){
+  const t=S.find(o=>o.id==="toc");
+  const NAMES=["","Охват и география","Лояльность (NPS)","Барьеры и конкуренты","Знания и контент","Специальности","Выводы и рекомендации"];
+  let cards="";
+  for(let k=1;k<=6;k++){
+    const items=S.filter(o=>o.sec===k);
+    cards+=`<div class="card sc"><a class="sh" href="#sl-${items[0].key}"><span class="no">0${k}</span><span class="nm">${NAMES[k]}</span></a>
+      ${items.map(o=>`<a class="ti" href="#sl-${o.key}"><span>${nb(o.toc)}</span><i>→</i></a>`).join("")}</div>`;
+  }
+  t.html=`<a class="hero-go link" href="#sl-${S[1].key}"><span style="font-size:19px;font-weight:800">Главное за минуту <span style="font-weight:500;color:#BBD0FF;font-size:16px">— ключевые цифры и четыре вывода</span></span><span style="font-weight:800;font-size:20px">→</span></a>
+   <div class="grid g3" style="gap:16px;align-items:start">${cards}</div>
+   <div class="xs" style="margin-top:14px">Нажмите на раздел или слайд, чтобы перейти. Значок домика в правом верхнем углу любого слайда возвращает сюда.</div>`;
+})();
 S.forEach((o,i)=>{
   const el=document.createElement("section");
   el.className="slide"+(o.dark?" dark":"");
+  el.id="sl-"+o.key;
   if(o.id) el.dataset.id=o.id;
   el.dataset.idx=i;
   let h="";
@@ -1844,6 +1863,7 @@ S.forEach((o,i)=>{
     if(o.take) h+=take(o.take);
     h+=`<div class="foot"><div>${nb(o.note||"")}</div><div class="pg">${String(i+1).padStart(2,"0")} / ${N}</div></div>`;
   } else h=o.html;
+  if(o.id!=="toc"&&i>0) h+=`<a class="home" href="#sl-toc" title="К содержанию">${HOME}</a>`;
   el.innerHTML=h;
   deck.appendChild(el);
 });
@@ -1853,6 +1873,8 @@ deck.addEventListener("click",e=>{
   if(b){const sl=b.closest(".slide"),g=b.parentElement.dataset.group,k=b.dataset.k;
     b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     sl.querySelectorAll(`.var[data-group="${g}"]`).forEach(v=>v.classList.toggle("on",v.dataset.k===k));return;}
+  const a=e.target.closest('a[href^="#sl-"]');
+  if(a){e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)go(+t.dataset.idx);return;}
   const l=e.target.closest("[data-go]");
   if(l){const t=deck.querySelector(`.slide[data-id="${l.dataset.go}"]`);if(t)go(+t.dataset.idx);}
 });
@@ -1879,6 +1901,7 @@ window.expandForPrint=function(){
     let after=sl;
     keys.forEach((k,j)=>{
       const c=j===0?sl:sl.cloneNode(true);
+      if(j>0) c.id=sl.id+"-v"+j;
       c.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
       c.querySelectorAll(".var").forEach(v=>v.classList.toggle("on",v.dataset.k===k));
       const h=c.querySelector(".hint"); if(h) h.textContent="";
@@ -1887,7 +1910,7 @@ window.expandForPrint=function(){
   });
   const all=[...deck.querySelectorAll(".slide")];
   all.forEach((s,i)=>{s.classList.add("on");const p=s.querySelector(".pg");if(p)p.textContent=String(i+1).padStart(2,"0")+" / "+all.length;
-    s.querySelectorAll("[data-go]").forEach(x=>{x.querySelector(".more")&&x.querySelector(".more").remove()});});
+    s.querySelectorAll(".more").forEach(x=>x.remove());s.dataset.idx=i;});
   return all.length;
 };
 const h0=parseInt(location.hash.slice(1));go(isNaN(h0)?0:h0-1);

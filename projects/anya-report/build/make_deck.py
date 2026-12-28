@@ -11,6 +11,9 @@ import sys
 import subprocess
 from pptx import Presentation
 from pptx.util import Emu
+from pptx.dml.color import RGBColor
+from pptx.oxml.ns import qn
+from lxml import etree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -75,6 +78,20 @@ def build_pptx(files):
     for fp in files:
         s = prs.slides.add_slide(blank)
         s.shapes.add_picture(fp, 0, 0, prs.slide_width, prs.slide_height)
+    lp = os.path.join(os.path.dirname(files[0]), "links.json")
+    links = json.load(open(lp)) if os.path.exists(lp) else []
+    W, H = prs.slide_width, prs.slide_height
+    for i, lst in enumerate(links):
+        for L in lst:
+            if L["t"] is None or L["w"] <= 0:
+                continue
+            sh = prs.slides[i].shapes.add_shape(1, int(L["x"] * W), int(L["y"] * H), int(L["w"] * W), int(L["h"] * H))
+            sh.fill.solid()
+            sh.fill.fore_color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            sf = sh.fill._xPr.find(qn("a:solidFill"))[0]
+            etree.SubElement(sf, qn("a:alpha"), val="0")
+            sh.line.fill.background()
+            sh.click_action.target_slide = prs.slides[L["t"]]
     path = os.path.join(OUT, NAME + ".pptx")
     prs.save(path)
     return path

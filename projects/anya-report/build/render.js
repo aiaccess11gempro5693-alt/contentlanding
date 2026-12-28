@@ -17,6 +17,13 @@ const fs = require('fs'), path = require('path');
   const els = await pg.$$('.slide');
   for (let i = 0; i < els.length; i++)
     await els[i].screenshot({ path: path.join(shots, `s${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 92 });
+  const links = await pg.evaluate(() => {
+    const sl = [...document.querySelectorAll('.slide')]; const idx = {}; sl.forEach((s, i) => idx[s.id] = i);
+    return sl.map(s => { const r0 = s.getBoundingClientRect();
+      return [...s.querySelectorAll('a[href^="#sl-"]')].map(a => { const r = a.getBoundingClientRect();
+        return { x: (r.left - r0.left) / 1600, y: (r.top - r0.top) / 900, w: r.width / 1600, h: r.height / 900, t: idx[a.getAttribute('href').slice(1)] }; }); });
+  });
+  fs.writeFileSync(path.join(shots, 'links.json'), JSON.stringify(links));
   await pg.emulateMedia({ media: 'print' });
   await pg.pdf({ path: pdf, width: '1600px', height: '900px', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   console.log(JSON.stringify({ pages: n, errs }));
