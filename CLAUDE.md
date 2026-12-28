@@ -113,7 +113,8 @@
 
 | Проект | Папка | Ветка | Чат | Статус |
 |---|---|---|---|---|
-| Лендинг студии «Катализ» | корень (`concept/`, `interfaces/`) | `claude/exciting-ritchie-3g0i71` | прежний аккаунт | концепция, 8 направлений дизайна |
+| Лендинг студии «Катализ» | корень (`concept/`, `interfaces/`) | `claude/exciting-ritchie-3g0i71` | прежний аккаунт | старый вариант (Lovable); заменён новым лендингом в `corporate` |
+| Лендинг студии (новый, на GPT/Codex) | репозиторий `darymnx/corporate` | `main` + pull request'ы для Codex | [«Лендинг студии (corporate, GPT/Codex)»](https://claude.ai/code/session_018W6J4x12a21PSnqPy27JRS) | старт 28.12; из старого берём только идею, без названия «Катализ» и дизайнов |
 | Нижфарм: SCORM-тренажёры (Левомеколь, Стиллавит) | репозиторий `n8n`, `docs/projects/nizhpharm-trainers/` | `claude/nizhpharm-trainers` | «Нижфарм: SCORM-тренажёры» | презентации по обоим брендам готовы, ждут клиента |
 | Новогодние открытки LifeScan | репозиторий `n8n`, `docs/projects/lifescan-ny-cards/` | `claude/lifescan-ny-cards` | [«LifeScan: новогодние открытки — правки»](https://claude.ai/code/session_018W6J4w8axhDVdueAaVD2ZS) | 11 открыток × 2 формата и презентация v3 готовы; правки и утверждение, клиенту к 16.12 |
 | Нижфарм / Стиллавит: слайды в стиле ролика | `projects/nizhpharm-stillavit-slides/` | `claude/nizhpharm-stillavit-slides` | [«Нижфарм / Стиллавит: слайды в стиле ролика»](https://claude.ai/code/session_018W6J4xuethzV26YpqS4bYe) | сдано и принято 23.12.2026 |
