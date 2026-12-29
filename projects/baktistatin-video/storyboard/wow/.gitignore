@@ -1,0 +1,3 @@
+*.png
+!w_*.png
+!ref_*.jpg
