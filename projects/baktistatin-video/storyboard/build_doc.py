@@ -1,7 +1,7 @@
 """Документ раскадровки: страницы 1920×1080 (обложка, концепция, карта, кадры, вопросы) -> doc/*.html"""
 import json, os, html
 B = os.path.dirname(os.path.abspath(__file__))
-S = json.load(open(os.path.join(B, 'shots.json')))
+S = json.load(open(os.path.join(B, 'shots2.json')))
 CSS = '''*{margin:0;padding:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;font-family:Montserrat,sans-serif;color:#0B3E7A;background:#F4F8FD}
 .l{position:absolute}.top{left:60px;right:60px;top:36px;display:flex;justify-content:space-between;font-size:24px;font-weight:600;color:#5B7FB0}
 .sc{left:60px;top:84px;font-size:36px;font-weight:800;color:#0A63B3}
@@ -20,7 +20,7 @@ pages.append(('00_cover', page('''<img class="l" src="../../styles/final/layers/
 <img class="l" src="../../styles/final/layers/pack60.png" style="left:1350px;top:360px;width:520px;filter:drop-shadow(0 28px 30px rgba(0,20,60,.45))"><img class="l" src="../../styles/final/layers/pack20.png" style="left:1130px;top:440px;width:520px;filter:drop-shadow(0 28px 30px rgba(0,20,60,.45))">
 <div class="l" style="left:110px;top:300px;color:#fff;font-size:96px;font-weight:800">Раскадровка</div>
 <div class="l" style="left:114px;top:430px;color:#fff;font-size:44px;font-weight:500">Обучающее видео «Бактистатин»<br>для фармацевтов</div>
-<div class="l" style="left:114px;top:600px;color:#DCEBFA;font-size:30px">43 кадра · ~4 минуты · стиль, согласованный клиентом</div>''')))
+<div class="l" style="left:114px;top:600px;color:#DCEBFA;font-size:30px">43 кадра · ~4 минуты · на основе согласованного стиля</div>''')))
 # концепция
 pages.append(('01_concept', page('''<div class="l sc" style="top:60px;font-size:56px">Идея ролика: путь по завитку</div>
 <div class="l" style="left:60px;top:170px;width:1000px;font-size:30px;line-height:1.5">
@@ -29,11 +29,12 @@ pages.append(('01_concept', page('''<div class="l sc" style="top:60px;font-size:
 <b>2. Внутрь.</b> Через завиток камера «ныряет» в синий мир знаний: кишечник, цифры, биотики, капсула, движение цеолита.<br><br>
 <b>3. Ответ.</b> Возвращаемся к тем же покупателям — теперь провизор уверенно отвечает каждому. Финал: завиток закручивается в пачку.</div>
 <div class="l" style="left:1140px;top:170px;width:720px;font-size:26px;line-height:1.5;background:#fff;border-radius:24px;padding:36px 40px;box-shadow:0 10px 30px rgba(10,60,130,.1)">
-<b style="color:#0A63B3">Оформление по согласованному стилю</b><br>
+<b style="color:#0A63B3">Основа — согласованный кадр клиента 01 «Фирменный завиток»</b><br>
+• все кадры собраны из его слоёв: фон, завиток, заголовки капсом, иконки в кольцах, пачки, нижнее поле<br>
 • фон — глубокий синий с бирюзовым свечением справа (слайд 2 выбранного файла)<br>
 • завиток — только где он работает на смысл<br>
 • без мелких белых линий внизу<br>
-• люди — фото; кадры ЦА — с первостольником, без затемнения поверх людей<br>
+• люди — только фото, кадры ЦА — с первостольником; людей ничем не перекрываем (ни плашками, ни градиентом, ни репликами)<br>
 • капсула — как настоящая: тёмно-синяя + серебристо-серая<br>
 • белый логотип «Нижфарм» справа вверху<br>
 • внизу — источник и «БАД. Не является лекарственным средством» на кадрах с названием или пачкой; «Информация для мед. и фарм. работников» — первый и последний кадр<br>
@@ -42,7 +43,7 @@ pages.append(('01_concept', page('''<div class="l sc" style="top:60px;font-size:
 cells = ''
 for k, s in enumerate(S):
     x, y = 60 + (k % 8) * 228, 140 + (k // 8) * 150
-    cells += f'<div class="l" style="left:{x}px;top:{y}px;width:216px"><img src="../frames/shot_{s["id"].replace(".","_")}.png" style="width:216px;height:122px;border-radius:8px;display:block"><div style="font-size:16px;font-weight:700;margin-top:3px">{s["id"]}</div></div>'
+    cells += f'<div class="l" style="left:{x}px;top:{y}px;width:216px"><img src="../frames2/v2_{s["id"].replace(".","_")}.png" style="width:216px;height:122px;border-radius:8px;display:block"><div style="font-size:16px;font-weight:700;margin-top:3px">{s["id"]}</div></div>'
 pages.append(('02_map', page('<div class="l sc" style="top:50px;font-size:48px">Карта ролика</div>' + cells)))
 # кадры
 total = len(S)
@@ -52,7 +53,7 @@ for k, s in enumerate(S, 1):
     onscreen = onscreen.replace('<br>', ' ')
     body = f'''<div class="l top"><span>Бактистатин · Раскадровка</span><span>Кадр {s["id"]} · {s["t"]}</span></div>
 <div class="l sc">{s["scene"]}</div>
-<div class="l fr"><img src="../frames/shot_{s["id"].replace(".","_")}.png"></div>
+<div class="l fr"><img src="../frames2/v2_{s["id"].replace(".","_")}.png"></div>
 <div class="l col"><div class="lab">ГОЛОС ЗА КАДРОМ</div><div class="txt gzk">{s["gzk"]}</div>
 {f'<div class="lab">ТЕКСТ НА ЭКРАНЕ</div><div class="txt">{onscreen}</div>' if onscreen else ''}
 <div class="lab">АНИМАЦИЯ И ПЕРЕХОД</div><div class="txt">{s["anim"]}</div></div>
@@ -67,5 +68,5 @@ pages.append(('90_questions', page('''<div class="l sc" style="top:60px;font-siz
 4. Сцены 11–14: тексты на экране для «ОРВИ» и «кожи» сократили до двух коротких утверждений — согласуйте формулировки.<br>
 5. Капсула нарисована по буклету: тёмно-синяя и серебристо-серая половинки — подтвердите цвет.<br>
 6. Хронометраж ориентировочный (~4 мин), уточнится после записи диктора.</div>''')))
-for name, h in pages: open(os.path.join(B, 'doc', name + '.html'), 'w').write(h)
+for name, h in pages: open(os.path.join(B, 'doc2', name + '.html'), 'w').write(h)
 print(len(pages))

@@ -53,5 +53,23 @@
    "ref_palette.jpg"
   ],
   "prompt": "Cinematic stylized visualization: a large elegant glowing human intestine made of translucent turquoise-white light filling the right two thirds of the frame, soft inner glow, thousands of tiny luminous particles of healthy microbiota floating inside and around it, subtle depth of field, deep royal blue background with turquoise glow, exactly the palette of the reference. Premium medical visualization, clean and aesthetic, simple soft volume, not anatomical gore. No text."
+ },
+ {
+  "id": "w_cu_man",
+  "out": "w_cu_man.png",
+  "aspect": "16:9",
+  "refs": [
+   "../layers/p2_bloating.png"
+  ],
+  "prompt": "Photorealistic cinematic close-up of the same man customer as in the reference (light-blue shirt), placed in the right third of the frame, one hand gently on his stomach, slight discomfort but friendly, looking slightly off-camera to the left. Nobody else in the frame, no foreground objects. The left two thirds of the frame are clean bright pharmacy shelves in white and light-blue tones in strong soft bokeh, empty space. High-key soft light, shallow depth of field, 85mm lens look, editorial healthcare photography. No readable text, no logos."
+ },
+ {
+  "id": "w_cu_travel",
+  "out": "w_cu_travel.png",
+  "aspect": "16:9",
+  "refs": [
+   "../layers/p3_travel.png"
+  ],
+  "prompt": "Photorealistic cinematic close-up of the same cheerful young woman traveller as in the reference (grey top, sunglasses on her head), placed in the right third of the frame, holding a passport, the handle of a small suitcase visible, looking slightly off-camera to the left with a curious smile. Nobody else in the frame, no foreground objects. The left two thirds of the frame are clean bright pharmacy shelves in white and light-blue tones in strong soft bokeh, empty space. High-key soft light, shallow depth of field, 85mm lens look, editorial healthcare photography. No readable text, no logos."
  }
 ]
