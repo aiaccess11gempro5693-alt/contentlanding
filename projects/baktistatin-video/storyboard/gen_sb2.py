@@ -22,6 +22,7 @@ def P(x, y, t, fs=40, w=None, extra=''):
     return f'<div class="l sub" style="left:{x}px;top:{y}px;font-size:{fs}px;{f"width:{w}px;" if w else ""}{extra}">{t}</div>'
 def pack(x, y, w, n=20): return f'<img class="l pk" src="{F}pack{n}.png" style="left:{x}px;top:{y}px;width:{w}px">'
 def packs2(x, y, w): return pack(x + int(w*.42), y - int(w*.14), w, 60) + pack(x, y, w, 20)
+PK2 = (1000, 450, 560)
 def win(src, x, y, w, h, pos='50% 40%'): return f'<div class="l win" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><img src="{src}" style="object-position:{pos}"></div>'
 def full(src, pos='50% 40%'): return f'<img class="l full" src="{src}" style="object-fit:cover;object-position:{pos}">'
 def ring(d, icon): return f'<div class="ring" style="width:{d}px;height:{d}px"><img src="layers/{icon}"></div>'
@@ -32,17 +33,18 @@ WINL = 'layers/'; WOW = 'wow/'
 def t_opening(s):
     return bg() + swirl(760, 480, 1.0, 1) + swirl(760, 480, 1.0, .9, 'mix-blend-mode:screen;filter:brightness(2.4)') + LOGO + \
         T(110, 300, 'Бактистатин<sup style="font-size:.4em;vertical-align:top">®</sup>', 140) + P(116, 460, 'больше, чем пробиотик', 62) + \
-        P(118, 560, 'Обучающее видео для фармацевтов', 36, extra='opacity:.9') + packs2(1100, 470, 560) + foot(src=None, info=True)
+        P(118, 560, 'Обучающее видео для фармацевтов', 36, extra='opacity:.9') + packs2(1040, 540, 520) + foot(src=None, info=True)
 
 def t_dialog(s):
     return full(WOW + s['photo'] + '.png', '60% 30%') + LOGOS + \
-        f'<div class="l bub" style="left:110px;top:240px;width:900px;font-size:64px;line-height:1.15">{s["bubble"]}</div>' + \
-        '<div class="l" style="left:900px;top:572px;border:34px solid transparent;border-top:44px solid #fff;border-left:44px solid #fff;filter:drop-shadow(0 8px 8px rgba(0,0,0,.12))"></div>'
+        f'<div class="l bub" style="left:110px;top:240px;width:900px;font-size:64px;line-height:1.15">{s["bubble"]}<div style="position:absolute;right:80px;bottom:-60px;width:0;height:0;border-left:70px solid transparent;border-top:62px solid #fff"></div></div>' + \
+        ''
 
 def t_triptych(s):
     out = bg(.6) + LOGO + T(110, 80, 'Знакомые запросы —<br>каждый день', 72)
     for i, p in enumerate(s['photos']):
-        out += win(WOW + p + '.png', 110 + i * 580, 300, 540, 600, '78% 30%')
+        out += win(WOW + p + '.png', 110 + i * 580, 290, 540, 560, '78% 30%')
+        out += f'<div class="l" style="left:{110 + i * 580}px;top:880px;width:540px;font-size:40px;font-weight:700">{["Курс антибиотиков", "Дискомфорт в животе", "Поездки"][i]}</div>'
     return out
 
 def t_shelf(s):
@@ -50,7 +52,7 @@ def t_shelf(s):
         P(114, 560, 'и предложить покупателю комплексную поддержку кишечника', 40, 700) + win(WINL + 'p4_shelf.png', 900, 150, 920, 740, '68% 40%')
 
 def t_title(s):
-    return bg() + swirl(760, 480, 1.0, 1) + LOGO + T(110, 300, 'Давайте<br>разберёмся<br>на примере<br>Бактистатина', 84, 900) + packs2(1080, 450, 580) + foot()
+    return bg() + swirl(760, 480, 1.0, 1) + LOGO + T(110, 300, 'Давайте<br>разберёмся<br>на примере<br>Бактистатина', 84, 900) + packs2(1010, 450, 560) + foot()
 
 def t_dive(s):
     out = bg()
@@ -64,7 +66,6 @@ def t_intestine(s):
     st = s['stage']
     if st == 2:
         return bg() + LOGO + f'<img class="l glow" src="layers/g_intestine_cut.png" style="left:940px;top:120px;width:860px">' + \
-            f'<img class="l" src="layers/i_shield_cut.png" style="left:1560px;top:170px;width:200px">' + \
             T(110, 90, 'Кишечник — больше,<br>чем пищеварение', 56, 900) + \
             f'<div class="l" style="left:110px;top:330px;font-size:230px;font-weight:800;letter-spacing:-4px;line-height:1">70–80%</div>' + \
             P(116, 580, 'иммунных клеток организма<br>связаны с кишечником', 52, extra='font-weight:600') + foot(src=s['src'], bad=False)
@@ -84,10 +85,10 @@ def t_stat(s):
     out = bg(.6) + LOGO + T(110, 80, 'Почему спрос гарантирован', 48, extra='opacity:.9')
     if b <= 4:
         out += f'<div class="l" style="left:110px;top:200px;font-size:300px;font-weight:800;letter-spacing:-6px;line-height:1">{s["big"].replace(" ", "&nbsp;")}</div>'
-        out += P(116, 540, s['text'], 50, 900, 'font-weight:600') + people(b, a, 1150 if b == 2 else 1080, 210 if b == 2 else 300, 620 if b == 2 else 440, 330 if b == 2 else 210)
+        out += P(116, 540, s['text'], 50, 900, 'font-weight:600') + people(b, a, 1150 if b == 2 else 1060, 210 if b == 2 else 320, 620 if b == 2 else 400, 330 if b == 2 else 190)
     else:
         out += f'<div class="l" style="left:110px;top:180px;font-size:260px;font-weight:800;letter-spacing:-6px;line-height:1">{s["big"].replace(" ", "&nbsp;")}</div>'
-        out += P(116, 460, s['text'], 50, 1500, 'font-weight:600') + people(b, a, 116, 600, 260, 168)
+        out += P(116, 490, s['text'], 50, 1500, 'font-weight:600') + people(b, a, 116, 610, 250, 168)
     if s.get('small'): out += P(116, 700, s['small'], 38, extra='opacity:.9')
     if s.get('chip'): out += f'<div class="l card" style="left:110px;top:{745 if b <= 4 else 880}px;width:880px;padding:26px 34px;font-size:36px;font-weight:600;line-height:1.25">{s["chip"]}</div>'
     if s.get('note'): out += f'<div class="l" id="note">{s["note"]}</div>'
@@ -95,7 +96,7 @@ def t_stat(s):
 
 def t_growth(s):
     out = bg(.6) + LOGO + T(110, 80, 'Почему спрос гарантирован', 48, extra='opacity:.9')
-    out += '''<svg class="l" style="left:840px;top:150px" width="1000" height="640" viewBox="0 0 1000 640" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    out += '''<svg class="l chart" style="left:900px;top:150px" width="920" height="480" viewBox="0 0 1000 640" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <path d="M20 600 C 240 560, 400 500, 540 400 S 800 180, 940 70 L940 640 L20 640Z" fill="url(#g)"/><path d="M20 600 C 240 560, 400 500, 540 400 S 800 180, 940 70" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="940" cy="70" r="24" fill="#fff"/></svg>'''
     out += f'<div class="l" style="left:110px;top:200px;font-size:300px;font-weight:800;letter-spacing:-6px;line-height:1">+13%</div>'
     out += P(116, 540, 'рост заболеваемости органов ЖКТ в России', 46, 720, 'font-weight:600')
@@ -110,12 +111,12 @@ def t_word(s):
 def t_branches(s):
     out = bg() + LOGO + T(110, 70, 'Биотики —', 72) + P(114, 160, 'инструменты поддержки микробиоты и связанных с ней функций организма', 42, 1400, 'font-weight:600')
     out += '<img class="l glow" src="layers/g_microbiota_cut.png" style="left:710px;top:390px;width:500px">'
-    out += '''<svg class="l" style="left:0;top:0" width="1920" height="1080"><g fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"><path d="M830 560 C 760 520, 700 470, 640 430"/><path d="M830 720 C 760 760, 700 790, 640 810"/><path d="M1090 560 C 1160 520, 1220 470, 1280 430"/><path d="M1090 720 C 1160 760, 1220 790, 1280 810"/></g></svg>'''
-    nodes = [(520, 400, 'g_probio_cut', 'Пробиотики', 'r'), (520, 800, 'g_prebio_cut', 'Пребиотики', 'r'), (1400, 400, 'g_synbio_cut', 'Синбиотики', 'l'), (1400, 800, 'g_metab_cut', 'Метабиотики', 'l')]
+    out += '''<svg class="l deco" style="left:0;top:0" width="1920" height="1080"><g fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"><path d="M830 560 C 770 520, 730 470, 680 430"/><path d="M830 720 C 770 760, 730 790, 680 810"/><path d="M1090 560 C 1150 520, 1190 470, 1240 430"/><path d="M1090 720 C 1150 760, 1190 790, 1240 810"/></g></svg>'''
+    nodes = [(560, 400, 'g_probio_cut', 'Пробиотики', 'r'), (560, 800, 'g_prebio_cut', 'Пребиотики', 'r'), (1360, 400, 'g_synbio_cut', 'Синбиотики', 'l'), (1360, 800, 'g_metab_cut', 'Метабиотики', 'l')]
     for cx, cy, img, lab, side in nodes:
         out += f'<div class="l" style="left:{cx-120}px;top:{cy-120}px;width:240px;height:240px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center"><img src="layers/{img}.png" style="width:190px;height:190px;object-fit:contain"></div>'
-        lx = cx - 140 - 380 if side == 'r' else cx + 140
-        out += f'<div class="l T" style="left:{lx}px;top:{cy-28}px;width:380px;font-size:42px;text-align:{"right" if side == "r" else "left"}">{lab}</div>'
+        lx = cx - 140 - 340 if side == 'r' else cx + 140
+        out += f'<div class="l T" style="left:{lx}px;top:{cy-24}px;width:340px;font-size:38px;text-align:{"right" if side == "r" else "left"}">{lab}</div>'
     return out
 
 CARDS = [('Пробиотики', 'живые микроорганизмы'), ('Пребиотики', 'условия для роста собственной полезной микробиоты'), ('Синбиотики', 'пробиотики + пребиотики'), ('Метабиотики', 'готовые продукты жизнедеятельности бактерий')]
@@ -127,9 +128,7 @@ def t_cards4(s):
         sty = 'background:rgba(255,255,255,.24);border-color:#fff;transform:scale(1.05);box-shadow:0 0 60px rgba(160,230,255,.45)' if act else 'opacity:.45'
         out += f'<div class="l card" style="left:{x}px;top:200px;width:400px;height:700px;padding:30px 34px;{sty}">' \
                f'<img src="layers/{imgs[i]}.png" style="display:block;width:300px;height:300px;object-fit:contain;margin:0 auto 26px;filter:drop-shadow(0 20px 24px rgba(0,20,60,.4))">' \
-               f'<div style="font-size:44px;font-weight:800;margin-bottom:18px">{h}</div><div style="font-size:34px;line-height:1.3">{t}</div></div>'
-    if s['active'] == 2:
-        out += '<div class="l" style="left:1003px;top:300px;font-size:60px;font-weight:800;opacity:.0">+</div>'
+               f'<div style="font-size:44px;font-weight:800;margin-bottom:18px">{h}</div><div style="font-size:31px;line-height:1.3">{t}</div></div>'
     return out + foot(src='Ардатская М. Д. и др. Метабиотики как естественное развитие пробиотической концепции // Трудный пациент. 2017. № 6–7', bad=False)
 
 def t_metabio(s):
@@ -137,10 +136,10 @@ def t_metabio(s):
         '<div class="T" style="font-size:80px;margin-bottom:26px">Метабиотики</div><div style="font-size:44px;line-height:1.3;margin-bottom:36px">содержат готовые продукты<br>жизнедеятельности бактерий</div>' \
         '<div class="row"><div class="ck">✓</div><div style="font-size:46px;font-weight:700">готовы действовать сразу</div></div></div>'
     if s.get('pack'):
-        out += '<div class="l" style="left:1140px;top:120px;width:720px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 65%)"></div>' + pack(1170, 260, 640) + \
-               '<div class="l" style="left:1250px;top:170px;background:#fff;color:#0A63B3;font-weight:800;font-size:38px;padding:14px 32px;border-radius:44px">МЕТАБИОТИК</div>'
+        out += '<div class="l deco" style="left:1170px;top:110px;width:680px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 65%)"></div>' + pack(1250, 250, 560) + \
+               '<div class="l" style="left:1250px;top:150px;width:560px;text-align:center"><span style="display:inline-block;background:#fff;color:#0A63B3;font-weight:800;font-size:38px;padding:14px 32px;border-radius:44px">МЕТАБИОТИК</span></div>'
     else:
-        out += '<div class="l" style="left:1140px;top:110px;width:720px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 65%)"></div><img class="l pk" src="layers/g_metab_cut.png" style="left:1240px;top:150px;width:540px">'
+        out += '<div class="l deco" style="left:1140px;top:110px;width:720px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 65%)"></div><img class="l pk" src="layers/g_metab_cut.png" style="left:1240px;top:150px;width:540px">'
     chips = [('95–97%', 'доходят до толстого кишечника'), ('Не конфликтуют', 'с микробиотой кишечника'), ('Сразу', 'начало действия'), ('Можно', 'вместе с антибиотиками*')]
     for i, (b, t) in enumerate(chips):
         x = 110 + i * 435
@@ -155,10 +154,10 @@ def t_clocks(s):
     out += f'<div class="l" style="left:{x0}px;top:820px;width:{x1-x0}px;height:3px;background:rgba(255,255,255,.6)"></div>'
     for h in range(0, 13, 2):
         out += f'<div class="l" style="left:{hx(h)-40:.0f}px;top:836px;width:80px;text-align:center;font-size:30px;font-weight:600">{h} ч</div><div class="l" style="left:{hx(h)-1:.0f}px;top:810px;width:3px;height:22px;background:#fff"></div>'
-    out += f'<div class="l T" style="left:110px;top:520px;width:380px;font-size:44px">Метабиотик</div><div class="l" style="left:{x0}px;top:510px;width:{x1-x0}px;height:76px;border-radius:38px;background:linear-gradient(90deg,#fff,rgba(255,255,255,.75))"></div>'
+    out += f'<div class="l T" style="left:110px;top:520px;width:380px;font-size:44px">Метабиотик</div><div class="l deco" style="left:{x0}px;top:510px;width:{x1-x0}px;height:76px;border-radius:38px;background:linear-gradient(90deg,#fff,rgba(255,255,255,.75))"></div>'
     out += f'<div class="l" style="left:{x0+30}px;top:522px;font-size:40px;font-weight:800;color:#0A63B3">действует сразу ✓</div>'
-    out += f'<div class="l T" style="left:110px;top:660px;width:380px;font-size:44px;opacity:.8">Пробиотик</div><div class="l" style="left:{x0}px;top:650px;width:{hx(9)-x0:.0f}px;height:76px;border-radius:38px;border:3px dashed rgba(255,255,255,.6)"></div>'
-    out += f'<div class="l" style="left:{x0+30}px;top:664px;font-size:34px;font-weight:600;opacity:.85">активация…</div><div class="l" style="left:{hx(8):.0f}px;top:650px;width:{hx(12)-hx(8):.0f}px;height:76px;border-radius:38px;background:rgba(255,255,255,.45)"></div>'
+    out += f'<div class="l T" style="left:110px;top:660px;width:380px;font-size:44px;opacity:.8">Пробиотик</div><div class="l deco" style="left:{x0}px;top:650px;width:{hx(8)-x0-14:.0f}px;height:76px;border-radius:38px;border:3px dashed rgba(255,255,255,.6)"></div>'
+    out += f'<div class="l" style="left:{x0+30}px;top:664px;font-size:34px;font-weight:600;opacity:.85">активация…</div><div class="l deco" style="left:{hx(8):.0f}px;top:650px;width:{hx(12)-hx(8):.0f}px;height:76px;border-radius:38px;background:rgba(255,255,255,.45)"></div>'
     out += f'<div class="l" style="left:{hx(8)+24:.0f}px;top:664px;font-size:34px;font-weight:700">через 8–10 ч</div>'
     return out + foot(src='Ардатская М. Д. и др. // Трудный пациент. 2017. № 6–7; Аджигайтканова С. К. // РМЖ. 2007. № 2. С. 73', bad=False).replace('top:946px', 'top:950px')
 
@@ -166,7 +165,7 @@ def t_table(s):
     rows = [('Доходит до толстого кишечника', '95–97%<br><small>в неизменном виде</small>', 'только 1 из 1 000 000<br><small>живых клеток</small>'), ('Взаимодействие с микробиотой', 'Не конфликтует', 'Конфликтует'),
             ('Начало действия', 'Сразу<br><small>готовые метаболиты</small>', 'Через 8–10 часов<br><small>после активации</small>'), ('С антибиотиками', 'Можно использовать*', 'Чувствительны<br><small>к большинству антибиотиков</small>')]
     out = bg() + LOGO + T(110, 60, 'Метабиотик или пробиотик', 56) + '<style>small{font-size:.75em;font-weight:500}</style>'
-    out += '<div class="l card" style="left:720px;top:160px;width:560px;height:740px;background:rgba(255,255,255,.22);border-color:#fff"></div>'
+    out += '<div class="l card deco" style="left:720px;top:160px;width:560px;height:740px;background:rgba(255,255,255,.22);border-color:#fff"></div>'
     out += '<div class="l T" style="left:720px;top:180px;width:560px;text-align:center;font-size:40px">Метабиотик</div><div class="l T" style="left:1310px;top:180px;width:520px;text-align:center;font-size:40px;opacity:.7">Пробиотик</div>'
     for i, (a, b, c) in enumerate(rows):
         y = 270 + i * 152
@@ -178,16 +177,17 @@ def t_table(s):
 def t_capsule(s):
     st = s['stage']
     if st == 1:
-        return bg() + LOGO + '<div class="l" style="left:460px;top:60px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4),rgba(255,255,255,0) 62%)"></div>' + \
+        return bg() + LOGO + '<div class="l deco" style="left:460px;top:60px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4),rgba(255,255,255,0) 62%)"></div>' + \
             '<img class="l pk" src="layers/g_capsule_cut.png" style="left:680px;top:90px;width:560px">' + T(0, 760, 'Больше, чем пробиотик', 84, extra='right:0;text-align:center') + foot()
     if st == 2:
         out = bg() + LOGO + T(110, 70, 'Три компонента в одной капсуле', 60)
-        out += '<img class="l pk" src="layers/g_capsule_open_cut.png" style="left:360px;top:190px;width:1200px">'
-        for x, y, t in [(200, 230, 'Метаболиты<br><span style="font-weight:400;font-style:italic;text-transform:none">Bacillus subtilis</span>'), (1340, 300, 'Пребиотик'), (150, 760, 'Сорбент <span style="font-weight:400;text-transform:none">цеолит</span>')]:
-            out += f'<div class="l T" style="left:{x}px;top:{y}px;width:420px;text-align:center;font-size:44px;line-height:1.15">{t}</div>'
+        out += '<img class="l pk" src="layers/g_capsule_open_cut.png" style="left:410px;top:150px;width:1100px">'
+        leg = [('#2F55C8', 'Метаболиты', ' <i style="font-weight:400">Bacillus subtilis</i>'), ('#F2A51C', 'Пребиотик', ''), ('#E8EDF2', 'Сорбент', ' <span style="font-weight:400">цеолит</span>')]
+        out += '<div class="l" style="left:110px;right:110px;top:800px;display:flex;justify-content:center;gap:70px">' + ''.join(
+            f'<div style="display:flex;align-items:center;gap:18px;font-size:42px;font-weight:700"><span style="width:40px;height:40px;border-radius:50%;background:{c};border:4px solid #fff;display:inline-block"></span>{a}{b}</div>' for c, a, b in leg) + '</div>'
         return out + foot()
     out = bg(.6) + LOGO + T(110, 70, 'Комплексный подход', 64)
-    out += '<svg class="l" style="left:0;top:0" width="1920" height="1080"><path d="M330 640 C 640 360, 1280 360, 1590 640" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/></svg>'
+    out += '<svg class="l deco" style="left:0;top:0" width="1920" height="1080"><path d="M330 640 C 640 360, 1280 360, 1590 640" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/></svg>'
     for x, y, img, t in [(130, 430, 'g_metab_cut', 'Метаболиты'), (735, 230, 'g_prebio_cut', 'Пребиотик'), (1340, 430, 'g_zeolite_cut', 'Сорбент')]:
         out += f'<img class="l pk" src="layers/{img}.png" style="left:{x}px;top:{y}px;width:450px"><div class="l T" style="left:{x}px;top:{y+460}px;width:450px;text-align:center;font-size:44px">{t}</div>'
     return out
@@ -197,7 +197,7 @@ COMP = {'metab': ('g_metab_cut', 'Активные метаболиты', 'Bacil
         'zeo': ('g_zeolite_cut', 'Природный сорбент', 'цеолит', ['сорбирует и выводит шлаки и токсины, не взаимодействуя с витаминами, аминокислотами, белками', 'адсорбирует избыточное количество воды'])}
 def t_component(s):
     img, h, sub, pts = COMP[s['c']]; n = {'metab': 1, 'prebio': 2, 'zeo': 3}[s['c']]
-    out = bg(.5) + LOGO + '<div class="l" style="left:110px;top:140px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 66%)"></div>'
+    out = bg(.5) + LOGO + '<div class="l deco" style="left:110px;top:140px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 66%)"></div>'
     out += f'<img class="l pk" src="layers/{img}.png" style="left:170px;top:200px;width:640px">'
     out += P(940, 150, f'Компонент {n} из 3', 34, extra='opacity:.85;font-weight:700') + T(940, 210, h, 70, 900) + P(944, 300 + (78 if len(h) > 16 else 0), sub, 44, extra='font-style:italic')
     y = 440 + (60 if len(h) > 16 else 0)
@@ -209,8 +209,8 @@ def t_three(s):
     out = bg(.5) + LOGO + T(110, 70, 'Три направления поддержки', 64)
     for i, (img, t) in enumerate([('g_metab_cut', 'Нормализуют<br>микрофлору'), ('g_prebio_cut', 'Питают<br>собственную<br>микробиоту'), ('g_zeolite_cut', 'Связывают<br>и выводят<br>нежелательное')]):
         x = 140 + i * 560
-        out += f'<img class="l pk" src="layers/{img}.png" style="left:{x+40}px;top:180px;width:400px"><div class="l" style="left:{x}px;top:600px;width:480px;text-align:center;font-size:42px;font-weight:700;line-height:1.15">{t}</div>'
-    return out + pack(1640, 770, 240) + foot()
+        out += f'<img class="l pk" src="layers/{img}.png" style="left:{x+20}px;top:190px;width:440px"><div class="l" style="left:{x}px;top:660px;width:480px;text-align:center;font-size:42px;font-weight:700;line-height:1.15">{t}</div>'
+    return out + foot()
 
 STEPS = [('Доставка', 'цеолит несёт метаболиты и пребиотик'), ('Высвобождение', 'компоненты постепенно отделяются по ходу кишечника'), ('Сорбция', 'освободившиеся поры связывают и выводят лишнее')]
 def t_zeolite(s):
@@ -238,7 +238,7 @@ def t_answer(s):
         out += ck(b, t, 110, y, 640, 38); y += 180
     out += win(WINL + s['photo'] + '.png', 800, 150, 1020, 700, '50% 42%')
     out += pack(110, 730, 300)
-    if s.get('tag'): out += f'<div class="l" style="left:830px;top:770px;background:#fff;color:#0A63B3;font-weight:700;font-size:30px;padding:14px 28px;border-radius:40px">{s["tag"]}</div>'
+    if s.get('tag'): out += f'<div class="l" style="left:800px;top:868px;background:#fff;color:#0A63B3;font-weight:700;font-size:28px;padding:10px 26px;border-radius:40px">{s["tag"]}</div>'
     return out + foot()
 
 def t_receipt(s):
@@ -260,8 +260,8 @@ def t_dosage(s):
         out += f'<div class="l card" style="left:{x}px;top:200px;width:540px;height:700px;padding:40px 42px">{ring(120, icn)}<div style="font-size:44px;font-weight:700;margin:30px 0 10px">{h}</div><div style="font-size:60px;font-weight:800;margin-bottom:12px;white-space:nowrap">{big}</div><div style="font-size:34px;line-height:1.3">{t}</div></div>'
         if caps:
             for c in range(caps):
-                out += f'<img class="l pk" src="layers/g_capsule_cut.png" style="left:{x+60+c*200}px;top:640px;width:200px;transform:rotate({-30+c*14}deg)">'
-            out += f'<div class="l" style="left:{x+60+caps*200+10}px;top:700px;font-size:56px;font-weight:800">× {"2–3" if caps == 2 else "2"}</div>'
+                out += f'<img class="l pk" src="layers/g_capsule_cut.png" style="left:{x+50+c*150}px;top:700px;width:160px;transform:rotate({-30+c*14}deg)">'
+            out += f'<div class="l" style="left:{x+50+caps*150+40}px;top:745px;font-size:52px;font-weight:800">× {"2–3" if caps == 2 else "2"}</div>'
         else:
             for d in range(21):
                 cx, cy = x + 52 + (d % 7) * 64, 650 + (d // 7) * 64
@@ -274,7 +274,7 @@ def t_final(s):
     return bg() + swirl(760, 480, 1.0, 1) + swirl(760, 480, 1.0, .9, 'mix-blend-mode:screen;filter:brightness(2.4)') + LOGO + \
         T(110, 220, 'Бактистатин<sup style="font-size:.4em;vertical-align:top">®</sup>', 120) + P(116, 360, 'больше, чем пробиотик!', 60, extra='font-weight:700') + \
         P(116, 470, 'Активные метаболиты, сорбент и пребиотик в одной капсуле', 38, 860) + P(116, 620, 'Будьте уверены в своих планах<br>с Бактистатином!', 46, extra='font-weight:700') + \
-        packs2(1080, 450, 580) + foot(info=True).replace('id="src"', 'id="src" style="top:888px"')
+        packs2(1010, 450, 560) + foot(info=True).replace('id="src"', 'id="src" style="top:888px"')
 
 def render(s): return f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="sb2.css"></head><body>{globals()["t_" + s["tpl"]](s)}</body></html>'
 if __name__ == '__main__':
