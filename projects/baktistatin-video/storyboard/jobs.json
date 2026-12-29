@@ -192,5 +192,17 @@
   "out": "layers/i_leaf.png",
   "aspect": "1:1",
   "prompt": "A single minimalist line icon centered: a leaf with sparkles (skin health). Thin uniform pure white strokes with rounded ends, clean modern medical infographic style, no fill. Perfectly uniform pure black background. No text, no letters."
+ },
+ {
+  "id": "g_probio",
+  "out": "layers/g_probio.png",
+  "aspect": "1:1",
+  "prompt": "A beautiful compact round cluster of friendly live probiotic bacteria: many glossy translucent rod-shaped and oval bacteria in light blue and white with soft inner glow, premium medical visualization, simple soft volume, centered. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow, no text."
+ },
+ {
+  "id": "g_synbio",
+  "out": "layers/g_synbio.png",
+  "aspect": "1:1",
+  "prompt": "A beautiful compact round cluster mixing glossy translucent light-blue rod-shaped probiotic bacteria and small glossy golden-orange spheres (prebiotic) together, premium medical visualization, simple soft volume, centered. Isolated on a perfectly uniform solid bright chroma green background (#00FF00), no shadow, no text."
  }
 ]
